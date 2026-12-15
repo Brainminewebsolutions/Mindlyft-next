@@ -1,25 +1,39 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { LAB_SLIDES } from "@/content/homepageData";
 
 export default function ExperienceSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const inView = useInView(sectionRef, { amount: 0.25 });
 
   const count = LAB_SLIDES.length;
   const prevIndex = (activeIndex - 1 + count) % count;
   const nextIndex = (activeIndex + 1) % count;
+
+  useEffect(() => {
+    if (isPaused || !inView) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [isPaused, inView, count]);
 
   const handlePrev = () => setActiveIndex(prevIndex);
   const handleNext = () => setActiveIndex(nextIndex);
 
   return (
     <section
+      ref={sectionRef}
       id="experience"
       className="relative overflow-hidden bg-black py-24 sm:py-28 text-white"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
       {/* Purple Horizon Glow Background */}
       <div className="pointer-events-none absolute inset-0">
@@ -71,6 +85,11 @@ export default function ExperienceSection() {
               scale = 0.84;
               zIndex = 10;
               opacity = 0.58;
+            } else if (!isCenter) {
+              xPercent = "0%";
+              scale = 0.72;
+              zIndex = 0;
+              opacity = 0;
             }
 
             return (
@@ -90,8 +109,11 @@ export default function ExperienceSection() {
                   stiffness: 210,
                   damping: 26,
                 }}
-                style={{ zIndex }}
-                className={`absolute w-[84%] sm:w-[68%] lg:w-[776px] h-[250px] sm:h-[380px] lg:h-[434px] overflow-hidden rounded-[20px] ${
+                style={{
+                  zIndex,
+                  pointerEvents: isCenter || isLeft || isRight ? "auto" : "none",
+                }}
+                className={`group absolute w-[84%] sm:w-[68%] lg:w-[776px] h-[250px] sm:h-[380px] lg:h-[434px] overflow-hidden rounded-[20px] ${
                   isCenter
                     ? "border-2 border-white/90 shadow-[0_26px_70px_rgba(0,0,0,0.9)]"
                     : "cursor-pointer border border-white/15 shadow-2xl"
@@ -102,8 +124,15 @@ export default function ExperienceSection() {
                   alt={slide.title}
                   fill
                   loading="eager"
-                  className="object-cover object-center"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
+                {isCenter && (
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-6 py-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <p className="text-[15px] font-semibold text-white">
+                      {slide.title}
+                    </p>
+                  </div>
+                )}
                 {!isCenter && (
                   <div className="absolute inset-0 bg-black/40 transition-opacity hover:bg-black/25" />
                 )}

@@ -1,30 +1,45 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Briefcase, ChevronLeft, ChevronRight } from "lucide-react";
 import { MENTORS } from "@/content/homepageData";
 
 export default function MentorsSection() {
-  // Default to Tushar Sharma (index 2) centered just like the Figma design
+  // Default to Dr. Pallavi Bangare (index 2) centered
   const [centerIndex, setCenterIndex] = useState(2);
+  const [isPaused, setIsPaused] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const inView = useInView(sectionRef, { amount: 0.25 });
 
   const count = MENTORS.length;
+
+  useEffect(() => {
+    if (isPaused || !inView) return;
+    const timer = setInterval(() => {
+      setCenterIndex((prev) => (prev + 1) % count);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [isPaused, inView, count]);
+
   const handlePrev = () =>
     setCenterIndex((prev) => (prev - 1 + count) % count);
   const handleNext = () => setCenterIndex((prev) => (prev + 1) % count);
 
-  // Arrange the 5 mentors in slots [-2, -1, 0, +1, +2] around centerIndex
-  const slots = [-2, -1, 0, 1, 2].map((offset) => {
+  // Arrange all 4 mentors in slots [-1, 0, +1, +2] around centerIndex
+  const slots = [-1, 0, 1, 2].map((offset) => {
     const idx = (centerIndex + offset + count) % count;
     return { offset, idx, mentor: MENTORS[idx] };
   });
 
   return (
     <section
+      ref={sectionRef}
       id="mentors"
       className="relative overflow-hidden bg-white py-20 sm:py-24"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
       {/* Top-left Soft Lavender Glow & Bottom-right Soft Blue Glow */}
       <div
@@ -93,20 +108,14 @@ export default function MentorsSection() {
                       : undefined
                   }
                 >
-                  {/* Mentor Cutout Portrait */}
-                  <div
-                    className={`relative h-full w-full ${
-                      isCenter ? "pt-6" : "pt-5"
-                    }`}
-                  >
+                  {/* Mentor Portrait */}
+                  <div className="relative h-full w-full group">
                     <Image
                       src={mentor.image}
                       alt={mentor.name}
                       fill
                       loading="eager"
-                      className={`object-contain object-bottom ${
-                        isCenter ? "px-1 pt-8" : "px-2 pt-5"
-                      }`}
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
 
@@ -184,7 +193,7 @@ export default function MentorsSection() {
                 src={MENTORS[centerIndex].image}
                 alt={MENTORS[centerIndex].name}
                 fill
-                className="object-contain object-bottom px-1 pt-8"
+                className="object-cover object-top"
               />
               <div
                 className="absolute inset-x-0 bottom-0 flex flex-col items-center px-3 pb-4 pt-20 text-center text-white"

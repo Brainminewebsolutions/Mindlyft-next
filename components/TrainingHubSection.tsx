@@ -162,13 +162,13 @@ export default function TrainingHubSection() {
                 whileHover={{ y: -5, scale: 1.025 }}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
-                className={`absolute ${posClass} z-10 w-[280px] rounded-[12px] p-5 text-white shadow-[0_14px_30px_rgba(93,95,239,0.28)] transition-shadow hover:shadow-[0_18px_38px_rgba(37,99,235,0.38)] cursor-default`}
+                className={`group absolute ${posClass} z-10 w-[280px] rounded-[12px] p-5 text-white shadow-[0_14px_30px_rgba(83,76,159,0.28)] transition-all hover:shadow-[0_20px_42px_rgba(64,58,130,0.42)] cursor-default`}
                 style={{
                   background:
                     "linear-gradient(150deg, #98B2FF 0%, #6D62E4 100%)",
                 }}
               >
-                <div className="flex h-[24px] w-[24px] items-center justify-center rounded-[4px] bg-white text-[13.5px] font-bold text-[#5E5FE4] shadow-xs">
+                <div className="flex h-[24px] w-[24px] items-center justify-center rounded-[4px] bg-white text-[13.5px] font-bold text-[#534C9F] shadow-xs transition-transform duration-200 group-hover:scale-110">
                   {feat.number}
                 </div>
                 <h3 className="mt-2.5 text-[16px] font-bold leading-snug text-white">

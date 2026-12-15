@@ -16,7 +16,7 @@ export default function TestimonialsSection() {
     if (isPaused || !inView) return;
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 5200);
+    }, 3000);
     return () => clearInterval(timer);
   }, [isPaused, inView]);
 
@@ -90,11 +90,11 @@ export default function TestimonialsSection() {
                 <article
                   key={`${item.id}-${index}`}
                   onClick={() => setActiveSlide(index % TESTIMONIALS.length)}
-                  className="flex w-[320px] sm:w-[538px] shrink-0 flex-col sm:flex-row items-center gap-6 cursor-pointer group"
+                  className="flex w-[320px] sm:w-[538px] min-h-[326px] shrink-0 flex-col sm:flex-row items-center gap-6 cursor-pointer group rounded-[20px] border border-transparent p-2 -m-2 transition-all duration-300 hover:border-white/15 hover:bg-white/[0.03]"
                 >
                   {/* Rounded Portrait Card */}
                   <div
-                    className="relative h-[290px] w-full sm:h-[326px] sm:w-[290px] shrink-0 overflow-hidden rounded-[16px] shadow-xl transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="relative h-[290px] w-full sm:h-[326px] sm:w-[290px] shrink-0 overflow-hidden rounded-[16px] shadow-xl transition-all duration-500 group-hover:scale-[1.03] group-hover:shadow-[0_20px_44px_rgba(95,145,245,0.22)]"
                     style={{ background: item.backdrop }}
                   >
                     <Image
@@ -102,7 +102,7 @@ export default function TestimonialsSection() {
                       alt={item.name}
                       fill
                       loading="eager"
-                      className="object-cover object-top pt-3"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
 
@@ -119,7 +119,7 @@ export default function TestimonialsSection() {
                         {Array.from({ length: 5 }).map((_, sIdx) => (
                           <Star
                             key={sIdx}
-                            className="h-3.5 w-3.5 fill-[#FFA411] text-[#FFA411]"
+                            className="h-3.5 w-3.5 fill-[#FFA411] text-[#FFA411] transition-transform duration-300 group-hover:scale-110"
                           />
                         ))}
                       </div>

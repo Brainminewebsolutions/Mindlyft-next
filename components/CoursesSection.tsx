@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Calendar, Clock, User } from "lucide-react";
+import { ArrowRight, Calendar, Clock, User } from "lucide-react";
 import { COURSES } from "@/content/homepageData";
 
 interface CoursesSectionProps {
@@ -193,7 +193,7 @@ export default function CoursesSection({
                       scale: idx === activeIndex ? 1 : 0.992,
                     }}
                     transition={{ duration: 0.35 }}
-                    className={`snap-start relative flex h-[366px] w-full shrink-0 overflow-hidden rounded-[22px] bg-[#202020] shadow-[0_18px_40px_rgba(15,23,42,0.16)] ${
+                    className={`snap-start group relative flex h-[366px] w-full shrink-0 overflow-hidden rounded-[22px] border border-transparent bg-[#202020] shadow-[0_18px_40px_rgba(15,23,42,0.16)] transition-all duration-300 hover:border-[#534C9F]/60 hover:shadow-[0_24px_48px_rgba(83,76,159,0.24)] ${
                       isNext ? "cursor-pointer" : ""
                     }`}
                   >
@@ -230,9 +230,10 @@ export default function CoursesSection({
                             e.stopPropagation();
                             onBookCounselling(course.title);
                           }}
-                          className="inline-flex h-[34px] items-center justify-center rounded-[6px] border border-[#4C64B8] px-4 text-[10.5px] font-medium text-white transition-colors hover:bg-[#4C64B8]/30 cursor-pointer"
+                          className="group/btn inline-flex h-[34px] items-center justify-center gap-1.5 rounded-[6px] border border-[#4C64B8] px-4 text-[10.5px] font-medium text-white transition-all hover:border-[#E7E4F6] hover:bg-[#534C9F]/40 cursor-pointer"
                         >
-                          Book a Free Counselling
+                          <span>Book a Free Counselling</span>
+                          <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover/btn:translate-x-1" />
                         </button>
                       </div>
                     </div>

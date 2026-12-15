@@ -17,6 +17,14 @@ export default function HeroSection({
 }: HeroSectionProps) {
   const [slideIdx, setSlideIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setMouseOffset({ x: nx * 14, y: ny * 10 });
+  };
 
   useEffect(() => {
     if (isPaused) return;
@@ -41,18 +49,35 @@ export default function HeroSection({
       id="hero"
       className="relative bg-white pt-1 pb-12"
       onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onMouseLeave={() => {
+        setIsPaused(false);
+        setMouseOffset({ x: 0, y: 0 });
+      }}
+      onMouseMove={handleMouseMove}
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[54px]">
         <div className="relative">
+          {/* Subtle Ambient Purple/Lavender Glow */}
+          <div
+            className="pointer-events-none absolute -inset-3 -z-10 rounded-[28px] opacity-45 blur-2xl"
+            style={{
+              background:
+                "radial-gradient(circle at 22% 30%, rgba(83,76,159,0.28), rgba(231,228,246,0.35) 55%, transparent 80%)",
+            }}
+          />
           {/* Rounded Hero Card */}
           <div className="relative h-[520px] sm:h-[580px] lg:h-[613px] w-full overflow-hidden rounded-[20px] bg-black shadow-sm">
             {/* Background Carousel Image with Smooth Crossfade & Subtle Zoom */}
             <AnimatePresence initial={false}>
               <motion.div
                 key={current.id}
-                initial={{ opacity: 0, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 1.04 }}
+                animate={{
+                  opacity: 1,
+                  scale: 1.02,
+                  x: -mouseOffset.x,
+                  y: -mouseOffset.y,
+                }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute inset-0"
@@ -95,18 +120,23 @@ export default function HeroSection({
                 </p>
               </motion.div>
 
-              <div className="mt-6 sm:mt-8">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.15, ease: "easeOut" }}
+                className="mt-6 sm:mt-8"
+              >
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.02 }}
+                  whileHover={{ scale: 1.03, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={onBookCounselling}
-                  className="inline-flex items-center gap-2.5 sm:gap-3 rounded-[10px] border-[1.5px] border-white/95 bg-black/30 backdrop-blur-[2px] px-4 sm:px-6 py-2.5 sm:py-3.5 text-[15px] sm:text-[20px] font-normal text-white transition-colors hover:bg-white hover:text-black cursor-pointer"
+                  className="inline-flex items-center gap-2.5 sm:gap-3 rounded-[10px] border-[1.5px] border-white/95 bg-black/30 backdrop-blur-[2px] px-4 sm:px-6 py-2.5 sm:py-3.5 text-[15px] sm:text-[20px] font-normal text-white shadow-lg transition-all hover:bg-white hover:text-black hover:shadow-[0_12px_28px_rgba(83,76,159,0.35)] cursor-pointer"
                 >
                   <Calendar className="h-[18px] w-[18px] sm:h-[22px] sm:w-[22px] stroke-[1.75]" />
                   <span>Book a Free Counselling</span>
                 </motion.button>
-              </div>
+              </motion.div>
             </div>
 
             {/* Bottom-right Carousel Prev / Next Arrows */}

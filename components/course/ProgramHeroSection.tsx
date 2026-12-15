@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   ChevronDown,
   Sparkles,
-  User,
 } from "lucide-react";
 import type { CourseProgramData } from "@/content/programsData";
 
@@ -49,6 +48,43 @@ export default function ProgramHeroSection({
     setSubmitted(true);
   };
 
+  const hasPlusGst = program.feeDetails.some((d) =>
+    d.value.includes("+ GST")
+  );
+
+  // Extract clean mode/language/duration/lessons metrics for the inline divider row
+  const modeDetail =
+    program.feeDetails.find((d) => d.label.toLowerCase() === "mode")?.value ||
+    program.stats[1]?.value ||
+    "Classroom";
+  const langDetail =
+    program.feeDetails.find((d) => d.label.toLowerCase() === "language")
+      ?.value || "English";
+  const heroMetrics = [
+    {
+      value: program.stats[0]?.value || "120 hrs",
+      label: program.stats[0]?.label || "Total duration",
+    },
+    {
+      value: modeDetail.split(" ")[0],
+      label: modeDetail.includes(" ")
+        ? modeDetail.split(" ").slice(1).join(" ")
+        : "Format",
+    },
+    {
+      value: langDetail,
+      label: "Language",
+    },
+    ...(program.stats[1]
+      ? [
+          {
+            value: program.stats[1].value,
+            label: program.stats[1].label,
+          },
+        ]
+      : []),
+  ];
+
   const navTabs = [
     ...(program.outcomes?.length ? [{ label: "Outcomes", href: "#outcomes" }] : []),
     ...(program.syllabusModules?.length
@@ -75,14 +111,14 @@ export default function ProgramHeroSection({
             }}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left Program Overview */}
+              {/* Left Program Overview matching reference screenshot */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
                 className="lg:col-span-6"
               >
-                <p className="text-[12.5px] sm:text-[14px] font-medium tracking-[0.04em] text-[#111827] uppercase">
+                <p className="text-[12.5px] sm:text-[14px] font-medium tracking-[0.02em] text-[#475569]">
                   {program.eyebrow}
                 </p>
 
@@ -100,39 +136,49 @@ export default function ProgramHeroSection({
                   </div>
                 )}
 
-                <h1 className="mt-3.5 text-[28px] sm:text-[38px] xl:text-[42px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#003181]">
+                <h1 className="mt-3 text-[30px] sm:text-[42px] xl:text-[46px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#002878]">
                   {program.title}
                 </h1>
 
-                <p className="mt-4 max-w-[600px] text-[15px] sm:text-[16px] leading-[1.6] text-[#111827]">
-                  {program.description}
-                </p>
-
-                {/* Feature Pills */}
-                <div className="mt-5 flex flex-wrap gap-2.5">
-                  {program.pills.map((pill) => (
-                    <span
-                      key={pill}
-                      className="rounded-[10px] px-3.5 py-1.5 text-[13.5px] sm:text-[14.5px] font-medium text-white shadow-[0_6px_16px_rgba(0,124,255,0.22)]"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, #007CFF 0%, #1678FF 100%)",
-                      }}
+                {/* Clean 4-column inline divider metrics */}
+                <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-y-4 sm:gap-y-0 sm:divide-x sm:divide-slate-300/80 border-b border-slate-200/70 pb-5">
+                  {heroMetrics.map((m, idx) => (
+                    <div
+                      key={m.value + m.label}
+                      className={idx > 0 ? "sm:pl-5 pr-3" : "pr-3"}
                     >
-                      {pill}
-                    </span>
+                      <div className="text-[18px] sm:text-[20px] font-extrabold text-[#002878] leading-tight">
+                        {m.value}
+                      </div>
+                      <div className="mt-0.5 text-[12.5px] sm:text-[13px] text-[#475569]">
+                        {m.label}
+                      </div>
+                    </div>
                   ))}
                 </div>
 
-                {/* Instructor Pill */}
-                {program.instructorBadge && (
-                  <div className="mt-4 inline-flex items-center gap-2 rounded-[10px] bg-white/85 px-3.5 py-2 text-[14px] font-medium text-[#0F172A] shadow-sm">
-                    <User className="h-4 w-4 text-[#003181]" />
-                    <span>{program.instructorBadge}</span>
+                {/* Fee & Instructor Line */}
+                <div className="mt-5">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-[30px] sm:text-[34px] font-extrabold tracking-tight text-[#002878]">
+                      {program.feeAmount}
+                    </span>
+                    {hasPlusGst && (
+                      <span className="text-[15px] font-medium text-[#64748B]">
+                        + GST
+                      </span>
+                    )}
                   </div>
-                )}
+                  {program.instructorBadge && (
+                    <p className="mt-1 text-[14.5px] text-[#334155]">
+                      {program.instructorBadge.includes(":")
+                        ? program.instructorBadge.replace(":", " ")
+                        : program.instructorBadge}
+                    </p>
+                  )}
+                </div>
 
-                {/* Primary CTAs */}
+                {/* Primary CTAs on single row */}
                 <div className="mt-6 flex flex-wrap sm:flex-nowrap items-center gap-2.5">
                   <button
                     type="button"
@@ -151,7 +197,7 @@ export default function ProgramHeroSection({
                     onClick={() =>
                       onOpenCounselling(`Enquiry — ${program.title}`)
                     }
-                    className="whitespace-nowrap rounded-[12px] border border-[#1E293B] bg-transparent px-4 py-3 text-[15px] font-medium text-[#0F172A] transition-colors hover:bg-white/65 cursor-pointer"
+                    className="whitespace-nowrap rounded-[12px] border border-slate-200 bg-white/90 px-4 py-3 text-[15px] font-medium text-[#0F172A] shadow-sm transition-colors hover:bg-white cursor-pointer"
                   >
                     {program.secondaryCtaLabel}
                   </button>
@@ -162,17 +208,13 @@ export default function ProgramHeroSection({
                       onClick={onDownloadSyllabus}
                       title="Download Syllabus"
                       aria-label="Download Syllabus"
-                      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[12px] border border-[#1E293B]/30 bg-white/85 px-3.5 py-3 text-[14.5px] font-medium text-[#0F172A] transition-colors hover:bg-white cursor-pointer"
+                      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[12px] border border-slate-200 bg-white/90 px-3.5 py-3 text-[14.5px] font-medium text-[#0F172A] shadow-sm transition-colors hover:bg-white cursor-pointer"
                     >
                       <span>Syllabus</span>
                       <ArrowDown className="h-4 w-4 stroke-[2]" />
                     </button>
                   )}
                 </div>
-
-                <p className="mt-4 text-[14.5px] sm:text-[15.5px] font-normal text-[#111827]">
-                  {program.heroNote}
-                </p>
               </motion.div>
 
               {/* Right Inline Demo & Enrolment Form */}
@@ -377,30 +419,6 @@ export default function ProgramHeroSection({
                 )}
               </motion.div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4-Stat Strip */}
-      <section
-        className="w-full py-9 sm:py-11"
-        style={{
-          background:
-            "linear-gradient(90deg, #E2F1FF 0%, #ECF4FF 45%, #E0E3FF 100%)",
-        }}
-      >
-        <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {program.stats.map((st) => (
-              <div key={st.value + st.label}>
-                <div className="text-[22px] sm:text-[28px] font-extrabold text-[#001F40]">
-                  {st.value}
-                </div>
-                <div className="mt-1 text-[14px] sm:text-[15.5px] text-[#1E293B]">
-                  {st.label}
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

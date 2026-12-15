@@ -274,45 +274,22 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
         title: "Final-year students & fresh graduates",
         description:
           "Start with Python Programming in Module 1 and graduate with deployed Machine Learning, NLP, RAG, and Agentic AI projects.",
-        ctaLabel: "See a project you'd build →",
+        ctaLabel: "See syllabus →",
         targetPortfolioIndex: 0,
       },
       {
         title: "Working developers",
         description:
           "Add Transformers, Hugging Face fine-tuning, LangChain, LlamaIndex, and LangGraph agent workflows to your engineering stack.",
-        ctaLabel: "See a project you'd build →",
+        ctaLabel: "See syllabus →",
         targetPortfolioIndex: 1,
       },
       {
         title: "Career switchers",
         description:
           "Follow a structured 120-hour in-person path from Python foundations to deploying real-world AI systems with PhD mentorship.",
-        ctaLabel: "See a project you'd build →",
+        ctaLabel: "See syllabus →",
         targetPortfolioIndex: 2,
-      },
-    ],
-    portfolioProjects: [
-      {
-        title: "Enterprise RAG Knowledge Assistant",
-        description:
-          "Load enterprise documents, build semantic embeddings, and deploy a Retrieval-Augmented Generation assistant with LangChain & LlamaIndex.",
-        image: "/images/course-portfolio-1.jpg",
-        tags: ["RAG", "LangChain", "LlamaIndex"],
-      },
-      {
-        title: "Autonomous Multi-Step AI Agent",
-        description:
-          "Design stateful Agentic AI workflows using LangGraph that plan, invoke tools, maintain memory, and execute multi-step tasks.",
-        image: "/images/course-portfolio-2.jpg",
-        tags: ["Agentic AI", "LangGraph"],
-      },
-      {
-        title: "Domain-Tuned LLM & ML Pipeline",
-        description:
-          "Fine-tune open-source Transformers using the Hugging Face ecosystem and ship end-to-end ML & GenAI deployments.",
-        image: "/images/course-portfolio-3.jpg",
-        tags: ["Hugging Face", "Fine-Tuning"],
       },
     ],
     syllabusSubtitle:

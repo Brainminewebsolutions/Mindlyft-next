@@ -10,10 +10,11 @@ import { NAV_ITEMS } from "@/content/homepageData";
 import { COURSE_DROPDOWN_ITEMS } from "@/content/coursesRegistry";
 
 interface NavbarProps {
-  onOpenSignIn: () => void;
+  onOpenSignIn?: () => void;
 }
 
 export default function Navbar({ onOpenSignIn }: NavbarProps) {
+  void onOpenSignIn;
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [anchorOverride, setAnchorOverride] = useState<{
@@ -266,18 +267,25 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right Sign in CTA + Mobile Menu Button */}
+        {/* Right Contact Us CTA + Mobile Menu Button */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={onOpenSignIn}
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileOpen(false);
+              document.getElementById("contact")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }}
             className="group inline-flex h-[42px] sm:h-[54px] items-center gap-2 sm:gap-3 whitespace-nowrap rounded-[10px] bg-black pl-3.5 pr-1.5 sm:pl-5 sm:pr-2.5 text-[14px] sm:text-[18px] font-medium text-white shadow-sm transition-all duration-200 hover:bg-neutral-900 hover:shadow-md cursor-pointer"
           >
-            <span>Sign in</span>
+            <span>Contact Us</span>
             <span className="flex h-[28px] w-[28px] sm:h-[34px] sm:w-[34px] shrink-0 items-center justify-center rounded-full bg-white text-black transition-transform duration-200 group-hover:scale-105">
               <ArrowUpRight className="h-[15px] w-[15px] sm:h-[19px] sm:w-[19px] stroke-[2.2] transition-transform duration-200 group-hover:translate-x-[1.5px] group-hover:-translate-y-[1.5px]" />
             </span>
-          </button>
+          </a>
 
           <button
             type="button"
