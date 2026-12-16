@@ -133,17 +133,17 @@ export default function CourseBottomSections({
               <div className="lg:col-span-7 flex flex-col justify-between gap-5">
                 {/* Support Perks Card */}
                 <div className="rounded-[14px] bg-white p-6 sm:p-7 shadow-sm">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-5 gap-x-6">
-                    <div className="flex items-center gap-3 text-[16px] sm:text-[17.5px] text-[#0F172A]">
-                      <CheckCircle2 className="h-6 w-6 shrink-0 text-white fill-[#14AE00]" />
-                      <span>Resume and LinkedIn support</span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 items-center">
+                    <div className="flex items-center gap-3 text-[15.5px] sm:text-[16px] font-medium text-[#0F172A]">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-white fill-[#14AE00]" />
+                      <span>Resume &amp; LinkedIn support</span>
                     </div>
-                    <div className="flex items-center gap-3 text-[16px] sm:text-[17.5px] text-[#0F172A]">
-                      <CheckCircle2 className="h-6 w-6 shrink-0 text-white fill-[#14AE00]" />
+                    <div className="flex items-center gap-3 text-[15.5px] sm:text-[16px] font-medium text-[#0F172A]">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-white fill-[#14AE00]" />
                       <span>GitHub portfolio review</span>
                     </div>
-                    <div className="flex items-center gap-3 sm:col-span-2 sm:justify-center text-[16px] sm:text-[17.5px] text-[#0F172A]">
-                      <CheckCircle2 className="h-6 w-6 shrink-0 text-white fill-[#14AE00]" />
+                    <div className="flex items-center gap-3 sm:col-span-2 text-[15.5px] sm:text-[16px] font-medium text-[#0F172A]">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-white fill-[#14AE00]" />
                       <span>Mock technical interviews with feedback</span>
                     </div>
                   </div>
@@ -205,21 +205,26 @@ export default function CourseBottomSections({
             ].map((batch) => {
               const isSelected = selectedBatch === batch.name;
               return (
-                <article
-                  key={batch.name}
-                  className={`rounded-[20px] bg-white p-4 sm:p-5 shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-all ${
-                    isSelected ? "ring-2 ring-[#6D60E0]" : ""
-                  }`}
-                >
-                  <div className="relative h-[220px] sm:h-[285px] w-full overflow-hidden rounded-[14px] bg-[#EEF2FF]">
-                    <Image
-                      src={batch.image}
-                      alt={`${batch.name} at Akurdi campus`}
-                      fill
-                      loading="eager"
-                      className="object-cover"
-                    />
-                  </div>
+              <motion.div
+                key={batch.name}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45 }}
+                whileHover={{ y: -6 }}
+                className={`group rounded-[20px] bg-white p-4 sm:p-5 shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-all hover:shadow-[0_20px_44px_rgba(83,76,159,0.16)] ${
+                  isSelected ? "ring-2 ring-[#6D60E0]" : ""
+                }`}
+              >
+                <div className="relative h-[220px] sm:h-[285px] w-full overflow-hidden rounded-[14px] bg-[#EEF2FF]">
+                  <Image
+                    src={batch.image}
+                    alt={`${batch.name} at Akurdi campus`}
+                    fill
+                    loading="eager"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
 
                   <div className="mt-4 flex flex-wrap items-end justify-between gap-3 px-1 pb-1">
                     <div>
@@ -248,7 +253,7 @@ export default function CourseBottomSections({
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
-                </article>
+                </motion.div>
               );
             })}
           </div>

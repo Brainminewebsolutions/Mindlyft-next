@@ -68,6 +68,184 @@ const DEFAULT_TECH_STACK = [
   { icon: "/images/course-tech-github.png", name: "Git & GitHub" },
 ];
 
+function getCourseVisualTheme(program: CourseProgramData): {
+  nodes: string[];
+  ribbonA: string[];
+} {
+  const s = program.slug.toLowerCase();
+  if (s.includes("agentic-ai")) {
+    return {
+      nodes: [
+        "Python",
+        "Machine Learning",
+        "Deep Learning",
+        "Transformers",
+        "RAG",
+        "Fine-tuning",
+        "AI Agents",
+      ],
+      ribbonA: [
+        "Python",
+        "Machine Learning",
+        "Deep Learning",
+        "Transformers",
+        "RAG",
+        "Agentic AI",
+      ],
+    };
+  }
+  if (s.includes("advanced-artificial-intelligence")) {
+    return {
+      nodes: [
+        "Python",
+        "Statistics",
+        "Machine Learning",
+        "Deep Learning",
+        "NLP",
+        "AI Agents",
+        "Cloud MLOps",
+      ],
+      ribbonA: [
+        "AI & ML",
+        "Statistics",
+        "Deep Learning",
+        "NLP",
+        "Generative AI",
+        "MLOps",
+      ],
+    };
+  }
+  if (
+    s.includes("cyber") ||
+    s.includes("75-hours") ||
+    s.includes("level-1") ||
+    s.includes("level-2") ||
+    s.includes("100-hour")
+  ) {
+    return {
+      nodes: [
+        "IT Hardening",
+        "Networking",
+        "Encryption",
+        "Cloud Security",
+        "VAPT",
+        "Threat Intel",
+        "SOC Ops",
+      ],
+      ribbonA: [
+        "C3iHub IIT Kanpur",
+        "Cyber Security",
+        "Threat Intelligence",
+        "Cloud Security",
+        "VAPT",
+        "Digital Forensics",
+      ],
+    };
+  }
+  if (s.includes("data-analytics")) {
+    return {
+      nodes: [
+        "Analytics",
+        "SQL & Data",
+        "Excel",
+        "Data Cleaning",
+        "Power BI",
+        "Dashboards",
+        "Insights",
+      ],
+      ribbonA: [
+        "Excel",
+        "SQL",
+        "Power BI",
+        "Data Cleaning",
+        "Dashboards",
+        "GenAI Tools",
+      ],
+    };
+  }
+  if (s.includes("prompt-engineering") || s.includes("ai-tool")) {
+    return {
+      nodes: [
+        "GenAI Basics",
+        "Prompting",
+        "Gemini Studio",
+        "Productivity",
+        "Content AI",
+        "n8n Flows",
+        "Capstone",
+      ],
+      ribbonA: [
+        "Prompt Engineering",
+        "Google AI Studio",
+        "Gemini",
+        "AI Productivity",
+        "n8n Automation",
+        "Capstone",
+      ],
+    };
+  }
+  if (s.includes("machine-learning")) {
+    return {
+      nodes: [
+        "ML Basics",
+        "Python & EDA",
+        "Regression",
+        "Classification",
+        "Clustering",
+        "AI-Assisted ML",
+        "Capstone",
+      ],
+      ribbonA: [
+        "Python",
+        "EDA",
+        "Regression",
+        "Classification",
+        "Unsupervised ML",
+        "AI-Assisted ML",
+      ],
+    };
+  }
+  if (s.includes("software-development") || s.includes("python-for-ai")) {
+    return {
+      nodes: [
+        "Python Core",
+        "AI Coding",
+        "APIs & Tools",
+        "Automation",
+        "Testing",
+        "CI/CD",
+        "Deployment",
+      ],
+      ribbonA: [
+        "Python",
+        "AI Coding",
+        "Automation",
+        "APIs",
+        "Workflows",
+        "Deployment",
+      ],
+    };
+  }
+  return {
+    nodes: [
+      "AI Strategy",
+      "Prompting",
+      "Productivity",
+      "Automation",
+      "Analytics",
+      "Governance",
+      "Business ROI",
+    ],
+    ribbonA: [
+      "AI Strategy",
+      "Automation",
+      "Decision Intelligence",
+      "Prompting",
+      "Business Growth",
+    ],
+  };
+}
+
 function getInitials(name: string): string {
   const parts = name.replace(/Dr\.|Mr\.|Ms\./gi, "").trim().split(/\s+/);
   return parts
@@ -495,6 +673,16 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
 
   const toolsRow1 = techItems.slice(0, Math.ceil(techItems.length / 2));
   const toolsRow2 = techItems.slice(Math.ceil(techItems.length / 2));
+  const visualTheme = useMemo(() => getCourseVisualTheme(program), [program]);
+  const graphCoords = [
+    { x: 70, y: 330, delay: "0s" },
+    { x: 190, y: 230, delay: "0.3s" },
+    { x: 90, y: 130, delay: "0.6s" },
+    { x: 260, y: 70, delay: "0.9s" },
+    { x: 400, y: 150, delay: "1.2s" },
+    { x: 300, y: 270, delay: "1.5s" },
+    { x: 440, y: 340, delay: "1.8s" },
+  ];
 
   return (
     <SiteLayout>
@@ -560,31 +748,26 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     </animateMotion>
                   </circle>
                 ))}
-                {[
-                  { x: 70, y: 330, label: "Foundations", delay: "0s" },
-                  { x: 190, y: 230, label: "Core Concepts", delay: "0.3s" },
-                  { x: 90, y: 130, label: "Applied Labs", delay: "0.6s" },
-                  { x: 260, y: 70, label: "AI Workflows", delay: "0.9s" },
-                  { x: 400, y: 150, label: "Real Projects", delay: "1.2s" },
-                  { x: 300, y: 270, label: "Mentorship", delay: "1.5s" },
-                  { x: 440, y: 340, label: "Deployment", delay: "1.8s" },
-                ].map((node) => (
-                  <g
-                    key={node.label}
-                    className={styles.node}
-                    transform={`translate(${node.x} ${node.y})`}
-                  >
-                    <g className={`${styles.nodeInner} js-node-inner`}>
-                      <circle
-                        className={styles.halo}
-                        r="26"
-                        style={{ animationDelay: node.delay }}
-                      />
-                      <circle r="11" />
-                      <text y="44">{node.label}</text>
+                {graphCoords.map((coord, idx) => {
+                  const label = visualTheme.nodes[idx] ?? "";
+                  return (
+                    <g
+                      key={label}
+                      className={styles.node}
+                      transform={`translate(${coord.x} ${coord.y})`}
+                    >
+                      <g className={`${styles.nodeInner} js-node-inner`}>
+                        <circle
+                          className={styles.halo}
+                          r="26"
+                          style={{ animationDelay: coord.delay }}
+                        />
+                        <circle r="11" />
+                        <text y="44">{label}</text>
+                      </g>
                     </g>
-                  </g>
-                ))}
+                  );
+                })}
               </svg>
             </div>
 
@@ -714,12 +897,9 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                   <div className={styles.mqT}>
                     {[0, 1, 2].map((dup) => (
                       <React.Fragment key={dup}>
-                        <span>Python</span>
-                        <span>Machine Learning</span>
-                        <span>Deep Learning</span>
-                        <span>Transformers</span>
-                        <span>RAG</span>
-                        <span>Agentic AI</span>
+                        {visualTheme.ribbonA.map((tag) => (
+                          <span key={tag}>{tag}</span>
+                        ))}
                       </React.Fragment>
                     ))}
                   </div>
@@ -728,12 +908,9 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                   <div className={styles.mqT}>
                     {[0, 1, 2].map((dup) => (
                       <React.Fragment key={dup}>
-                        <span>Agentic AI</span>
-                        <span>RAG</span>
-                        <span>Transformers</span>
-                        <span>Deep Learning</span>
-                        <span>Machine Learning</span>
-                        <span>Python</span>
+                        {[...visualTheme.ribbonA].reverse().map((tag) => (
+                          <span key={tag}>{tag}</span>
+                        ))}
                       </React.Fragment>
                     ))}
                   </div>

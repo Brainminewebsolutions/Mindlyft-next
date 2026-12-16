@@ -10,6 +10,11 @@ interface CourseHeroSectionProps {
   onChangeBatch: (batch: string) => void;
   highlightFormKey: number;
   onDownloadSyllabus: () => void;
+  eyebrow?: string;
+  headline?: React.ReactNode;
+  description?: string;
+  showPills?: boolean;
+  stats?: Array<{ value: string; label: string }>;
 }
 
 export default function CourseHeroSection({
@@ -17,6 +22,11 @@ export default function CourseHeroSection({
   onChangeBatch,
   highlightFormKey,
   onDownloadSyllabus,
+  eyebrow = COURSE_HERO.eyebrow,
+  headline = COURSE_HERO.headline,
+  description = COURSE_HERO.description,
+  showPills = true,
+  stats = HERO_STAT_STRIP,
 }: CourseHeroSectionProps) {
   const [fullName, setFullName] = useState("");
   const [mobile, setMobile] = useState("");
@@ -56,59 +66,65 @@ export default function CourseHeroSection({
                 transition={{ duration: 0.45 }}
                 className="lg:col-span-6"
               >
-                <p className="text-[12.5px] sm:text-[14px] font-medium tracking-[0.04em] text-[#111827] uppercase">
-                  {COURSE_HERO.eyebrow}
+                <p className="text-[12.5px] sm:text-[13.5px] font-semibold tracking-[0.06em] text-[#534C9F] uppercase">
+                  {eyebrow}
                 </p>
 
-                <h1 className="mt-4 text-[32px] sm:text-[42px] xl:text-[46px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#003181]">
-                  {COURSE_HERO.headline}
+                <h1 className="mt-3.5 text-[30px] sm:text-[40px] xl:text-[44px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#003181]">
+                  {headline}
                 </h1>
 
-                <p className="mt-5 max-w-[590px] text-[15.5px] sm:text-[16.5px] leading-[1.58] text-[#111827]">
-                  {COURSE_HERO.description}
+                <p className="mt-4 max-w-[590px] text-[15px] sm:text-[16px] leading-[1.6] text-[#111827]">
+                  {description}
                 </p>
 
-                {/* Feature Pills */}
-                <div className="mt-6 flex flex-wrap gap-3">
-                  {COURSE_HERO.pills.map((pill) => (
-                    <span
-                      key={pill}
-                      className="rounded-[10px] px-4 py-2 text-[14.5px] sm:text-[15.5px] font-medium text-white shadow-[0_6px_16px_rgba(0,124,255,0.24)]"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, #007CFF 0%, #1678FF 100%)",
-                      }}
-                    >
-                      {pill}
-                    </span>
-                  ))}
-                </div>
+                {/* Optional Feature Pills */}
+                {showPills && (
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    {COURSE_HERO.pills.map((pill) => (
+                      <span
+                        key={pill}
+                        className="rounded-[10px] px-4 py-2 text-[14.5px] sm:text-[15.5px] font-medium text-white shadow-[0_6px_16px_rgba(0,124,255,0.24)]"
+                        style={{
+                          background:
+                            "linear-gradient(90deg, #007CFF 0%, #1678FF 100%)",
+                        }}
+                      >
+                        {pill}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
-                {/* Primary CTAs */}
-                <div className="mt-7 flex flex-wrap items-center gap-4">
-                  <button
+                {/* Primary CTAs aligned on one line */}
+                <div className="mt-7 flex flex-wrap sm:flex-nowrap items-center gap-3">
+                  <motion.button
                     type="button"
+                    whileHover={{ y: -2, scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={focusDemoForm}
-                    className="rounded-[12px] px-6 py-3.5 text-[17px] sm:text-[19px] font-semibold text-white shadow-[0_10px_24px_rgba(79,70,229,0.28)] transition-all duration-200 hover:brightness-105 cursor-pointer"
+                    className="whitespace-nowrap rounded-[12px] px-5 py-3.5 text-[15.5px] sm:text-[16.5px] font-semibold text-white shadow-[0_10px_24px_rgba(79,70,229,0.28)] transition-all duration-200 hover:brightness-105 cursor-pointer"
                     style={{
                       background:
                         "linear-gradient(90deg, #A155FF 0%, #5075FF 55%, #006CFF 100%)",
                     }}
                   >
                     Book A Free Demo Class
-                  </button>
+                  </motion.button>
 
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ y: -2, scale: 1.01 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={onDownloadSyllabus}
-                    className="inline-flex items-center gap-2.5 rounded-[12px] border border-[#1E293B] bg-transparent px-5 py-3.5 text-[17px] sm:text-[19px] font-medium text-[#0F172A] transition-colors hover:bg-white/65 cursor-pointer"
+                    className="group/dl inline-flex whitespace-nowrap items-center gap-2 rounded-[12px] border border-[#1E293B] bg-white/60 px-5 py-3.5 text-[15.5px] sm:text-[16.5px] font-medium text-[#0F172A] transition-all hover:bg-white cursor-pointer"
                   >
                     <span>Download the Syllabus</span>
-                    <ArrowDown className="h-5 w-5 stroke-[1.9]" />
-                  </button>
+                    <ArrowDown className="h-4 w-4 stroke-[2] transition-transform duration-200 group-hover/dl:translate-y-0.5" />
+                  </motion.button>
                 </div>
 
-                <p className="mt-5 text-[16px] sm:text-[17px] font-normal text-[#111827]">
+                <p className="mt-4 text-[15px] sm:text-[16px] font-normal text-[#111827]">
                   {COURSE_HERO.note}
                 </p>
               </motion.div>
@@ -324,15 +340,21 @@ export default function CourseHeroSection({
       >
         <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {HERO_STAT_STRIP.map((st) => (
-              <div key={st.value}>
+            {stats.map((st, idx) => (
+              <motion.div
+                key={st.value + st.label}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.35, delay: idx * 0.06 }}
+              >
                 <div className="text-[24px] sm:text-[28px] font-extrabold text-[#001F40]">
                   {st.value}
                 </div>
                 <div className="mt-1 text-[14.5px] sm:text-[15.5px] text-[#1E293B]">
                   {st.label}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
