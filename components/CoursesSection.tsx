@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
+  useInView,
   useMotionValueEvent,
   useScroll,
   useTransform,
@@ -32,7 +33,32 @@ export default function CoursesSection({
 }: CoursesSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [mobilePaused, setMobilePaused] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const runwayRef = useRef<HTMLDivElement | null>(null);
+  const wasDesktopRef = useRef<boolean | null>(null);
+  const mobileSwipeRef = useRef<{
+    startX: number;
+    startY: number;
+    axis: "x" | "y" | null;
+    didSwipe: boolean;
+  } | null>(null);
+  const isRunwayInView = useInView(runwayRef, { amount: 0.15 });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const syncViewport = () => {
+      const nextIsDesktop = mq.matches;
+      if (wasDesktopRef.current === true && !nextIsDesktop) {
+        setActiveIndex(0);
+        setMobilePaused(false);
+      }
+      wasDesktopRef.current = nextIsDesktop;
+      setIsDesktop(nextIsDesktop);
+    };
+    syncViewport();
+    mq.addEventListener("change", syncViewport);
+    return () => mq.removeEventListener("change", syncViewport);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: runwayRef,
@@ -62,6 +88,8 @@ export default function CoursesSection({
   );
 
   useMotionValueEvent(smoothStep, "change", (latest) => {
+    // Only sync scroll-driven stepping on md+ where the 460vh sticky runway is active
+    if (typeof window === "undefined" || window.innerWidth < 768) return;
     const rounded = Math.min(
       COURSES.length - 1,
       Math.max(0, Math.round(latest))
@@ -69,15 +97,14 @@ export default function CoursesSection({
     setActiveIndex((prev) => (prev !== rounded ? rounded : prev));
   });
 
-  // Mobile auto-cycle when not paused
+  // Mobile auto-cycle starts from 01 once the section enters view, unless paused
   useEffect(() => {
-    if (mobilePaused) return;
-    if (typeof window !== "undefined" && window.innerWidth >= 768) return;
+    if (isDesktop || mobilePaused || !isRunwayInView) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % COURSES.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, [mobilePaused]);
+  }, [isDesktop, mobilePaused, isRunwayInView]);
 
   const selectCourse = (idx: number) => {
     setActiveIndex(idx);
@@ -94,6 +121,47 @@ export default function CoursesSection({
           behavior: "smooth",
         });
       }
+    } else {
+      setMobilePaused(true);
+    }
+  };
+
+  const handleMobilePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if ((e.target as HTMLElement).closest("button")) return;
+    mobileSwipeRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      axis: null,
+      didSwipe: false,
+    };
+  };
+
+  const handleMobilePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const state = mobileSwipeRef.current;
+    if (!state) return;
+    const dx = e.clientX - state.startX;
+    const dy = e.clientY - state.startY;
+    if (!state.axis && Math.hypot(dx, dy) > 8) {
+      state.axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+      if (state.axis === "x") {
+        state.didSwipe = true;
+      }
+    }
+  };
+
+  const handleMobilePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const state = mobileSwipeRef.current;
+    mobileSwipeRef.current = null;
+    if (!state || state.axis !== "x") return;
+    const dx = e.clientX - state.startX;
+    if (Math.abs(dx) >= 40) {
+      setMobilePaused(true);
+      setActiveIndex((prev) =>
+        dx < 0
+          ? (prev + 1) % COURSES.length
+          : (prev - 1 + COURSES.length) % COURSES.length
+      );
     }
   };
 
@@ -205,8 +273,12 @@ export default function CoursesSection({
                         onClick={() => selectCourse(idx)}
                         aria-label={`Select course ${course.step}: ${course.title}`}
                         style={{ left: `${leftPct}%` }}
-                        className="group absolute top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center cursor-pointer focus:outline-none"
+                        className="group absolute top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center cursor-pointer touch-manipulation focus:outline-none"
                       >
+                        <span
+                          aria-hidden="true"
+                          className="absolute -inset-x-3 -top-8 -bottom-3"
+                        />
                         <span
                           className={`absolute bottom-full mb-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[15px] sm:text-[17px] leading-none transition-colors ${
                             isActive
@@ -315,10 +387,17 @@ export default function CoursesSection({
 
               {/* Mobile Responsive Active Card */}
               <div
-                className="md:hidden"
+                className="md:hidden select-none"
+                style={{ touchAction: "pan-y" }}
                 onMouseEnter={() => setMobilePaused(true)}
                 onMouseLeave={() => setMobilePaused(false)}
                 onTouchStart={() => setMobilePaused(true)}
+                onPointerDown={handleMobilePointerDown}
+                onPointerMove={handleMobilePointerMove}
+                onPointerUp={handleMobilePointerUp}
+                onPointerCancel={() => {
+                  mobileSwipeRef.current = null;
+                }}
               >
                 <motion.article
                   key={COURSES[activeIndex].step}

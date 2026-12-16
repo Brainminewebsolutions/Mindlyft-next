@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
+import { animate, motion, useInView, useMotionValue } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { LAB_SLIDES } from "@/content/homepageData";
 
@@ -10,6 +10,20 @@ export default function ExperienceSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const dragX = useMotionValue(0);
+  const dragStateRef = useRef<{
+    pointerId: number;
+    pointerType: string;
+    startX: number;
+    startY: number;
+    startTime: number;
+    axis: "x" | "y" | null;
+    lastDx: number;
+  } | null>(null);
+  const didDragRef = useRef(false);
+  const wheelAccumRef = useRef(0);
+  const lastWheelStepRef = useRef(0);
   const inView = useInView(sectionRef, { amount: 0.1 });
 
   const count = LAB_SLIDES.length;
@@ -24,8 +38,133 @@ export default function ExperienceSection() {
     return () => clearInterval(timer);
   }, [isPaused, inView, count]);
 
-  const handlePrev = () => setActiveIndex(prevIndex);
-  const handleNext = () => setActiveIndex(nextIndex);
+  const handlePrev = () =>
+    setActiveIndex((prev) => (prev - 1 + count) % count);
+  const handleNext = () => setActiveIndex((prev) => (prev + 1) % count);
+
+  useEffect(() => {
+    const stageEl = stageRef.current;
+    if (!stageEl) return;
+
+    const onWheel = (e: WheelEvent) => {
+      const horizontalDelta =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY)
+          ? e.deltaX
+          : e.shiftKey
+            ? e.deltaY
+            : 0;
+      if (horizontalDelta === 0) return;
+
+      e.preventDefault();
+      const now = Date.now();
+      if (now - lastWheelStepRef.current < 320) {
+        wheelAccumRef.current = 0;
+        return;
+      }
+
+      wheelAccumRef.current += horizontalDelta;
+      if (Math.abs(wheelAccumRef.current) >= 40) {
+        if (wheelAccumRef.current > 0) {
+          setActiveIndex((prev) => (prev + 1) % count);
+        } else {
+          setActiveIndex((prev) => (prev - 1 + count) % count);
+        }
+        wheelAccumRef.current = 0;
+        lastWheelStepRef.current = now;
+      }
+    };
+
+    stageEl.addEventListener("wheel", onWheel, { passive: false });
+    return () => stageEl.removeEventListener("wheel", onWheel);
+  }, [count]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if ((e.target as HTMLElement).closest("button")) return;
+
+    didDragRef.current = false;
+    dragStateRef.current = {
+      pointerId: e.pointerId,
+      pointerType: e.pointerType,
+      startX: e.clientX,
+      startY: e.clientY,
+      startTime: performance.now(),
+      axis: null,
+      lastDx: 0,
+    };
+    setIsPaused(true);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const state = dragStateRef.current;
+    if (!state || state.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - state.startX;
+    const dy = e.clientY - state.startY;
+    state.lastDx = dx;
+
+    if (!state.axis && Math.hypot(dx, dy) > 8) {
+      if (Math.abs(dx) >= Math.abs(dy)) {
+        state.axis = "x";
+        didDragRef.current = true;
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore if pointer capture is unavailable
+        }
+      } else {
+        state.axis = "y";
+      }
+    }
+
+    if (state.axis === "x") {
+      const clamped = Math.max(-180, Math.min(180, dx * 0.65));
+      dragX.set(clamped);
+    }
+  };
+
+  const finishDrag = (e: React.PointerEvent<HTMLDivElement>, cancelled = false) => {
+    const state = dragStateRef.current;
+    if (!state || state.pointerId !== e.pointerId) return;
+    dragStateRef.current = null;
+
+    if (state.axis === "x") {
+      try {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore if pointer capture was already released
+      }
+
+      const dx = cancelled ? 0 : e.clientX - state.startX;
+      const elapsed = Math.max(1, performance.now() - state.startTime);
+      const velocity = Math.abs(dx) / elapsed;
+      const shouldStep = !cancelled && (Math.abs(dx) >= 36 || (Math.abs(dx) >= 18 && velocity > 0.35));
+
+      if (shouldStep) {
+        if (dx < 0) {
+          handleNext();
+        } else {
+          handlePrev();
+        }
+      }
+
+      animate(dragX, 0, {
+        type: "spring",
+        stiffness: 320,
+        damping: 28,
+      });
+
+      window.setTimeout(() => {
+        didDragRef.current = false;
+      }, 0);
+    }
+
+    if (state.pointerType !== "mouse") {
+      setIsPaused(false);
+    }
+  };
 
   return (
     <section
@@ -67,75 +206,95 @@ export default function ExperienceSection() {
           </p>
         </motion.div>
 
-        {/* 3D Coverflow Stage */}
-        <div className="relative mx-auto mt-8 flex h-[280px] sm:h-[400px] lg:h-[444px] max-w-[1280px] items-center justify-center">
-          {LAB_SLIDES.map((slide, idx) => {
-            const isCenter = idx === activeIndex;
-            const isLeft = idx === prevIndex;
-            const isRight = idx === nextIndex;
-
-            let xPercent = "0%";
-            let scale = 1;
-            let zIndex = 20;
-            let opacity = 1;
-
-            if (isLeft) {
-              xPercent = "-38%";
-              scale = 0.84;
-              zIndex = 10;
-              opacity = 0.58;
-            } else if (isRight) {
-              xPercent = "38%";
-              scale = 0.84;
-              zIndex = 10;
-              opacity = 0.58;
-            } else if (!isCenter) {
-              xPercent = "0%";
-              scale = 0.72;
-              zIndex = 0;
-              opacity = 0;
+        {/* 3D Coverflow Stage (supports touch swipe, mouse drag, and horizontal wheel/trackpad scroll) */}
+        <div
+          ref={stageRef}
+          style={{ touchAction: "pan-y" }}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={(e) => finishDrag(e, false)}
+          onPointerCancel={(e) => finishDrag(e, true)}
+          onClickCapture={(e) => {
+            if (didDragRef.current) {
+              e.stopPropagation();
+              e.preventDefault();
             }
+          }}
+          className="relative mx-auto mt-8 flex h-[280px] sm:h-[400px] lg:h-[444px] max-w-[1280px] items-center justify-center select-none cursor-grab active:cursor-grabbing"
+        >
+          <motion.div
+            style={{ x: dragX }}
+            className="relative flex h-full w-full items-center justify-center"
+          >
+            {LAB_SLIDES.map((slide, idx) => {
+              const isCenter = idx === activeIndex;
+              const isLeft = idx === prevIndex;
+              const isRight = idx === nextIndex;
 
-            return (
-              <motion.div
-                key={slide.id}
-                onClick={() => {
-                  if (isLeft) handlePrev();
-                  if (isRight) handleNext();
-                }}
-                animate={{
-                  x: xPercent,
-                  scale,
-                  opacity,
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 210,
-                  damping: 26,
-                }}
-                style={{
-                  zIndex,
-                  pointerEvents: isCenter || isLeft || isRight ? "auto" : "none",
-                }}
-                className={`group absolute w-[84%] sm:w-[68%] lg:w-[776px] h-[250px] sm:h-[380px] lg:h-[434px] overflow-hidden rounded-[20px] ${
-                  isCenter
-                    ? "border-2 border-[#E7E4F6]/90 shadow-[0_26px_70px_rgba(22,19,51,0.92)]"
-                    : "cursor-pointer border border-[#E7E4F6]/20 shadow-2xl"
-                }`}
-              >
-                <Image
-                  src={slide.image}
-                  alt={slide.title}
-                  fill
-                  loading="eager"
-                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                />
-                {!isCenter && (
-                  <div className="absolute inset-0 bg-[#171436]/45 transition-opacity hover:bg-[#171436]/25" />
-                )}
-              </motion.div>
-            );
-          })}
+              let xPercent = "0%";
+              let scale = 1;
+              let zIndex = 20;
+              let opacity = 1;
+
+              if (isLeft) {
+                xPercent = "-38%";
+                scale = 0.84;
+                zIndex = 10;
+                opacity = 0.58;
+              } else if (isRight) {
+                xPercent = "38%";
+                scale = 0.84;
+                zIndex = 10;
+                opacity = 0.58;
+              } else if (!isCenter) {
+                xPercent = "0%";
+                scale = 0.72;
+                zIndex = 0;
+                opacity = 0;
+              }
+
+              return (
+                <motion.div
+                  key={slide.id}
+                  onClick={() => {
+                    if (isLeft) handlePrev();
+                    if (isRight) handleNext();
+                  }}
+                  animate={{
+                    x: xPercent,
+                    scale,
+                    opacity,
+                  }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 210,
+                    damping: 26,
+                  }}
+                  style={{
+                    zIndex,
+                    pointerEvents: isCenter || isLeft || isRight ? "auto" : "none",
+                  }}
+                  className={`group absolute w-[84%] sm:w-[68%] lg:w-[776px] h-[250px] sm:h-[380px] lg:h-[434px] overflow-hidden rounded-[20px] ${
+                    isCenter
+                      ? "border-2 border-[#E7E4F6]/90 shadow-[0_26px_70px_rgba(22,19,51,0.92)]"
+                      : "cursor-pointer border border-[#E7E4F6]/20 shadow-2xl"
+                  }`}
+                >
+                  <Image
+                    src={slide.image}
+                    alt={slide.title}
+                    fill
+                    loading="eager"
+                    draggable={false}
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                  {!isCenter && (
+                    <div className="absolute inset-0 bg-[#171436]/45 transition-opacity hover:bg-[#171436]/25" />
+                  )}
+                </motion.div>
+              );
+            })}
+          </motion.div>
 
           {/* Left & Right Circular Navigation Arrows on Center Card Edges */}
           <div className="pointer-events-none absolute inset-0 z-30 mx-auto flex max-w-[830px] items-center justify-between px-1 sm:px-0">
