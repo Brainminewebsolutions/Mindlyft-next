@@ -205,21 +205,26 @@ export default function CourseBottomSections({
             ].map((batch) => {
               const isSelected = selectedBatch === batch.name;
               return (
-                <article
-                  key={batch.name}
-                  className={`rounded-[20px] bg-white p-4 sm:p-5 shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-all ${
-                    isSelected ? "ring-2 ring-[#6D60E0]" : ""
-                  }`}
-                >
-                  <div className="relative h-[220px] sm:h-[285px] w-full overflow-hidden rounded-[14px] bg-[#EEF2FF]">
-                    <Image
-                      src={batch.image}
-                      alt={`${batch.name} at Akurdi campus`}
-                      fill
-                      loading="eager"
-                      className="object-cover"
-                    />
-                  </div>
+              <motion.div
+                key={batch.name}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45 }}
+                whileHover={{ y: -6 }}
+                className={`group rounded-[20px] bg-white p-4 sm:p-5 shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-all hover:shadow-[0_20px_44px_rgba(83,76,159,0.16)] ${
+                  isSelected ? "ring-2 ring-[#6D60E0]" : ""
+                }`}
+              >
+                <div className="relative h-[220px] sm:h-[285px] w-full overflow-hidden rounded-[14px] bg-[#EEF2FF]">
+                  <Image
+                    src={batch.image}
+                    alt={`${batch.name} at Akurdi campus`}
+                    fill
+                    loading="eager"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
 
                   <div className="mt-4 flex flex-wrap items-end justify-between gap-3 px-1 pb-1">
                     <div>
@@ -248,7 +253,7 @@ export default function CourseBottomSections({
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
-                </article>
+                </motion.div>
               );
             })}
           </div>

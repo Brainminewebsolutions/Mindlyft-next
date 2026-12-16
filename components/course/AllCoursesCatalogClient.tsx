@@ -156,12 +156,30 @@ export default function AllCoursesCatalogClient() {
     <SiteLayout>
       {({ openCounselling, openSyllabus }) => (
         <>
-          {/* Hero Section + Book Demo Form + 4-Stat Strip (Exact Screenshot Style) */}
+          {/* Hero Section + Book Demo Form + 4-Stat Strip */}
           <CourseHeroSection
             selectedBatch={selectedBatch}
             onChangeBatch={setSelectedBatch}
             highlightFormKey={highlightFormKey}
             onDownloadSyllabus={openSyllabus}
+            eyebrow="JOINT CERTIFICATION WITH C3iHUB, IIT KANPUR"
+            headline={
+              <>
+                AI Courses in Pune —{" "}
+                <span className="bg-gradient-to-r from-[#7C3AED] to-[#2563EB] bg-clip-text text-transparent">
+                  IIT Kanpur-Backed
+                </span>{" "}
+                Certification Programs
+              </>
+            }
+            description="AI certification courses in Pune spanning beginner foundations to advanced Agentic AI and AI Engineering. Every program is project-based, taught by practising industry professionals, and carries joint certification with C3iHub, IIT Kanpur. Fees are published openly on every course page — choose offline batches at our Akurdi campus, or hybrid and online formats built around a working week."
+            showPills={false}
+            stats={[
+              { value: "15+ Programs", label: "Offline, Hybrid & Online" },
+              { value: "C3iHub IITK", label: "Joint certification" },
+              { value: "₹4,999+", label: "Openly published fees" },
+              { value: "No-cost EMI", label: "Across all programs" },
+            ]}
           />
 
           {/* Market Need Section */}
@@ -293,9 +311,9 @@ export default function AllCoursesCatalogClient() {
             </div>
           </section>
 
-          {/* The Trail Ahead (01 - 06) */}
-          <section className="bg-white py-14 sm:py-18">
-            <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
+          {/* The Trail Ahead (01 - 06 Connected Line-Step Chart) */}
+          <section className="relative overflow-hidden bg-white py-16 sm:py-22">
+            <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -303,7 +321,7 @@ export default function AllCoursesCatalogClient() {
                 transition={{ duration: 0.45 }}
                 className="text-center"
               >
-                <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#6D60E0]">
+                <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#534C9F]">
                   The Trail Ahead
                 </p>
                 <h2 className="mt-2 text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#003385]">
@@ -315,27 +333,64 @@ export default function AllCoursesCatalogClient() {
                 </p>
               </motion.div>
 
-              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {TRAIL_STEPS.map((item, idx) => (
+              {/* Connected Step-Line Timeline Chart */}
+              <div className="relative mt-14">
+                {/* Desktop Horizontal Animated Connecting Line */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none hidden lg:block absolute top-[26px] left-[8%] right-[8%] h-[3px] rounded-full bg-[#E7E4F6]"
+                >
                   <motion.div
-                    key={item.step}
-                    initial={{ opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#534C9F] via-[#3B82F6] to-[#006CFF]"
+                  />
+                </div>
+
+                {/* Mobile Vertical Animated Connecting Line */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none lg:hidden absolute top-4 bottom-4 left-[23px] w-[3px] rounded-full bg-[#E7E4F6]"
+                >
+                  <motion.div
+                    initial={{ scaleY: 0 }}
+                    whileInView={{ scaleY: 1 }}
                     viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.35, delay: idx * 0.05 }}
-                    className="rounded-[16px] border border-[#E5E9F6] bg-[#F8FAFF] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#6D60E0]/40 hover:shadow-md"
-                  >
-                    <span className="inline-flex rounded-full bg-[#EEF2FF] px-3 py-1 text-[12.5px] font-bold text-[#003385]">
-                      {item.step}
-                    </span>
-                    <h3 className="mt-3 text-[19px] font-bold text-[#0F172A]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-[14.5px] text-[#334155]">
-                      {item.desc}
-                    </p>
-                  </motion.div>
-                ))}
+                    transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                    className="h-full w-full origin-top rounded-full bg-gradient-to-b from-[#534C9F] to-[#006CFF]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 lg:gap-4">
+                  {TRAIL_STEPS.map((item, idx) => (
+                    <motion.div
+                      key={item.step}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.45, delay: idx * 0.1 }}
+                      whileHover={{ y: -6 }}
+                      className="group relative flex lg:flex-col items-start lg:items-center gap-4 lg:gap-5 pl-14 lg:pl-0"
+                    >
+                      {/* Step Node Circle on Line */}
+                      <div className="absolute left-0 top-0 lg:static flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[3px] border-[#534C9F] bg-white text-[14px] font-extrabold text-[#312D63] shadow-[0_8px_20px_rgba(83,76,159,0.2)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#534C9F] group-hover:text-white z-10">
+                        {item.step}
+                      </div>
+
+                      {/* Step Card */}
+                      <div className="w-full rounded-[16px] border border-[#E7E4F6] bg-[#F8FAFF] p-5 lg:text-center shadow-sm transition-all duration-300 group-hover:border-[#534C9F]/45 group-hover:bg-white group-hover:shadow-[0_14px_30px_rgba(83,76,159,0.14)]">
+                        <h3 className="text-[17px] font-bold text-[#0F172A] group-hover:text-[#003385] transition-colors">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#334155]">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>

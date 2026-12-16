@@ -171,45 +171,89 @@ export default function CourseModulesAndTech({
         </div>
       </section>
 
-      {/* Tech Stack Cards Section */}
+      {/* Tech Stack Infinite Auto-Slider Marquee */}
       <section
-        className="py-14 sm:py-16"
+        className="overflow-hidden py-14 sm:py-16"
         style={{
           background:
             "linear-gradient(180deg, #ECE8FF 0%, #F4F1FF 65%, #FFFFFF 100%)",
         }}
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#0F172A]">
-            120 hours, from first prompt to production
-          </h2>
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.45 }}
+            className="text-center text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#0F172A]"
+          >
+            Tools &amp; Technologies Covered
+          </motion.h2>
 
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
-            {TECH_STACK_ITEMS.map((tech) => (
-              <div
-                key={tech.name}
-                className="flex h-[68px] items-center justify-center gap-2.5 rounded-[8px] bg-white px-4 shadow-[0_6px_18px_rgba(15,23,42,0.04)] transition-transform duration-200 hover:-translate-y-0.5"
-              >
+          <div className="marquee-wrapper mt-10 space-y-5 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <div className="animate-marquee gap-4 sm:gap-5">
+              {[
+                ...TECH_STACK_ITEMS.slice(0, 6),
+                ...TECH_STACK_ITEMS.slice(0, 6),
+                ...TECH_STACK_ITEMS.slice(0, 6),
+              ].map((tech, idx) => (
                 <div
-                  className={`relative shrink-0 ${
-                    tech.hideLabel ? "h-8 w-28" : "h-8 w-8"
-                  }`}
+                  key={`t1-${tech.name}-${idx}`}
+                  className="group flex h-[68px] w-[185px] sm:w-[210px] shrink-0 items-center justify-center gap-2.5 rounded-[10px] border border-transparent bg-white px-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#534C9F]/30 hover:shadow-[0_14px_28px_rgba(83,76,159,0.14)]"
                 >
-                  <Image
-                    src={tech.icon}
-                    alt={tech.name}
-                    fill
-                    loading="eager"
-                    className="object-contain"
-                  />
+                  <div
+                    className={`relative shrink-0 transition-transform duration-300 group-hover:scale-110 ${
+                      tech.hideLabel ? "h-8 w-28" : "h-8 w-8"
+                    }`}
+                  >
+                    <Image
+                      src={tech.icon}
+                      alt={tech.name}
+                      fill
+                      loading="eager"
+                      className="object-contain"
+                    />
+                  </div>
+                  {!tech.hideLabel && (
+                    <span className="text-[15.5px] font-semibold text-[#0F172A] whitespace-nowrap">
+                      {tech.name}
+                    </span>
+                  )}
                 </div>
-                {!tech.hideLabel && (
-                  <span className="text-[15.5px] font-semibold text-[#0F172A] whitespace-nowrap">
-                    {tech.name}
-                  </span>
-                )}
-              </div>
-            ))}
+              ))}
+            </div>
+
+            <div className="animate-marquee-reverse gap-4 sm:gap-5">
+              {[
+                ...TECH_STACK_ITEMS.slice(6),
+                ...TECH_STACK_ITEMS.slice(6),
+                ...TECH_STACK_ITEMS.slice(6),
+              ].map((tech, idx) => (
+                <div
+                  key={`t2-${tech.name}-${idx}`}
+                  className="group flex h-[68px] w-[185px] sm:w-[210px] shrink-0 items-center justify-center gap-2.5 rounded-[10px] border border-transparent bg-white px-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#534C9F]/30 hover:shadow-[0_14px_28px_rgba(83,76,159,0.14)]"
+                >
+                  <div
+                    className={`relative shrink-0 transition-transform duration-300 group-hover:scale-110 ${
+                      tech.hideLabel ? "h-8 w-28" : "h-8 w-8"
+                    }`}
+                  >
+                    <Image
+                      src={tech.icon}
+                      alt={tech.name}
+                      fill
+                      loading="eager"
+                      className="object-contain"
+                    />
+                  </div>
+                  {!tech.hideLabel && (
+                    <span className="text-[15.5px] font-semibold text-[#0F172A] whitespace-nowrap">
+                      {tech.name}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
