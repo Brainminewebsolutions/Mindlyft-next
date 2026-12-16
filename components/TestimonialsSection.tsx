@@ -273,7 +273,7 @@ export default function TestimonialsSection() {
                     fill
                     draggable={false}
                     loading="eager"
-                    className="object-cover object-top pt-3 pointer-events-none"
+                    className="object-cover object-top pointer-events-none transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
 
@@ -304,7 +304,7 @@ export default function TestimonialsSection() {
           </div>
         </div>
 
-        {/* 7 Interactive Progress Bar Segments */}
+        {/* Interactive Progress Bar Segments */}
         <div className="mt-7 flex items-center justify-center gap-2 px-4 sm:px-10">
           {TESTIMONIALS.map((item, idx) => {
             const isActive = idx === activeSlide;

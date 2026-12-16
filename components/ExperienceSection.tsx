@@ -89,6 +89,11 @@ export default function ExperienceSection() {
               scale = 0.84;
               zIndex = 10;
               opacity = 0.58;
+            } else if (!isCenter) {
+              xPercent = "0%";
+              scale = 0.72;
+              zIndex = 0;
+              opacity = 0;
             }
 
             return (
@@ -108,8 +113,11 @@ export default function ExperienceSection() {
                   stiffness: 210,
                   damping: 26,
                 }}
-                style={{ zIndex }}
-                className={`absolute w-[84%] sm:w-[68%] lg:w-[776px] h-[250px] sm:h-[380px] lg:h-[434px] overflow-hidden rounded-[20px] ${
+                style={{
+                  zIndex,
+                  pointerEvents: isCenter || isLeft || isRight ? "auto" : "none",
+                }}
+                className={`group absolute w-[84%] sm:w-[68%] lg:w-[776px] h-[250px] sm:h-[380px] lg:h-[434px] overflow-hidden rounded-[20px] ${
                   isCenter
                     ? "border-2 border-[#E7E4F6]/90 shadow-[0_26px_70px_rgba(22,19,51,0.92)]"
                     : "cursor-pointer border border-[#E7E4F6]/20 shadow-2xl"
@@ -120,8 +128,15 @@ export default function ExperienceSection() {
                   alt={slide.title}
                   fill
                   loading="eager"
-                  className="object-cover object-center"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
+                {isCenter && (
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#171436]/85 via-[#171436]/30 to-transparent px-6 py-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <p className="text-[15px] font-semibold text-[#F8F7FB]">
+                      {slide.title}
+                    </p>
+                  </div>
+                )}
                 {!isCenter && (
                   <div className="absolute inset-0 bg-[#171436]/45 transition-opacity hover:bg-[#171436]/25" />
                 )}

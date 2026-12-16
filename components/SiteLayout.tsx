@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ActionModal, { ModalKind } from "@/components/ActionModal";
@@ -38,15 +39,17 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
   };
 
   return (
-    <div className="min-h-screen w-full bg-white text-slate-900 overflow-x-hidden">
-      <Navbar onOpenSignIn={actions.openSignIn} />
-      <main>{children(actions)}</main>
-      <Footer onOpenSignIn={actions.openSignIn} />
-      <ActionModal
-        kind={modalKind}
-        contextLabel={modalContext}
-        onClose={() => setModalKind(null)}
-      />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen w-full bg-white text-slate-900 overflow-x-clip">
+        <Navbar onOpenSignIn={actions.openSignIn} />
+        <main>{children(actions)}</main>
+        <Footer onOpenSignIn={actions.openSignIn} />
+        <ActionModal
+          kind={modalKind}
+          contextLabel={modalContext}
+          onClose={() => setModalKind(null)}
+        />
+      </div>
+    </MotionConfig>
   );
 }

@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import CourseClient from "@/components/course/CourseClient";
+import AllCoursesCatalogClient from "@/components/course/AllCoursesCatalogClient";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   title:
-    "Agentic AI, LLMs & Generative AI Course in Pune | MindLyft AI Akurdi",
+    "AI Courses in Pune — IIT Kanpur-Backed Certification Programs | MindLyft AI",
   description:
-    "120-hour live, PhD-led Agentic AI, LLMs, RAG, LangChain, LangGraph and Fine-Tuning certification at MindLyft AI's Akurdi campus in Pune.",
+    "AI certification courses in Pune spanning beginner foundations to advanced Agentic AI, Machine Learning, Data Analytics, and Cybersecurity with C3iHub, IIT Kanpur.",
   path: "/courses",
   canonical: "/courses",
 });
 
 export default function CoursesPage() {
-  return <CourseClient />;
+  return <AllCoursesCatalogClient />;
 }

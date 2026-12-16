@@ -7,7 +7,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Mail, Phone } from "lucide-react";
 
 interface FooterProps {
-  onOpenSignIn: () => void;
+  onOpenSignIn?: () => void;
 }
 
 const WORDMARK_CHARS = Array.from("MindLyft AI");
@@ -126,6 +126,7 @@ function AnimatedFooterWordmark() {
 }
 
 export default function Footer({ onOpenSignIn }: FooterProps) {
+  void onOpenSignIn;
   return (
     <footer
       id="contact"
@@ -215,38 +216,29 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
             </h3>
             <ul className="mt-5 space-y-2.5 text-[18px] text-white/90">
               <li>
-                <Link href="/about-us" className="hover:text-[#99C0FF] transition-colors">
+                <Link href="/about-us" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="hover:text-[#99C0FF] transition-colors">
+                <Link href="/courses" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
                   Courses
                 </Link>
               </li>
               <li>
-                <Link href="/#workshops" className="hover:text-[#99C0FF] transition-colors">
+                <Link href="/#workshops" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
                   Blog
                 </Link>
               </li>
               <li>
-                <Link href="/#training-hub" className="hover:text-[#99C0FF] transition-colors">
+                <Link href="/#training-hub" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
                   Newsletter
                 </Link>
               </li>
               <li>
-                <a href="#contact" className="hover:text-[#99C0FF] transition-colors">
+                <a href="#contact" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
                   Contact
                 </a>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenSignIn}
-                  className="hover:text-[#99C0FF] transition-colors cursor-pointer"
-                >
-                  Login
-                </button>
               </li>
             </ul>
           </div>

@@ -7,7 +7,7 @@ import { Briefcase, ChevronLeft, ChevronRight } from "lucide-react";
 import { MENTORS } from "@/content/homepageData";
 
 export default function MentorsSection() {
-  // Default to Tushar Sharma (index 2) centered initially
+  // Default to Dr. Pallavi Bangare (index 2) centered initially
   const [centerIndex, setCenterIndex] = useState(2);
   const [isPaused, setIsPaused] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -27,8 +27,8 @@ export default function MentorsSection() {
     setCenterIndex((prev) => (prev - 1 + count) % count);
   const handleNext = () => setCenterIndex((prev) => (prev + 1) % count);
 
-  // Arrange the 5 mentors in slots [-2, -1, 0, +1, +2] around centerIndex
-  const slots = [-2, -1, 0, 1, 2].map((offset) => {
+  // Arrange the 4 mentors in slots [-1, 0, +1, +2] around centerIndex
+  const slots = [-1, 0, 1, 2].map((offset) => {
     const idx = (centerIndex + offset + count) % count;
     return { offset, idx, mentor: MENTORS[idx] };
   });
@@ -94,7 +94,7 @@ export default function MentorsSection() {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
                   whileHover={!isCenter ? { y: -4, scale: 1.03 } : undefined}
-                  className={`relative overflow-hidden cursor-pointer ${
+                  className={`group relative overflow-hidden cursor-pointer ${
                     isCenter
                       ? "h-[364px] w-[262px] rounded-[22px] border border-[#E7E4F6]/35 shadow-[0_22px_52px_rgba(49,45,99,0.36)]"
                       : "h-[266px] w-[196px] xl:w-[207px] rounded-[18px] bg-[#E7E4F6] border border-[#534C9F]/20 shadow-md"
@@ -108,20 +108,14 @@ export default function MentorsSection() {
                       : undefined
                   }
                 >
-                  {/* Mentor Cutout Portrait */}
-                  <div
-                    className={`relative h-full w-full ${
-                      isCenter ? "pt-6" : "pt-5"
-                    }`}
-                  >
+                  {/* Mentor Portrait */}
+                  <div className="relative h-full w-full">
                     <Image
                       src={mentor.image}
                       alt={mentor.name}
                       fill
                       loading="eager"
-                      className={`object-contain object-bottom ${
-                        isCenter ? "px-1 pt-8" : "px-2 pt-5"
-                      }`}
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
 
@@ -199,7 +193,7 @@ export default function MentorsSection() {
                 src={MENTORS[centerIndex].image}
                 alt={MENTORS[centerIndex].name}
                 fill
-                className="object-contain object-bottom px-1 pt-8"
+                className="object-cover object-top"
               />
               <div
                 className="absolute inset-x-0 bottom-0 flex flex-col items-center px-3 pb-4 pt-20 text-center text-white"

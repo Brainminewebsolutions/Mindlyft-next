@@ -77,7 +77,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Blogs", href: "/#workshops" },
   { label: "Resources", href: "/#experience" },
   { label: "About Us", href: "/about-us" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -224,66 +223,57 @@ export const HUB_FEATURES: HubFeature[] = [
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 1,
-    name: "Sanket Khabiya",
+    name: "Atharva Thakare",
     quote:
-      "Mindlyft AI is a great place for anyone looking to explore and upskill in the field of Artificial Intelligence. The facility is well-organized, the environment is professional, and the team is knowledgeable and supportive.",
-    rating: "4.5/5",
-    image: "/images/testimonial-1.png",
+      "MindLyft AI gave me hands-on exposure to Python, Machine Learning, and Generative AI projects. The in-person mentorship and structured guidance at the Akurdi campus helped me build real confidence for technical interviews.",
+    rating: "4.8/5",
+    image: "/images/01_Atharva Thakare_5_LPA.jpeg",
     backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
   },
   {
     id: 2,
-    name: "Sneha Kulkarni",
+    name: "Dhananjay Solanke",
     quote:
-      "Mindlyft AI is a great place for anyone looking to explore and upskill in the field of Artificial Intelligence. The facility is well-organized, the environment is professional, and the team is knowledgeable and supportive.",
-    rating: "4.8/5",
-    image: "/images/testimonial-2.png",
+      "The live project mentorship and practical labs at MindLyft AI bridged the gap between classroom concepts and production engineering. Every module was focused on real-world problem solving.",
+    rating: "4.9/5",
+    image: "/images/02_Dhananjay Solanke_11_LPA.jpeg",
     backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
   {
     id: 3,
-    name: "Rohan Deshmukh",
+    name: "Mrunmayee Pusadkar",
     quote:
-      "The live project mentorship at Akurdi campus helped me transition into Generative AI engineering. Every concept from RAG to multi-agent systems was taught hands-on with real datasets.",
-    rating: "4.9/5",
-    image: "/images/mentor-5.png",
+      "From data analytics to AI workflows, the trainers explain every concept clearly and support you through every assignment. The portfolio projects and mock interviews made a huge difference.",
+    rating: "4.8/5",
+    image: "/images/03_Mrunmayee Pusadkar_5_LPA.jpeg",
     backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F3ECE2 100%)",
   },
   {
     id: 4,
-    name: "Aditi Joshi",
+    name: "Vaishnavi Ingale",
     quote:
-      "Working inside the Kalam Lab alongside experienced practitioners gave me complete confidence during technical interviews. The curriculum aligns directly with what Pune tech teams hire for.",
-    rating: "4.7/5",
-    image: "/images/mentor-4.png",
+      "Working inside the MindLyft AI lab alongside experienced mentors gave me complete clarity on modern AI tools and deployment. The curriculum directly matches what tech teams hire for.",
+    rating: "4.9/5",
+    image: "/images/04_Vaishnavi Ingale_7_LPA.jpeg",
     backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
   {
     id: 5,
-    name: "Aarav Patil",
+    name: "Vallabh Padhye",
     quote:
-      "From Python fundamentals to deploying production LLM apps, the mentors guided every step personally. Their mock interviews and portfolio reviews made all the difference.",
-    rating: "4.8/5",
-    image: "/images/mentor-2.png",
+      "From Python foundations to building end-to-end LLM and RAG applications, the mentors guided every step personally. Their code reviews and career support were invaluable.",
+    rating: "4.9/5",
+    image: "/images/05_Vallabh Padhye_10_LPA.jpeg",
     backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
   },
   {
     id: 6,
-    name: "Priya Nair",
+    name: "Surita Sahu",
     quote:
-      "Hands-on workshops, structured doubt-solving, and IIT Kanpur C3iHub joint certification gave my analytics career a huge boost within months.",
-    rating: "4.9/5",
-    image: "/images/mentor-1.png",
-    backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
-  },
-  {
-    id: 7,
-    name: "Vikram Shinde",
-    quote:
-      "The faculty genuinely cares until you land the role. The practical labs and peer learning culture at MindLyft AI are unmatched in Pune.",
+      "Hands-on workshops, structured doubt-solving, and supportive faculty created the best learning environment. I gained practical skills I could immediately demonstrate in interviews.",
     rating: "4.8/5",
-    image: "/images/mentor-3.png",
-    backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
+    image: "/images/06_Surita Sahu_4_LPA.jpeg",
+    backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
 ];
 
@@ -364,61 +354,103 @@ export const WORKSHOPS: WorkshopItem[] = [
 
 export const LAB_SLIDES: LabSlide[] = [
   {
-    id: "kalam-lab",
+    id: "exp-1",
+    title: "MindLyft AI Campus & Learning Space",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM.jpg",
+  },
+  {
+    id: "exp-2",
     title: "Kalam Lab — Collaborative AI Engineering",
-    image: "/images/lab-1.jpg",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (2).jpg",
   },
   {
-    id: "cyber-war-room",
-    title: "Cybersecurity War Room & Center",
-    image: "/images/lab-3.jpg",
+    id: "exp-3",
+    title: "Interactive Classroom Session",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (3).jpg",
   },
   {
-    id: "project-studio",
-    title: "Applied ML & Data Studio",
-    image: "/images/lab-2.jpg",
+    id: "exp-4",
+    title: "Hands-On AI Workshop",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (4).jpg",
+  },
+  {
+    id: "exp-5",
+    title: "Live Mentor Guidance",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (5).jpg",
+  },
+  {
+    id: "exp-6",
+    title: "In-Person Technical Training",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (6).jpg",
+  },
+  {
+    id: "exp-7",
+    title: "Collaborative Student Team Lab",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (7).jpg",
+  },
+  {
+    id: "exp-8",
+    title: "Immersive AI & VR Innovation",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (8).jpg",
+  },
+  {
+    id: "exp-9",
+    title: "Applied Technology Lab",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (9).jpg",
+  },
+  {
+    id: "exp-10",
+    title: "Simulation & Hands-On Practice",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (10).jpg",
+  },
+  {
+    id: "exp-11",
+    title: "MindLyft AI Seminar & Discussion",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (11).jpg",
+  },
+  {
+    id: "exp-12",
+    title: "Cybersecurity War Room & Training",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (12).jpg",
+  },
+  {
+    id: "exp-13",
+    title: "Akurdi Center Cohort Session",
+    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (13).jpg",
   },
 ];
 
 export const MENTORS: MentorItem[] = [
   {
-    id: "ananya-deshmukh",
-    name: "Dr. Ananya Deshmukh",
-    role: "Principal AI Research Mentor",
-    experience: "9+ Year Experience",
-    guided: "400+ Students",
-    image: "/images/mentor-1.png",
-  },
-  {
-    id: "rohit-kulkarni",
-    name: "Rohit Kulkarni",
-    role: "Lead ML Systems Architect",
+    id: "dipak-ghule",
+    name: "Dipak Ghule",
+    role: "Data Analytics & BI Mentor",
     experience: "8+ Year Experience",
     guided: "350+ Students",
-    image: "/images/mentor-2.png",
+    image: "/images/Dipak Ghule.jpeg",
   },
   {
-    id: "tushar-sharma",
-    name: "Tushar Sharma",
-    role: "Industry Expert & Lead Mentor",
+    id: "mahesh-panhale",
+    name: "Mahesh Panhale",
+    role: "AI Systems & Engineering Mentor",
     experience: "10+ Year Experience",
-    guided: "500+ Students",
-    image: "/images/mentor-3.png",
-  },
-  {
-    id: "meera-joshi",
-    name: "Meera Joshi",
-    role: "Generative AI & NLP Lead",
-    experience: "7+ Year Experience",
-    guided: "320+ Students",
-    image: "/images/mentor-4.png",
-  },
-  {
-    id: "siddharth-patil",
-    name: "Siddharth Patil",
-    role: "Cybersecurity & Data Mentor",
-    experience: "11+ Year Experience",
     guided: "450+ Students",
-    image: "/images/mentor-5.png",
+    image: "/images/Mahesh Panhale.jpeg",
+  },
+  {
+    id: "pallavi-bangare",
+    name: "Dr. Pallavi Bangare",
+    role: "PhD · AI, ML & Security Lead",
+    experience: "19+ Year Experience",
+    guided: "1,000+ Students",
+    image: "/images/Pallavi Bangare.jpeg",
+  },
+  {
+    id: "vishal-dahibhate",
+    name: "Vishal Dahibhate",
+    role: "Applied AI & Automation Mentor",
+    experience: "7+ Year Experience",
+    guided: "300+ Students",
+    image: "/images/Vishal Dahibhate.jpeg",
   },
 ];

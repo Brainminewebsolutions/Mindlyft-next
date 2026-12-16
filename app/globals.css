@@ -17,18 +17,25 @@
   --font-serif-brand: var(--font-lora), "Lora", Georgia, serif;
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: #f8f7fb;
-  color: #312d63;
-  overflow-x: clip;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
 
-body {
-  background: #f8f7fb;
-  color: #312d63;
-  font-family: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow-x: clip;
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 /* Infinite bidirectional logo marquees that pause cleanly on hover */
@@ -50,39 +57,6 @@ body {
   }
 }
 
-.marquee-track-left {
-  animation: marquee-scroll-left 32s linear infinite;
-  will-change: transform;
-}
-
-.marquee-track-right {
-  animation: marquee-scroll-right 34s linear infinite;
-  will-change: transform;
-}
-
-.marquee-row:hover .marquee-track-left,
-.marquee-row:hover .marquee-track-right,
-.marquee-row:focus-within .marquee-track-left,
-.marquee-row:focus-within .marquee-track-right {
-  animation-play-state: paused;
-}
-
-/* Hide scrollbars cleanly for interactive scroll-snap containers */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Vertical workshop strip label */
-.writing-vertical-rl {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-
 /* Hero kinetic gradient text & holographic scan animations */
 @keyframes hero-gradient-shift {
   0% {
@@ -96,13 +70,51 @@ body {
   }
 }
 
-.hero-gradient-text {
-  background-size: 200% auto;
-  animation: hero-gradient-shift 7s ease-in-out infinite;
-}
+@layer utilities {
+  .marquee-track-left {
+    animation: marquee-scroll-left 32s linear infinite;
+    will-change: transform;
+  }
 
-@media (prefers-reduced-motion: reduce) {
+  .marquee-track-right {
+    animation: marquee-scroll-right 34s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-row:hover .marquee-track-left,
+  .marquee-row:hover .marquee-track-right,
+  .marquee-row:focus-within .marquee-track-left,
+  .marquee-row:focus-within .marquee-track-right {
+    animation-play-state: paused;
+  }
+
+  /* Hide scrollbars cleanly for interactive scroll-snap containers */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Vertical workshop strip label */
+  .writing-vertical-rl {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
   .hero-gradient-text {
-    animation: none;
+    background-size: 200% auto;
+    animation: hero-gradient-shift 7s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-gradient-text,
+    .marquee-track-left,
+    .marquee-track-right {
+      animation: none;
+      will-change: auto;
+    }
   }
 }
