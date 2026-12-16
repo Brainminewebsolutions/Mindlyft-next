@@ -133,17 +133,17 @@ export default function CourseBottomSections({
               <div className="lg:col-span-7 flex flex-col justify-between gap-5">
                 {/* Support Perks Card */}
                 <div className="rounded-[14px] bg-white p-6 sm:p-7 shadow-sm">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-5 gap-x-6">
-                    <div className="flex items-center gap-3 text-[16px] sm:text-[17.5px] text-[#0F172A]">
-                      <CheckCircle2 className="h-6 w-6 shrink-0 text-white fill-[#14AE00]" />
-                      <span>Resume and LinkedIn support</span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 items-center">
+                    <div className="flex items-center gap-3 text-[15.5px] sm:text-[16px] font-medium text-[#0F172A]">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-white fill-[#14AE00]" />
+                      <span>Resume &amp; LinkedIn support</span>
                     </div>
-                    <div className="flex items-center gap-3 text-[16px] sm:text-[17.5px] text-[#0F172A]">
-                      <CheckCircle2 className="h-6 w-6 shrink-0 text-white fill-[#14AE00]" />
+                    <div className="flex items-center gap-3 text-[15.5px] sm:text-[16px] font-medium text-[#0F172A]">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-white fill-[#14AE00]" />
                       <span>GitHub portfolio review</span>
                     </div>
-                    <div className="flex items-center gap-3 sm:col-span-2 sm:justify-center text-[16px] sm:text-[17.5px] text-[#0F172A]">
-                      <CheckCircle2 className="h-6 w-6 shrink-0 text-white fill-[#14AE00]" />
+                    <div className="flex items-center gap-3 sm:col-span-2 text-[15.5px] sm:text-[16px] font-medium text-[#0F172A]">
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-white fill-[#14AE00]" />
                       <span>Mock technical interviews with feedback</span>
                     </div>
                   </div>
