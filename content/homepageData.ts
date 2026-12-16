@@ -82,13 +82,13 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: "graduation-trophy",
+    id: "ai-builders-lab",
     headlineTop: "Learn AI by building it.",
     headlineBottom: "Launch a career that lasts.",
     description:
       "Master Data Analytics, Generative AI, Agentic AI & Cybersecurity through hands-on projects, expert mentorship, and IIT Kanpur's C3iHub joint certification.",
-    image: "/images/hero-graduation.jpg",
-    imageAlt: "Graduation celebration with trophy at MindLyft AI",
+    image: "/images/lab-1.jpg",
+    imageAlt: "Mentor guiding learners building AI pipelines at MindLyft Kalam Lab",
   },
   {
     id: "kalam-lab",
@@ -96,8 +96,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     headlineBottom: "Train inside the Kalam Lab.",
     description:
       "Collaborate directly with industry architects on LLM pipelines, Agentic workflows, and enterprise data engineering at our Akurdi, Pune innovation center.",
-    image: "/images/lab-1.jpg",
-    imageAlt: "Students and mentor collaborating at MindLyft Kalam Lab",
+    image: "/images/course-1.jpg",
+    imageAlt: "Neural AI architecture & enterprise intelligence systems",
   },
   {
     id: "cyber-war-room",
@@ -106,7 +106,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     description:
       "From foundational Python and Analytics to Cybersecurity War Room simulations, every cohort is designed around real hiring benchmarks.",
     image: "/images/lab-2.jpg",
-    imageAlt: "Learners building AI projects together at MindLyft campus",
+    imageAlt: "Learners collaborating on analytics and AI projects at MindLyft campus",
   },
 ];
 

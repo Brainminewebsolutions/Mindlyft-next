@@ -9,7 +9,7 @@ export default function WorkshopsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section id="workshops" className="relative bg-white py-20 sm:py-24">
+    <section id="workshops" className="relative bg-[#F8F7FB] py-12 sm:py-16">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         {/* Heading Block */}
         <motion.div
@@ -19,20 +19,20 @@ export default function WorkshopsSection() {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h2 className="text-[30px] sm:text-[39.5px] font-extrabold tracking-tight text-[#003385]">
+          <h2 className="text-[30px] sm:text-[39.5px] font-extrabold tracking-tight text-[#312D63]">
             WORKSHOPS &amp; WEBINARS
           </h2>
-          <p className="mt-2.5 text-[19px] sm:text-[24.9px] font-medium text-[#0B0F19]">
+          <p className="mt-2.5 text-[19px] sm:text-[24.9px] font-medium text-[#403A82]">
             FREE AI WORKSHOPS AND WEBINARS IN PUNE
           </p>
-          <p className="mx-auto mt-3 max-w-[1080px] text-[15.5px] sm:text-[18.7px] text-[#111827]">
+          <p className="mx-auto mt-3 max-w-[1080px] text-[15.5px] sm:text-[18.7px] text-[#312D63]/85">
             Experience our teaching, labs and faculty firsthand through free
             workshops. Available at Akurdi campus and online.
           </p>
         </motion.div>
 
         {/* Desktop 8-Panel Horizontal Expanding Accordion */}
-        <div className="mt-12 hidden lg:flex h-[411px] w-full gap-[18px]">
+        <div className="mt-8 hidden lg:flex h-[411px] w-full gap-[18px]">
           {WORKSHOPS.map((item, idx) => {
             const isExpanded = idx === activeIndex;
             return (

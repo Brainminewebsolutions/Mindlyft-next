@@ -1,33 +1,51 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { LAB_SLIDES } from "@/content/homepageData";
 
 export default function ExperienceSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const inView = useInView(sectionRef, { amount: 0.1 });
 
   const count = LAB_SLIDES.length;
   const prevIndex = (activeIndex - 1 + count) % count;
   const nextIndex = (activeIndex + 1) % count;
+
+  useEffect(() => {
+    if (isPaused || !inView) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, 3800);
+    return () => clearInterval(timer);
+  }, [isPaused, inView, count]);
 
   const handlePrev = () => setActiveIndex(prevIndex);
   const handleNext = () => setActiveIndex(nextIndex);
 
   return (
     <section
+      ref={sectionRef}
       id="experience"
-      className="relative overflow-hidden bg-black py-24 sm:py-28 text-white"
+      className="relative overflow-hidden py-12 sm:py-16 text-white"
+      style={{
+        background:
+          "radial-gradient(54rem 34rem at 50% 60%, rgba(83, 76, 159, 0.34), transparent 72%), linear-gradient(180deg, #171436 0%, #24204E 55%, #312D63 100%)",
+      }}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Purple Horizon Glow Background */}
+      {/* Atmospheric Horizon Background */}
       <div className="pointer-events-none absolute inset-0">
         <Image
           src="/images/experience-bg.jpg"
           alt=""
           fill
-          className="object-cover object-bottom opacity-90"
+          className="object-cover object-bottom opacity-45 mix-blend-screen"
         />
       </div>
 
@@ -41,16 +59,16 @@ export default function ExperienceSection() {
           className="text-center"
         >
           <h2 className="text-[30px] sm:text-[39.5px] font-bold tracking-tight">
-            <span className="text-white">Experience </span>
-            <span className="text-[#7FA8FF]">The MindLyft</span>
+            <span className="text-[#F8F7FB]">Experience </span>
+            <span className="text-[#E7E4F6]">The MindLyft</span>
           </h2>
-          <p className="mt-2.5 text-[15.5px] sm:text-[18.7px] text-white/90">
+          <p className="mt-2.5 text-[15.5px] sm:text-[18.7px] text-[#E7E4F6]/90">
             Experience the Kalam Lab, Cybersecurity War Room &amp; Center
           </p>
         </motion.div>
 
         {/* 3D Coverflow Stage */}
-        <div className="relative mx-auto mt-14 flex h-[280px] sm:h-[400px] lg:h-[444px] max-w-[1280px] items-center justify-center">
+        <div className="relative mx-auto mt-8 flex h-[280px] sm:h-[400px] lg:h-[444px] max-w-[1280px] items-center justify-center">
           {LAB_SLIDES.map((slide, idx) => {
             const isCenter = idx === activeIndex;
             const isLeft = idx === prevIndex;
@@ -93,8 +111,8 @@ export default function ExperienceSection() {
                 style={{ zIndex }}
                 className={`absolute w-[84%] sm:w-[68%] lg:w-[776px] h-[250px] sm:h-[380px] lg:h-[434px] overflow-hidden rounded-[20px] ${
                   isCenter
-                    ? "border-2 border-white/90 shadow-[0_26px_70px_rgba(0,0,0,0.9)]"
-                    : "cursor-pointer border border-white/15 shadow-2xl"
+                    ? "border-2 border-[#E7E4F6]/90 shadow-[0_26px_70px_rgba(22,19,51,0.92)]"
+                    : "cursor-pointer border border-[#E7E4F6]/20 shadow-2xl"
                 }`}
               >
                 <Image
@@ -105,7 +123,7 @@ export default function ExperienceSection() {
                   className="object-cover object-center"
                 />
                 {!isCenter && (
-                  <div className="absolute inset-0 bg-black/40 transition-opacity hover:bg-black/25" />
+                  <div className="absolute inset-0 bg-[#171436]/45 transition-opacity hover:bg-[#171436]/25" />
                 )}
               </motion.div>
             );
@@ -119,7 +137,7 @@ export default function ExperienceSection() {
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.94 }}
               onClick={handlePrev}
-              className="pointer-events-auto flex h-[44px] w-[44px] sm:h-[56px] sm:w-[56px] items-center justify-center rounded-full bg-white text-black shadow-xl transition-colors hover:bg-slate-100 cursor-pointer"
+              className="pointer-events-auto flex h-[44px] w-[44px] sm:h-[56px] sm:w-[56px] items-center justify-center rounded-full bg-[#F8F7FB] text-[#312D63] shadow-xl transition-colors hover:bg-[#E7E4F6] cursor-pointer"
             >
               <ArrowLeft className="h-5 w-5 sm:h-6 sm:w-6 stroke-[2]" />
             </motion.button>
@@ -130,11 +148,31 @@ export default function ExperienceSection() {
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.94 }}
               onClick={handleNext}
-              className="pointer-events-auto flex h-[44px] w-[44px] sm:h-[56px] sm:w-[56px] items-center justify-center rounded-full bg-white text-black shadow-xl transition-colors hover:bg-slate-100 cursor-pointer"
+              className="pointer-events-auto flex h-[44px] w-[44px] sm:h-[56px] sm:w-[56px] items-center justify-center rounded-full bg-[#F8F7FB] text-[#312D63] shadow-xl transition-colors hover:bg-[#E7E4F6] cursor-pointer"
             >
               <ArrowRight className="h-5 w-5 sm:h-6 sm:w-6 stroke-[2]" />
             </motion.button>
           </div>
+        </div>
+
+        {/* Auto-scroll Slide Indicators */}
+        <div className="mt-6 flex items-center justify-center gap-2.5">
+          {LAB_SLIDES.map((slide, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={slide.id}
+                type="button"
+                aria-label={`View lab slide: ${slide.title}`}
+                onClick={() => setActiveIndex(idx)}
+                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? "w-8 bg-[#E7E4F6]"
+                    : "w-2.5 bg-[#534C9F]/60 hover:bg-[#E7E4F6]/60"
+                }`}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

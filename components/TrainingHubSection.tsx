@@ -9,7 +9,7 @@ export default function TrainingHubSection() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   return (
-    <section id="training-hub" className="relative pt-12 pb-20 sm:pb-28">
+    <section id="training-hub" className="relative pt-8 pb-12 sm:pb-14">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         {/* Heading Block */}
         <motion.div
@@ -19,13 +19,13 @@ export default function TrainingHubSection() {
           transition={{ duration: 0.55 }}
           className="text-center"
         >
-          <h2 className="text-[30px] sm:text-[39.5px] font-extrabold tracking-tight text-[#071D49]">
+          <h2 className="text-[30px] sm:text-[39.5px] font-extrabold tracking-tight text-[#312D63]">
             Mindlyft is Industry Training Hub
           </h2>
-          <p className="mt-2.5 text-[20px] sm:text-[24.9px] font-medium text-[#0B0F19]">
+          <p className="mt-2.5 text-[20px] sm:text-[24.9px] font-medium text-[#403A82]">
             Why Choose MindLyft AI for AI Training in Pune?
           </p>
-          <p className="mx-auto mt-3.5 max-w-[1095px] text-[15.5px] sm:text-[18.7px] leading-[1.6] text-[#111827]">
+          <p className="mx-auto mt-3.5 max-w-[1095px] text-[15.5px] sm:text-[18.7px] leading-[1.6] text-[#312D63]/85">
             We are an AI-first institute in Pune built on three things learners
             consistently ask for: teachers who have actually done the work, a
             syllabus that matches what companies are hiring for, and genuine
@@ -34,15 +34,15 @@ export default function TrainingHubSection() {
         </motion.div>
 
         {/* Desktop Interactive 4-Card + Glowing Circuit Hub */}
-        <div className="relative mx-auto mt-12 hidden lg:block h-[555px] max-w-[1260px]">
+        <div className="relative mx-auto mt-8 hidden lg:block h-[545px] max-w-[1260px]">
           {/* Central Glowing Circuit & Rings Visual */}
           <div className="pointer-events-none absolute left-1/2 top-[22px] w-[854px] -translate-x-1/2">
             <motion.div
               animate={{
                 filter:
                   hoveredIdx !== null
-                    ? "drop-shadow(0 0 24px rgba(0, 180, 255, 0.45))"
-                    : "drop-shadow(0 0 10px rgba(0, 140, 255, 0.22))",
+                    ? "drop-shadow(0 0 26px rgba(83, 76, 159, 0.5))"
+                    : "drop-shadow(0 0 12px rgba(64, 58, 130, 0.25))",
               }}
               transition={{ duration: 0.35 }}
               className="relative"
@@ -74,7 +74,7 @@ export default function TrainingHubSection() {
                 {/* Path 1: Card 1 (top-left) -> inner left ring */}
                 <motion.path
                   d="M 110 82 L 315 82 Q 388 82 388 152 L 388 308"
-                  stroke={hoveredIdx === 0 ? "#67E8F9" : "#38BDF8"}
+                  stroke={hoveredIdx === 0 ? "#E7E4F6" : "#534C9F"}
                   strokeWidth={hoveredIdx === 0 ? 4 : 2.5}
                   strokeLinecap="round"
                   strokeDasharray="34 260"
@@ -87,7 +87,7 @@ export default function TrainingHubSection() {
                 {/* Path 2: Card 2 (top-right) -> inner right ring */}
                 <motion.path
                   d="M 744 82 L 539 82 Q 452 82 452 152 L 452 308"
-                  stroke={hoveredIdx === 1 ? "#67E8F9" : "#38BDF8"}
+                  stroke={hoveredIdx === 1 ? "#E7E4F6" : "#534C9F"}
                   strokeWidth={hoveredIdx === 1 ? 4 : 2.5}
                   strokeLinecap="round"
                   strokeDasharray="34 260"
@@ -105,7 +105,7 @@ export default function TrainingHubSection() {
                 {/* Path 3: Card 3 (bottom-left) -> outer left ring */}
                 <motion.path
                   d="M 88 175 L 258 175 Q 332 175 332 242 L 332 328"
-                  stroke={hoveredIdx === 2 ? "#67E8F9" : "#38BDF8"}
+                  stroke={hoveredIdx === 2 ? "#E7E4F6" : "#534C9F"}
                   strokeWidth={hoveredIdx === 2 ? 4 : 2.5}
                   strokeLinecap="round"
                   strokeDasharray="30 240"
@@ -123,7 +123,7 @@ export default function TrainingHubSection() {
                 {/* Path 4: Card 4 (bottom-right) -> outer right ring */}
                 <motion.path
                   d="M 766 175 L 578 175 Q 505 175 505 242 L 505 328"
-                  stroke={hoveredIdx === 3 ? "#67E8F9" : "#38BDF8"}
+                  stroke={hoveredIdx === 3 ? "#E7E4F6" : "#534C9F"}
                   strokeWidth={hoveredIdx === 3 ? 4 : 2.5}
                   strokeLinecap="round"
                   strokeDasharray="30 240"
@@ -162,13 +162,13 @@ export default function TrainingHubSection() {
                 whileHover={{ y: -5, scale: 1.025 }}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
-                className={`absolute ${posClass} z-10 w-[280px] rounded-[12px] p-5 text-white shadow-[0_14px_30px_rgba(93,95,239,0.28)] transition-shadow hover:shadow-[0_18px_38px_rgba(37,99,235,0.38)] cursor-default`}
+                className={`absolute ${posClass} z-10 w-[280px] rounded-[12px] border border-[#E7E4F6]/30 p-5 text-white shadow-[0_14px_30px_rgba(49,45,99,0.26)] transition-shadow hover:shadow-[0_18px_38px_rgba(83,76,159,0.4)] cursor-default`}
                 style={{
                   background:
-                    "linear-gradient(150deg, #98B2FF 0%, #6D62E4 100%)",
+                    "linear-gradient(150deg, #534C9F 0%, #403A82 60%, #312D63 100%)",
                 }}
               >
-                <div className="flex h-[24px] w-[24px] items-center justify-center rounded-[4px] bg-white text-[13.5px] font-bold text-[#5E5FE4] shadow-xs">
+                <div className="flex h-[24px] w-[24px] items-center justify-center rounded-[4px] bg-[#E7E4F6] text-[13.5px] font-bold text-[#312D63] shadow-xs">
                   {feat.number}
                 </div>
                 <h3 className="mt-2.5 text-[16px] font-bold leading-snug text-white">
@@ -192,12 +192,13 @@ export default function TrainingHubSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="rounded-[12px] p-5 text-white shadow-lg"
+              className="rounded-[12px] border border-[#E7E4F6]/30 p-5 text-white shadow-lg"
               style={{
-                background: "linear-gradient(150deg, #98B2FF 0%, #6D62E4 100%)",
+                background:
+                  "linear-gradient(150deg, #534C9F 0%, #403A82 60%, #312D63 100%)",
               }}
             >
-              <div className="flex h-6 w-6 items-center justify-center rounded bg-white text-sm font-bold text-[#5E5FE4]">
+              <div className="flex h-6 w-6 items-center justify-center rounded bg-[#E7E4F6] text-sm font-bold text-[#312D63]">
                 {feat.number}
               </div>
               <h3 className="mt-2.5 text-base font-bold">{feat.title}</h3>

@@ -1,8 +1,13 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { Calendar, Clock, User } from "lucide-react";
 import { COURSES } from "@/content/homepageData";
 
@@ -11,76 +16,121 @@ interface CoursesSectionProps {
 }
 
 const CARD_HEIGHT = 366;
-const CARD_GAP = 52;
+const CARD_GAP = 40;
 const STEP_STRIDE = CARD_HEIGHT + CARD_GAP;
+const DOT_POSITIONS = [3.3, 19.3, 35.3, 51.4, 67.4, 83.2];
+
+// Stepped plateau keyframes: hold cleanly on each full-size card, then glide smoothly to the next
+const SCROLL_INPUT = [
+  0.0, 0.1, 0.18, 0.28, 0.36, 0.46, 0.54, 0.64, 0.72, 0.82, 0.9, 1.0,
+];
+const SCROLL_STEP_OUTPUT = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5];
+const REST_PROGRESS_AT_STEP = [0.05, 0.23, 0.41, 0.59, 0.77, 0.95];
 
 export default function CoursesSection({
   onBookCounselling,
 }: CoursesSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
-  const isProgrammaticScroll = useRef(false);
+  const [mobilePaused, setMobilePaused] = useState(false);
+  const runwayRef = useRef<HTMLDivElement | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: runwayRef,
+    offset: ["start start", "end end"],
+  });
+
+  const smoothStep = useTransform(
+    scrollYProgress,
+    SCROLL_INPUT,
+    SCROLL_STEP_OUTPUT,
+    { clamp: true }
+  );
+
+  const trackY = useTransform(smoothStep, (val) => -val * STEP_STRIDE);
+
+  const progressWidth = useTransform(
+    smoothStep,
+    [0, 1, 2, 3, 4, 5],
+    [
+      `${DOT_POSITIONS[1]}%`,
+      `${DOT_POSITIONS[2]}%`,
+      `${DOT_POSITIONS[3]}%`,
+      `${DOT_POSITIONS[4]}%`,
+      `${DOT_POSITIONS[5]}%`,
+      "100%",
+    ]
+  );
+
+  useMotionValueEvent(smoothStep, "change", (latest) => {
+    const rounded = Math.min(
+      COURSES.length - 1,
+      Math.max(0, Math.round(latest))
+    );
+    setActiveIndex((prev) => (prev !== rounded ? rounded : prev));
+  });
+
+  // Mobile auto-cycle when not paused
+  useEffect(() => {
+    if (mobilePaused) return;
+    if (typeof window !== "undefined" && window.innerWidth >= 768) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % COURSES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [mobilePaused]);
 
   const selectCourse = (idx: number) => {
     setActiveIndex(idx);
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    isProgrammaticScroll.current = true;
-    el.scrollTo({
-      top: idx * STEP_STRIDE,
-      behavior: "smooth",
-    });
-    window.setTimeout(() => {
-      isProgrammaticScroll.current = false;
-    }, 550);
-  };
-
-  const handleScroll = () => {
-    if (isProgrammaticScroll.current) return;
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const idx = Math.min(
-      COURSES.length - 1,
-      Math.max(0, Math.round(el.scrollTop / STEP_STRIDE))
-    );
-    if (idx !== activeIndex) {
-      setActiveIndex(idx);
+    const runway = runwayRef.current;
+    if (!runway || typeof window === "undefined") return;
+    if (window.innerWidth >= 768) {
+      const rect = runway.getBoundingClientRect();
+      const runwayTop = window.scrollY + rect.top;
+      const scrollableDistance = runway.offsetHeight - window.innerHeight;
+      if (scrollableDistance > 0) {
+        const targetProgress = REST_PROGRESS_AT_STEP[idx] ?? 0;
+        window.scrollTo({
+          top: runwayTop + scrollableDistance * targetProgress,
+          behavior: "smooth",
+        });
+      }
     }
   };
 
-  // Progress width across the 6-step horizontal timeline (dot 01 at ~3.3% .. dot 06 at ~83.2%)
-  const dotPositions = [3.3, 19.3, 35.3, 51.4, 67.4, 83.2];
-
   return (
-    <div id="courses" className="relative pt-14 pb-2">
+    <section id="courses" className="relative pt-10 pb-2">
+      {/* Heading Block scrolls naturally ABOVE the pinned number line */}
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-0">
-        {/* Heading Block */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.5 }}
           className="text-center px-2"
         >
-          <h2 className="text-[30px] sm:text-[39.5px] font-extrabold tracking-tight text-[#003385]">
+          <h2 className="text-[30px] sm:text-[39.5px] font-extrabold tracking-tight text-[#312D63]">
             OUR AI COURSES IN PUNE
           </h2>
-          <p className="mt-2.5 text-[19px] sm:text-[24.9px] font-normal text-[#0B0F19]">
+          <p className="mt-2 text-[19px] sm:text-[24.9px] font-normal text-[#403A82]">
             Expert-led course designed to take you from fundamentals to mastery.
           </p>
-          <p className="mx-auto mt-3 max-w-[610px] text-[15.5px] sm:text-[18.7px] leading-[1.6] text-[#111827]">
+          <p className="mx-auto mt-2.5 max-w-[610px] text-[15.5px] sm:text-[18.7px] leading-[1.55] text-[#312D63]/85">
             10 programs spanning foundations to advanced specialisations,
             available in offline, online and hybrid formats.
           </p>
 
           {/* 3 Action Buttons */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4 sm:gap-9">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4 sm:gap-8">
             <motion.button
               type="button"
               whileHover={{ y: -2, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => onBookCounselling()}
-              className="h-[52px] min-w-[196px] rounded-[8px] bg-black px-6 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-neutral-800 cursor-pointer"
+              className="h-[48px] min-w-[192px] rounded-[8px] px-6 text-[14px] font-semibold text-white shadow-[0_10px_24px_rgba(83,76,159,0.28)] transition-all hover:brightness-110 cursor-pointer"
+              style={{
+                background:
+                  "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
+              }}
             >
               Book Free Counselling
             </motion.button>
@@ -91,7 +141,7 @@ export default function CoursesSection({
               rel="noopener noreferrer"
               whileHover={{ y: -2, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex h-[52px] min-w-[186px] items-center justify-center rounded-[8px] border border-[#334155] bg-transparent px-7 text-[14px] font-semibold text-black transition-colors hover:bg-white/70"
+              className="inline-flex h-[48px] min-w-[180px] items-center justify-center rounded-[8px] border border-[#403A82]/55 bg-[#F8F7FB]/90 px-7 text-[14px] font-semibold text-[#312D63] transition-colors hover:bg-white hover:border-[#534C9F]"
             >
               WhatsApp Us
             </motion.a>
@@ -100,212 +150,235 @@ export default function CoursesSection({
               href="#contact"
               whileHover={{ y: -2, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex h-[52px] min-w-[214px] items-center justify-center rounded-[8px] border border-[#334155] bg-transparent px-6 text-[14px] font-semibold text-black transition-colors hover:bg-white/70"
+              className="inline-flex h-[48px] min-w-[208px] items-center justify-center rounded-[8px] border border-[#403A82]/55 bg-[#F8F7FB]/90 px-6 text-[14px] font-semibold text-[#312D63] transition-colors hover:bg-white hover:border-[#534C9F]"
             >
               Visit Us in Akurdi, Pune
             </motion.a>
           </div>
         </motion.div>
+      </div>
 
-        {/* 01 - 06 Interactive Progress Timeline */}
-        <div className="relative mt-14 mx-auto w-full max-w-[1440px]">
-          <div className="relative h-[56px] w-full select-none">
-            {/* Background full-width track line */}
-            <div className="absolute left-0 right-0 top-[36px] h-[2px] bg-[#94A3B8]/80" />
+      {/* Sticky Runway starts AT the 01-06 number line (heading scrolls away above) */}
+      <div ref={runwayRef} className="relative mt-4 md:mt-5 md:h-[460vh]">
+        <div className="md:sticky md:top-[74px] md:pt-4 md:pb-6">
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-0 py-1">
+            {/* 01 - 06 Interactive Progress Timeline */}
+            <div className="relative mx-auto w-full max-w-[1440px]">
+              <div className="relative pt-6 pb-1 w-full select-none">
+                <div className="relative h-[28px] w-full">
+                  {/* Background full-width track line vertically centered on the dots */}
+                  <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-[#534C9F]/25" />
 
-            {/* Animated Navy Progress Line */}
-            <motion.div
-              className="absolute left-0 top-[35.5px] h-[3px] bg-[#001484]"
-              animate={{
-                width: `${
-                  activeIndex < COURSES.length - 1
-                    ? dotPositions[activeIndex + 1]
-                    : 100
-                }%`,
-              }}
-              transition={{ type: "spring", stiffness: 220, damping: 28 }}
-            />
-
-            {/* Step Dots & Labels */}
-            {COURSES.map((course, idx) => {
-              const leftPct = dotPositions[idx];
-              const isActive = idx === activeIndex;
-              const isCompleted = idx <= activeIndex;
-
-              return (
-                <button
-                  key={course.step}
-                  type="button"
-                  onClick={() => selectCourse(idx)}
-                  aria-label={`Select course ${course.step}: ${course.title}`}
-                  style={{ left: `${leftPct}%` }}
-                  className="group absolute top-0 -translate-x-1/2 flex flex-col items-center cursor-pointer focus:outline-none"
-                >
-                  <span
-                    className={`mb-2 text-[15px] sm:text-[17px] transition-colors ${
-                      isActive
-                        ? "font-semibold text-[#001484]"
-                        : isCompleted
-                          ? "font-medium text-[#0F172A]"
-                          : "font-normal text-[#1E293B]"
-                    }`}
-                  >
-                    {course.step}
-                  </span>
-                  <motion.span
-                    animate={{
-                      scale: isActive ? 1.15 : 1,
-                      backgroundColor: isCompleted ? "#001484" : "#8C8C8C",
+                  {/* Desktop Continuous Scroll-Driven Progress Line */}
+                  <motion.div
+                    className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 h-[3px] rounded-r-full"
+                    style={{
+                      width: progressWidth,
+                      background:
+                        "linear-gradient(90deg, #312D63 0%, #403A82 55%, #534C9F 100%)",
                     }}
-                    transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                    className={`block h-[24px] w-[24px] sm:h-[27px] sm:w-[27px] rounded-full shadow-sm transition-shadow ${
-                      isActive
-                        ? "ring-4 ring-[#001484]/20"
-                        : "group-hover:ring-4 group-hover:ring-[#001484]/15"
-                    }`}
                   />
-                </button>
-              );
-            })}
-          </div>
-        </div>
 
-        {/* Scroll-Snap / Step-Animated Stacked Course Showcase (Matches PDF clipped second-card peek!) */}
-        <div className="mx-auto mt-8 max-w-[964px] px-2 sm:px-4 lg:px-0">
-          {/* Desktop Scroll-Snap Frame matching 366px card + 52px gap + 44px peek of next card */}
-          <div
-            ref={scrollContainerRef}
-            onScroll={handleScroll}
-            className="hidden md:block h-[462px] overflow-y-auto snap-y snap-mandatory no-scrollbar scroll-smooth"
-          >
-            <div className="flex flex-col gap-[52px] pb-[96px]">
-              {COURSES.map((course, idx) => {
-                const isNext = idx === activeIndex + 1;
-                return (
-                  <motion.article
-                    key={course.step}
-                    onClick={() => {
-                      if (idx !== activeIndex) selectCourse(idx);
-                    }}
-                    initial={false}
+                  {/* Mobile Step Progress Line */}
+                  <motion.div
+                    className="md:hidden absolute left-0 top-1/2 -translate-y-1/2 h-[3px] bg-[#403A82]"
                     animate={{
-                      opacity: idx === activeIndex ? 1 : 0.94,
-                      scale: idx === activeIndex ? 1 : 0.992,
+                      width: `${
+                        activeIndex < COURSES.length - 1
+                          ? DOT_POSITIONS[activeIndex + 1]
+                          : 100
+                      }%`,
                     }}
-                    transition={{ duration: 0.35 }}
-                    className={`snap-start relative flex h-[366px] w-full shrink-0 overflow-hidden rounded-[22px] bg-[#202020] shadow-[0_18px_40px_rgba(15,23,42,0.16)] ${
-                      isNext ? "cursor-pointer" : ""
-                    }`}
-                  >
-                    {/* Left Content */}
-                    <div className="flex w-[48.5%] flex-col justify-between px-9 py-9 text-white">
-                      <div>
-                        <h3 className="text-[20px] font-bold leading-[1.34] text-white">
-                          {course.title}
-                        </h3>
-                        <p className="mt-3.5 text-[15.5px] leading-[1.46] text-white/85">
-                          {course.description}
-                        </p>
+                    transition={{ type: "spring", stiffness: 220, damping: 28 }}
+                  />
 
-                        <ul className="mt-5 space-y-2 text-[15px] text-white/90">
-                          <li className="flex items-center gap-2.5">
-                            <Calendar className="h-4 w-4 text-slate-400 shrink-0" />
-                            <span>{course.date}</span>
-                          </li>
-                          <li className="flex items-center gap-2.5">
-                            <Clock className="h-4 w-4 text-slate-400 shrink-0" />
-                            <span>{course.time}</span>
-                          </li>
-                          <li className="flex items-center gap-2.5">
-                            <User className="h-4 w-4 text-slate-400 shrink-0" />
-                            <span>{course.instructor}</span>
-                          </li>
-                        </ul>
-                      </div>
+                  {/* Step Dots & Labels */}
+                  {COURSES.map((course, idx) => {
+                    const leftPct = DOT_POSITIONS[idx];
+                    const isActive = idx === activeIndex;
+                    const isCompleted = idx <= activeIndex;
 
-                      <div>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onBookCounselling(course.title);
-                          }}
-                          className="inline-flex h-[34px] items-center justify-center rounded-[6px] border border-[#4C64B8] px-4 text-[10.5px] font-medium text-white transition-colors hover:bg-[#4C64B8]/30 cursor-pointer"
+                    return (
+                      <button
+                        key={course.step}
+                        type="button"
+                        onClick={() => selectCourse(idx)}
+                        aria-label={`Select course ${course.step}: ${course.title}`}
+                        style={{ left: `${leftPct}%` }}
+                        className="group absolute top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center cursor-pointer focus:outline-none"
+                      >
+                        <span
+                          className={`absolute bottom-full mb-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[15px] sm:text-[17px] leading-none transition-colors ${
+                            isActive
+                              ? "font-semibold text-[#312D63]"
+                              : isCompleted
+                                ? "font-medium text-[#403A82]"
+                                : "font-normal text-[#312D63]/65"
+                          }`}
                         >
-                          Book a Free Counselling
-                        </button>
+                          {course.step}
+                        </span>
+                        <motion.span
+                          animate={{
+                            scale: isActive ? 1.15 : 1,
+                            backgroundColor: isCompleted ? "#403A82" : "#B8B3DC",
+                          }}
+                          transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                          className={`block h-[24px] w-[24px] sm:h-[26px] sm:w-[26px] rounded-full shadow-sm transition-shadow ${
+                            isActive
+                              ? "ring-4 ring-[#534C9F]/25"
+                              : "group-hover:ring-4 group-hover:ring-[#534C9F]/15"
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Full-Size Single-Card Window (366px exact height — ZERO half-cut overhanging card!) */}
+            <div className="mx-auto mt-4 max-w-[964px] px-2 sm:px-4 lg:px-0">
+              <div className="hidden md:block relative h-[366px] overflow-hidden rounded-[22px] shadow-[0_18px_40px_rgba(49,45,99,0.2)]">
+                <motion.div
+                  style={{ y: trackY }}
+                  className="flex flex-col gap-[40px] will-change-transform"
+                >
+                  {COURSES.map((course, idx) => (
+                    <article
+                      key={course.step}
+                      onClick={() => {
+                        if (idx !== activeIndex) selectCourse(idx);
+                      }}
+                      className={`relative flex h-[366px] w-full shrink-0 overflow-hidden rounded-[22px] border border-[#534C9F]/35 ${
+                        idx !== activeIndex ? "cursor-pointer" : ""
+                      }`}
+                      style={{
+                        background:
+                          "linear-gradient(135deg, #252150 0%, #312D63 55%, #403A82 100%)",
+                      }}
+                    >
+                      {/* Left Content — Original Card Size & Typography */}
+                      <div className="flex w-[48.5%] flex-col justify-between px-9 py-9 text-white">
+                        <div>
+                          <h3 className="text-[20px] font-bold leading-[1.34] text-white">
+                            {course.title}
+                          </h3>
+                          <p className="mt-3.5 text-[15.5px] leading-[1.46] text-[#E7E4F6]/90">
+                            {course.description}
+                          </p>
+
+                          <ul className="mt-5 space-y-2 text-[15px] text-[#F8F7FB]/90">
+                            <li className="flex items-center gap-2.5">
+                              <Calendar className="h-4 w-4 text-[#E7E4F6]/75 shrink-0" />
+                              <span>{course.date}</span>
+                            </li>
+                            <li className="flex items-center gap-2.5">
+                              <Clock className="h-4 w-4 text-[#E7E4F6]/75 shrink-0" />
+                              <span>{course.time}</span>
+                            </li>
+                            <li className="flex items-center gap-2.5">
+                              <User className="h-4 w-4 text-[#E7E4F6]/75 shrink-0" />
+                              <span>{course.instructor}</span>
+                            </li>
+                          </ul>
+                        </div>
+
+                        <div>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onBookCounselling(course.title);
+                            }}
+                            className="inline-flex h-[34px] items-center justify-center rounded-[6px] border border-[#E7E4F6]/45 bg-[#534C9F]/40 px-4 text-[10.5px] font-medium text-white transition-colors hover:bg-[#534C9F] cursor-pointer"
+                          >
+                            Book a Free Counselling
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Right Course Visual */}
+                      <div className="relative h-full w-[51.5%] overflow-hidden bg-[#1D1A42]">
+                        <Image
+                          src={course.image}
+                          alt={course.imageAlt}
+                          fill
+                          loading="eager"
+                          className="object-cover object-center transition-transform duration-700 hover:scale-105"
+                        />
+                      </div>
+                    </article>
+                  ))}
+                </motion.div>
+              </div>
+
+              {/* Mobile Responsive Active Card */}
+              <div
+                className="md:hidden"
+                onMouseEnter={() => setMobilePaused(true)}
+                onMouseLeave={() => setMobilePaused(false)}
+                onTouchStart={() => setMobilePaused(true)}
+              >
+                <motion.article
+                  key={COURSES[activeIndex].step}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="overflow-hidden rounded-[20px] border border-[#534C9F]/30 text-white shadow-xl"
+                  style={{
+                    background:
+                      "linear-gradient(145deg, #252150 0%, #312D63 55%, #403A82 100%)",
+                  }}
+                >
+                  <div className="relative h-[220px] w-full">
+                    <Image
+                      src={COURSES[activeIndex].image}
+                      alt={COURSES[activeIndex].imageAlt}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <span className="text-xs font-semibold text-[#E7E4F6]">
+                      Program {COURSES[activeIndex].step} / 06
+                    </span>
+                    <h3 className="mt-1 text-lg font-bold">
+                      {COURSES[activeIndex].title}
+                    </h3>
+                    <p className="mt-2 text-sm text-[#E7E4F6]/90">
+                      {COURSES[activeIndex].description}
+                    </p>
+                    <div className="mt-4 space-y-1.5 text-sm text-[#F8F7FB]/90">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="h-4 w-4 text-[#E7E4F6]/75" />
+                        <span>{COURSES[activeIndex].date}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Clock className="h-4 w-4 text-[#E7E4F6]/75" />
+                        <span>{COURSES[activeIndex].time}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <User className="h-4 w-4 text-[#E7E4F6]/75" />
+                        <span>{COURSES[activeIndex].instructor}</span>
                       </div>
                     </div>
-
-                    {/* Right Course Visual */}
-                    <div className="relative h-full w-[51.5%] overflow-hidden bg-black">
-                      <Image
-                        src={course.image}
-                        alt={course.imageAlt}
-                        fill
-                        loading="eager"
-                        className="object-cover object-center transition-transform duration-700 hover:scale-105"
-                      />
-                    </div>
-                  </motion.article>
-                );
-              })}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onBookCounselling(COURSES[activeIndex].title)
+                      }
+                      className="mt-5 rounded-[6px] border border-[#E7E4F6]/45 bg-[#534C9F]/45 px-4 py-2 text-xs font-medium text-white hover:bg-[#534C9F]"
+                    >
+                      Book a Free Counselling
+                    </button>
+                  </div>
+                </motion.article>
+              </div>
             </div>
-          </div>
-
-          {/* Mobile Responsive Active Card */}
-          <div className="md:hidden">
-            <motion.article
-              key={COURSES[activeIndex].step}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden rounded-[20px] bg-[#202020] text-white shadow-xl"
-            >
-              <div className="relative h-[220px] w-full">
-                <Image
-                  src={COURSES[activeIndex].image}
-                  alt={COURSES[activeIndex].imageAlt}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="p-6">
-                <span className="text-xs font-semibold text-blue-300">
-                  Program {COURSES[activeIndex].step} / 06
-                </span>
-                <h3 className="mt-1 text-lg font-bold">
-                  {COURSES[activeIndex].title}
-                </h3>
-                <p className="mt-2 text-sm text-white/85">
-                  {COURSES[activeIndex].description}
-                </p>
-                <div className="mt-4 space-y-1.5 text-sm text-white/90">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-slate-400" />
-                    <span>{COURSES[activeIndex].date}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-slate-400" />
-                    <span>{COURSES[activeIndex].time}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <User className="h-4 w-4 text-slate-400" />
-                    <span>{COURSES[activeIndex].instructor}</span>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onBookCounselling(COURSES[activeIndex].title)}
-                  className="mt-5 rounded-[6px] border border-[#4C64B8] px-4 py-2 text-xs font-medium text-white hover:bg-[#4C64B8]/30"
-                >
-                  Book a Free Counselling
-                </button>
-              </div>
-            </motion.article>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

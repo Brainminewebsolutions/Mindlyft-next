@@ -35,7 +35,7 @@ export default function HomeClient() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-white text-slate-900 overflow-x-hidden">
+    <div className="min-h-screen w-full bg-[#F8F7FB] text-[#312D63] overflow-x-clip">
       <Navbar onOpenSignIn={openSignIn} />
 
       <main>
@@ -44,12 +44,12 @@ export default function HomeClient() {
           onDownloadSyllabus={openSyllabus}
         />
 
-        {/* Continuous Ice-Blue to Lavender Atmospheric Canvas Matching Figma PDF */}
+        {/* Continuous #F8F7FB to #E7E4F6 Atmospheric Canvas */}
         <div
           className="relative"
           style={{
             background:
-              "linear-gradient(180deg, #FFFFFF 0%, #E1F2FF 4%, #CBE8FD 18%, #DDECFF 45%, #E3E7FF 72%, #EBE8FF 96%, #ECEBFF 100%)",
+              "linear-gradient(180deg, #F8F7FB 0%, #EFEBF9 12%, #E7E4F6 36%, #EFEBF9 70%, #E7E4F6 92%, #F8F7FB 100%)",
           }}
         >
           <CoursesSection onBookCounselling={openCounselling} />

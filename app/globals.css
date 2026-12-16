@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #f8f7fb;
+  --foreground: #312d63;
+  --brand-primary: #534c9f;
+  --brand-secondary: #403a82;
+  --brand-lavender: #e7e4f6;
+  --brand-surface: #f8f7fb;
+  --brand-deep: #312d63;
 }
 
 @theme inline {
@@ -14,15 +19,52 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #ffffff;
-  color: #0f172a;
+  background-color: #f8f7fb;
+  color: #312d63;
+  overflow-x: clip;
 }
 
 body {
-  background: #ffffff;
-  color: #0f172a;
+  background: #f8f7fb;
+  color: #312d63;
   font-family: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Infinite bidirectional logo marquees that pause cleanly on hover */
+@keyframes marquee-scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  animation: marquee-scroll-left 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-right {
+  animation: marquee-scroll-right 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-row:hover .marquee-track-left,
+.marquee-row:hover .marquee-track-right,
+.marquee-row:focus-within .marquee-track-left,
+.marquee-row:focus-within .marquee-track-right {
+  animation-play-state: paused;
 }
 
 /* Hide scrollbars cleanly for interactive scroll-snap containers */
@@ -39,4 +81,28 @@ body {
 .writing-vertical-rl {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
+}
+
+/* Hero kinetic gradient text & holographic scan animations */
+@keyframes hero-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-gradient-text {
+  background-size: 200% auto;
+  animation: hero-gradient-shift 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gradient-text {
+    animation: none;
+  }
 }

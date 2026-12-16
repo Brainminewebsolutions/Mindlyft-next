@@ -1,12 +1,128 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Mail, Phone } from "lucide-react";
 
 interface FooterProps {
   onOpenSignIn: () => void;
+}
+
+const WORDMARK_CHARS = Array.from("MindLyft AI");
+
+function AnimatedFooterWordmark() {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const pointerX = useMotionValue(0.5);
+  const pointerY = useMotionValue(0.5);
+  const smoothX = useSpring(pointerX, { stiffness: 160, damping: 24 });
+  const smoothY = useSpring(pointerY, { stiffness: 160, damping: 24 });
+  const glowLeft = useTransform(smoothX, [0, 1], ["15%", "85%"]);
+  const glowTop = useTransform(smoothY, [0, 1], ["25%", "75%"]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    pointerX.set((e.clientX - rect.left) / rect.width);
+    pointerY.set((e.clientY - rect.top) / rect.height);
+  };
+
+  const handleMouseLeave = () => {
+    pointerX.set(0.5);
+    pointerY.set(0.5);
+  };
+
+  return (
+    <div
+      ref={wrapRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative mt-8 sm:mt-10 flex justify-center overflow-visible py-2"
+    >
+      {/* Ambient Breathing Violet-Cyan Aura Behind Wordmark */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: [0.38, 0.68, 0.38], scale: [0.96, 1.05, 0.96] }}
+        transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[140px] w-[72%] max-w-[680px] rounded-full blur-[54px]"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(139, 92, 246, 0.38) 0%, rgba(56, 189, 248, 0.35) 50%, rgba(158, 134, 247, 0.38) 100%)",
+        }}
+      />
+
+      {/* Interactive Cursor Spotlight */}
+      <motion.div
+        aria-hidden="true"
+        style={{ left: glowLeft, top: glowTop }}
+        className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 h-[130px] w-[220px] rounded-full blur-[42px] opacity-60"
+      >
+        <div className="h-full w-full rounded-full bg-sky-400/35" />
+      </motion.div>
+
+      {/* Staggered Kinetic Wordmark */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        aria-label="MindLyft AI"
+        className="relative z-10 inline-flex items-baseline justify-center font-[family-name:var(--font-lora)] text-[52px] sm:text-[88px] lg:text-[112px] font-normal leading-[1.08] tracking-[-0.01em] select-none"
+      >
+        {WORDMARK_CHARS.map((char, idx) => {
+          if (char === " ") {
+            return (
+              <span key={`space-${idx}`} className="w-[0.28em]" aria-hidden="true">
+                {" "}
+              </span>
+            );
+          }
+
+          return (
+            <motion.span
+              key={`char-${idx}`}
+              initial={{ opacity: 0, y: 22, filter: "blur(5px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.5,
+                delay: idx * 0.035,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="inline-block"
+            >
+              <motion.span
+                animate={{ y: [0, -4, 0] }}
+                transition={{
+                  duration: 3.4,
+                  repeat: Infinity,
+                  delay: idx * 0.14,
+                  ease: "easeInOut",
+                }}
+                whileHover={{
+                  y: -11,
+                  scale: 1.09,
+                  transition: { type: "spring", stiffness: 360, damping: 18 },
+                }}
+                className="hero-gradient-text inline-block bg-clip-text text-transparent cursor-default"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(110deg, #A78BFA 0%, #818CF8 25%, #38BDF8 52%, #E0E7FF 74%, #9E86F7 100%)",
+                  backgroundSize: "260% 100%",
+                  animationDelay: `${-idx * 0.32}s`,
+                }}
+              >
+                {char}
+              </motion.span>
+            </motion.span>
+          );
+        })}
+      </motion.div>
+    </div>
+  );
 }
 
 export default function Footer({ onOpenSignIn }: FooterProps) {
@@ -16,10 +132,10 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
       className="relative overflow-hidden text-white"
       style={{
         background:
-          "linear-gradient(180deg, #070709 0%, #090612 56%, #221042 100%)",
+          "linear-gradient(180deg, #161333 0%, #24204E 52%, #312D63 100%)",
       }}
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-[60px] pt-16 sm:pt-20 pb-10">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-[60px] pt-12 sm:pt-14 pb-8">
         {/* 4-Column Top Grid */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Logo + Address + Socials */}
@@ -198,24 +314,14 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
         </div>
 
         {/* Hairline Divider */}
-        <div className="mt-16 border-t border-white/15 pt-7">
+        <div className="mt-10 border-t border-white/15 pt-6">
           <p className="text-[16px] sm:text-[18px] text-white/90">
             © 2026 MindLyft AI. All rights reserved.
           </p>
         </div>
 
-        {/* Oversized Serif Brand Wordmark at Footer Bottom */}
-        <div className="mt-10 sm:mt-12 text-center">
-          <span
-            className="inline-block font-[family-name:var(--font-lora)] text-[56px] sm:text-[88px] lg:text-[112px] font-normal leading-none tracking-[-0.01em] bg-clip-text text-transparent select-none"
-            style={{
-              backgroundImage:
-                "linear-gradient(90deg, #8F80EC 0%, #6A88F8 50%, #9E86F7 100%)",
-            }}
-          >
-            MindLyft AI
-          </span>
-        </div>
+        {/* Oversized Animated Serif Brand Wordmark at Footer Bottom */}
+        <AnimatedFooterWordmark />
       </div>
     </footer>
   );
