@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Award,
   Calendar,
-  ChevronDown,
   Clock,
   Cpu,
   Globe,
@@ -26,6 +25,7 @@ import {
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import WorkshopNetworkCanvas from "@/components/workshops/WorkshopNetworkCanvas";
+import courseStyles from "@/components/course/MotionCourse.module.css";
 import styles from "@/components/workshops/Workshops.module.css";
 import {
   WORKSHOP_FAQS,
@@ -88,7 +88,6 @@ export default function WorkshopsMainClient() {
   const [searchQuery, setSearchQuery] = useState("");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showStickyBar, setShowStickyBar] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const heroRef = useRef<HTMLElement | null>(null);
 
   const mouseX = useMotionValue(0);
@@ -203,40 +202,40 @@ export default function WorkshopsMainClient() {
             style={{ transform: `scaleX(${scrollProgress})` }}
           />
 
-          {/* Hero Section (Homepage Cosmic Dark + Crisp White/Gradient Typography + Full-Color Showcase) */}
+          {/* Hero Section (Compact spacing matching homepage & single course page) */}
           <section
             id="hero"
             ref={heroRef}
             onMouseMove={handleHeroMouseMove}
             onMouseLeave={handleHeroMouseLeave}
-            className="relative flex min-h-[90vh] items-center overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] pt-24 text-white"
+            className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] pt-8 pb-10 text-white sm:pt-10 sm:pb-12"
           >
             <WorkshopNetworkCanvas />
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-24 top-20 h-80 w-80 rounded-full bg-[#534C9F]/25 blur-[120px]"
+              className="pointer-events-none absolute -left-24 top-8 h-80 w-80 rounded-full bg-[#534C9F]/25 blur-[120px]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-sky-500/15 blur-[130px]"
+              className="pointer-events-none absolute -right-24 bottom-6 h-96 w-96 rounded-full bg-sky-500/15 blur-[130px]"
             />
 
-            <div className="relative z-10 mx-auto grid w-full max-w-[1220px] grid-cols-1 items-center gap-12 px-6 pb-20 pt-10 lg:grid-cols-[1.08fr_0.92fr] lg:pb-24 lg:pt-14">
+            <div className="relative z-10 mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-8 px-6 lg:grid-cols-[1.08fr_0.92fr]">
               <div>
-                <div className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[13.5px] font-semibold text-slate-200 backdrop-blur-md">
+                <div className="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[12.5px] font-medium text-slate-200 backdrop-blur-md">
                   <span className="h-2 w-2 rounded-full bg-sky-400" />
                   <span>Akurdi, Pune · Free · In Person &amp; Online</span>
                 </div>
 
-                <h1 className="text-[42px] font-extrabold leading-[1.06] tracking-[-0.025em] text-white sm:text-[58px] lg:text-[68px]">
+                <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[42px] lg:text-[48px] xl:text-[54px]">
                   Free AI Workshops
                   <span className="mt-1 block bg-gradient-to-r from-[#C4B5FD] via-[#A78BFA] to-[#60A5FA] bg-clip-text text-transparent">
                     In Pune.
                   </span>
                 </h1>
 
-                <p className="mt-5 max-w-[34em] text-[17.5px] leading-[1.68] text-slate-300 sm:text-[18.5px]">
+                <p className="mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-slate-300/95 sm:text-[16px] xl:text-[17px]">
                   Every few weeks we open our Akurdi classroom for a hands-on AI
                   workshop. Two to three hours, taught in person by the faculty
                   who run our full programmes, with a laptop open in front of
@@ -348,7 +347,7 @@ export default function WorkshopsMainClient() {
           {/* Dual-Track Kinetic Marquee */}
           <section
             aria-hidden="true"
-            className={`overflow-hidden bg-[#F8F7FB] py-10 ${styles.marqueeWrap}`}
+            className={`overflow-hidden bg-[#F8F7FB] py-6 ${styles.marqueeWrap}`}
           >
             <div className={styles.kineticMarquee}>
               {marqueeRow1.map((item, idx) => (
@@ -422,7 +421,7 @@ export default function WorkshopsMainClient() {
           </div>
 
           {/* Upcoming Workshops */}
-          <section id="upcoming" className="py-20 sm:py-24">
+          <section id="upcoming" className="py-14 sm:py-16">
             <div className="mx-auto max-w-[1180px] px-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -430,10 +429,10 @@ export default function WorkshopsMainClient() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5 }}
               >
-                <p className="mb-3 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-[#534C9F]">
+                <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#534C9F]">
                   Upcoming
                 </p>
-                <h2 className="mb-8 text-[34px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-[52px]">
+                <h2 className="mb-7 text-[28px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#312D63] sm:text-[40px]">
                   Upcoming Workshops
                 </h2>
               </motion.div>
@@ -560,7 +559,7 @@ export default function WorkshopsMainClient() {
           </section>
 
           {/* Inside A Session */}
-          <section className="bg-[#E7E4F6] py-20 sm:py-24">
+          <section className="bg-[#E7E4F6] py-14 sm:py-16">
             <div className="mx-auto max-w-[1180px] px-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -568,13 +567,11 @@ export default function WorkshopsMainClient() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5 }}
               >
-                <p className="mb-3 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-[#534C9F]">
+                <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#534C9F]">
                   Inside a session
                 </p>
-                <h2 className="mb-4 text-[34px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-[52px]">
-                  What A Session Actually
-                  <br />
-                  Looks Like
+                <h2 className="mb-3 text-[28px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#312D63] sm:text-[40px]">
+                  What A Session Actually Looks Like
                 </h2>
                 <p className="mb-10 max-w-[40em] text-[#403A82]">
                   Two to three hours, capped at a small group so you can
@@ -633,7 +630,7 @@ export default function WorkshopsMainClient() {
           </section>
 
           {/* Who These Workshops Are For */}
-          <section className="py-20 sm:py-24">
+          <section className="py-14 sm:py-16">
             <div className="mx-auto max-w-[1180px] px-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -641,13 +638,11 @@ export default function WorkshopsMainClient() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5 }}
               >
-                <p className="mb-3 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-[#534C9F]">
+                <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#534C9F]">
                   Who it&apos;s for
                 </p>
-                <h2 className="mb-10 text-[34px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-[52px]">
-                  Who These Workshops
-                  <br />
-                  Are For
+                <h2 className="mb-8 text-[28px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#312D63] sm:text-[40px]">
+                  Who These Workshops Are For
                 </h2>
               </motion.div>
 
@@ -731,7 +726,7 @@ export default function WorkshopsMainClient() {
           {/* Past Workshops Archive (Screenshot-faithful Image Cards + Search + Filter) */}
           <section
             id="archive"
-            className="bg-[#312D63] py-20 text-[#F8F7FB] sm:py-24"
+            className="bg-[#312D63] py-14 text-[#F8F7FB] sm:py-16"
           >
             <div className="mx-auto max-w-[1180px] px-6">
               <motion.div
@@ -740,10 +735,10 @@ export default function WorkshopsMainClient() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5 }}
               >
-                <p className="mb-3 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-[#E7E4F6]">
+                <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#E7E4F6]">
                   Archive
                 </p>
-                <h2 className="mb-4 text-[34px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-[52px]">
+                <h2 className="mb-3 text-[28px] font-extrabold leading-[1.2] tracking-[-0.02em] text-white sm:text-[40px]">
                   Past Workshops
                 </h2>
                 <p className="mb-8 max-w-[42em] text-[#E7E4F6]">
@@ -947,7 +942,7 @@ export default function WorkshopsMainClient() {
           </section>
 
           {/* Meet The Faculty */}
-          <section className="py-20 sm:py-24">
+          <section className="py-14 sm:py-16">
             <div className="mx-auto max-w-[1180px] px-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -955,10 +950,10 @@ export default function WorkshopsMainClient() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5 }}
               >
-                <p className="mb-3 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-[#534C9F]">
+                <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#534C9F]">
                   Faculty
                 </p>
-                <h2 className="mb-4 text-[34px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-[52px]">
+                <h2 className="mb-3 text-[28px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#312D63] sm:text-[40px]">
                   Meet The Faculty
                 </h2>
                 <p className="mb-9 max-w-[40em] text-[#403A82]">
@@ -1001,51 +996,40 @@ export default function WorkshopsMainClient() {
             </div>
           </section>
 
-          {/* Common Questions */}
-          <section className="bg-[#E7E4F6] py-20 sm:py-24">
-            <div className="mx-auto max-w-[860px] px-6">
-              <p className="mb-3 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-[#534C9F]">
-                FAQ
-              </p>
-              <h2 className="mb-8 text-[34px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-[52px]">
-                Common Questions
-              </h2>
-
-              <div className="space-y-4">
-                {WORKSHOP_FAQS.map((faq, idx) => {
-                  const isOpen = openFaq === idx;
-                  return (
-                    <div
+          {/* Frequently Asked Questions (Exact Single Course Page FAQ Design) */}
+          <section className="bg-[#F8F7FB] py-14 sm:py-16">
+            <div className={`${courseStyles.ml} !bg-transparent`}>
+              <div className={`${courseStyles.wrap} ${courseStyles.narrow}`}>
+                <header className={courseStyles.hd}>
+                  <h2>Frequently Asked Questions</h2>
+                  <p>
+                    Clear answers about fees, prerequisites, location, and
+                    certificates.
+                  </p>
+                </header>
+                <div>
+                  {WORKSHOP_FAQS.map((faq) => (
+                    <details
                       key={faq.question}
-                      className="rounded-[20px] border border-[#E7E4F6] bg-white px-6 py-5 shadow-sm transition-shadow hover:shadow-md"
+                      className={`${courseStyles.mod} ${courseStyles.faq} ${courseStyles.glow}`}
+                      name="workshop-faq"
                     >
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaq(isOpen ? null : idx)}
-                        className="flex w-full items-center justify-between gap-4 text-left text-[19px] font-extrabold text-[#312D63]"
-                      >
-                        <span>{faq.question}</span>
-                        <ChevronDown
-                          className={`h-5 w-5 shrink-0 text-[#534C9F] transition-transform duration-300 ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
-                        />
-                      </button>
-                      {isOpen && (
-                        <p className="mt-3 max-w-[44em] text-[15.5px] leading-relaxed text-[#403A82]">
-                          {faq.answer}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
+                      <summary>
+                        <h3>{faq.question}</h3>
+                        <i aria-hidden="true" />
+                      </summary>
+                      <div className={courseStyles.mb}>
+                        <p>{faq.answer}</p>
+                      </div>
+                    </details>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
 
           {/* Bottom Enquiry / CTA (Homepage Hero Cosmic Dark Aesthetic) */}
-          <section className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] py-20 text-center text-white sm:py-24">
+          <section className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] py-14 text-center text-white sm:py-16">
             <div className={styles.gridBg} aria-hidden="true" />
             <div
               aria-hidden="true"

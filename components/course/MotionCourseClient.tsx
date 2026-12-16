@@ -4,8 +4,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowRight, Briefcase } from "lucide-react";
+import { ArrowDown, ArrowRight, Award, BookOpen, Briefcase, Calendar, Cpu } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import CourseHeroBackdrop from "@/components/course/CourseHeroBackdrop";
 import type { CourseProgramData } from "@/content/programsData";
 import styles from "@/components/course/MotionCourse.module.css";
 
@@ -264,6 +265,28 @@ function parseNumericStat(val: string): {
   const n = Number(match[2].replace(/,/g, ""));
   if (!Number.isFinite(n) || n <= 0) return { num: null, pre: "", suf: "" };
   return { num: n, pre: match[1] || "", suf: match[3] || "" };
+}
+
+function splitCourseHeadline(title: string): {
+  top: string;
+  accent: string;
+} {
+  const ampIdx = title.indexOf("&");
+  if (ampIdx > 0 && ampIdx < title.length - 1) {
+    return {
+      top: title.slice(0, ampIdx + 1).trim(),
+      accent: title.slice(ampIdx + 1).trim(),
+    };
+  }
+  const words = title.trim().split(/\s+/);
+  if (words.length <= 2) {
+    return { top: words[0] ?? title, accent: words.slice(1).join(" ") };
+  }
+  const splitAt = Math.ceil(words.length / 2);
+  return {
+    top: words.slice(0, splitAt).join(" "),
+    accent: words.slice(splitAt).join(" "),
+  };
 }
 
 export default function MotionCourseClient({ program }: MotionCourseClientProps) {
@@ -684,6 +707,9 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
     { x: 440, y: 340, delay: "1.8s" },
   ];
 
+  const headline = splitCourseHeadline(program.title);
+  const milestoneSummary = visualTheme.nodes.slice(0, 4).join(" → ");
+
   return (
     <SiteLayout>
       {({ openCounselling, openSyllabus }) => (
@@ -691,121 +717,203 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           <div className={`${styles.bar} js-bar`} aria-hidden="true" />
 
           {/* HERO SECTION */}
-          <section className={`${styles.hero} ${styles.dark} js-hero`} id="top">
-            <div className={`${styles.blob} ${styles.blobA}`} />
-            <div className={`${styles.blob} ${styles.blobB}`} />
-            <div className={`${styles.wrap} ${styles.two} ${styles.heroTwo}`}>
-              <div>
-                <SplitHeading as="h1" text={program.title} />
-                <p className={`${styles.lead} js-hero-lead`}>
-                  {program.description}
-                </p>
-                <div className={`${styles.btns} js-hero-btns`}>
-                  <a
-                    className={`${styles.btn} ${styles.btnSolid} js-mag`}
-                    href="#enquire"
-                  >
-                    {program.primaryCtaLabel}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => openCounselling(`Enquiry — ${program.title}`)}
-                    className={`${styles.btn} js-mag`}
-                  >
-                    {program.secondaryCtaLabel}
-                  </button>
-                  {hasSyllabus && (
-                    <a className={`${styles.btn} js-mag`} href="#syllabus">
-                      Syllabus
+          <section
+            id="top"
+            className="js-hero relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] !pt-8 !pb-10 text-white sm:!pt-10 sm:!pb-12"
+          >
+            <CourseHeroBackdrop />
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-24 top-20 h-80 w-80 rounded-full bg-[#534C9F]/25 blur-[120px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-sky-500/15 blur-[130px]"
+            />
+
+            <div className="relative z-10 mx-auto max-w-[1180px]">
+              <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
+                <div>
+                  <div className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[13px] font-semibold text-slate-200 backdrop-blur-md">
+                    <span className="h-2 w-2 rounded-full bg-sky-400" />
+                    <span>
+                      Akurdi, Pune · Joint Certification With C3iHub, IIT Kanpur
+                    </span>
+                  </div>
+
+                  <h1 className="!text-[28px] font-extrabold !leading-[1.12] tracking-[-0.025em] text-white sm:!text-[40px] lg:!text-[46px] xl:!text-[52px]">
+                    {headline.top}
+                    {headline.accent && (
+                      <span className="mt-1 block bg-gradient-to-r from-[#C4B5FD] via-[#A78BFA] to-[#60A5FA] bg-clip-text text-transparent">
+                        {headline.accent}
+                      </span>
+                    )}
+                  </h1>
+
+                  <p className="js-hero-lead mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-slate-300/95 sm:text-[16px] xl:text-[17px]">
+                    {program.description}
+                  </p>
+
+                  <div className="js-hero-btns mt-8 flex flex-wrap lg:flex-nowrap items-center gap-2.5">
+                    <a
+                      href="#enquire"
+                      className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-[14px] font-bold text-[#121033] shadow-[0_14px_34px_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7E4F6]"
+                    >
+                      <Calendar className="h-4 w-4 text-[#534C9F]" />
+                      {program.primaryCtaLabel}
                     </a>
-                  )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openCounselling(`Enquiry — ${program.title}`)
+                      }
+                      className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/20 bg-white/5 px-5 py-3 text-[14px] font-bold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/15"
+                    >
+                      {program.secondaryCtaLabel}
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                    {hasSyllabus && (
+                      <a
+                        href="#syllabus"
+                        className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-5 py-3 text-[14px] font-bold text-slate-200 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:text-white"
+                      >
+                        <BookOpen className="h-4 w-4 text-sky-300" />
+                        Syllabus
+                      </a>
+                    )}
+                  </div>
+
+                  <div className="mt-7 flex flex-wrap gap-2.5">
+                    {[
+                      { icon: Cpu, label: "Hands-On AI Projects" },
+                      { icon: Award, label: "IIT Kanpur C3iHub" },
+                    ].map((pill) => {
+                      const Icon = pill.icon;
+                      return (
+                        <span
+                          key={pill.label}
+                          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[13px] font-medium text-slate-200 backdrop-blur-sm"
+                        >
+                          <Icon className="h-3.5 w-3.5 text-sky-300" />
+                          {pill.label}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Dark Glass Curriculum Constellation Stage */}
+                <div className="relative mx-auto w-full max-w-[520px]">
+                  <div className="rounded-[26px] border border-white/15 bg-[#121033]/80 p-5 shadow-[0_28px_70px_rgba(0,0,0,0.55)] backdrop-blur-md">
+                    <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-3">
+                      <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-sky-300">
+                        <span className="h-2 w-2 rounded-full bg-sky-400" />
+                        Curriculum Architecture
+                      </span>
+                      <span className="rounded-full bg-white/10 px-3 py-0.5 text-[11.5px] font-semibold text-slate-200">
+                        {visualTheme.nodes.length} Core Milestones
+                      </span>
+                    </div>
+
+                    <svg
+                      className={`${styles.graph} js-graph`}
+                      viewBox="0 0 520 400"
+                      role="img"
+                      aria-label="Program learning path"
+                    >
+                      <g className={styles.edges}>
+                        <path id="e0" d="M70 315 Q160 235 190 215" />
+                        <path id="e1" d="M190 215 Q170 135 90 115" />
+                        <path id="e2" d="M90 115 Q205 55 260 55" />
+                        <path id="e3" d="M260 55 Q360 65 400 135" />
+                        <path id="e4" d="M400 135 Q380 165 300 255" />
+                        <path id="e5" d="M300 255 Q400 260 440 325" />
+                      </g>
+                      {[0, 1, 2, 3, 4, 5].map((idx) => (
+                        <circle key={idx} className={styles.pulse} r="5">
+                          <animateMotion
+                            dur="2.4s"
+                            begin={`${idx * 0.4}s`}
+                            repeatCount="indefinite"
+                          >
+                            <mpath href={`#e${idx}`} />
+                          </animateMotion>
+                        </circle>
+                      ))}
+                      {graphCoords.map((coord, idx) => {
+                        const label = visualTheme.nodes[idx] ?? "";
+                        return (
+                          <g
+                            key={label}
+                            className={styles.node}
+                            transform={`translate(${coord.x} ${coord.y - 15})`}
+                          >
+                            <g className={`${styles.nodeInner} js-node-inner`}>
+                              <circle
+                                className={styles.halo}
+                                r="24"
+                                style={{ animationDelay: coord.delay }}
+                              />
+                              <circle r="10" />
+                              <text y="40">{label}</text>
+                            </g>
+                          </g>
+                        );
+                      })}
+                    </svg>
+
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-white/10 bg-[#09081B]/75 px-4 py-2.5 text-[12.5px] text-slate-300">
+                      <span>{milestoneSummary}</span>
+                      <span className="font-bold text-sky-300">
+                        Project-Based Learning
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* Animated SVG Learning Path Graph */}
-              <svg
-                className={`${styles.graph} js-graph`}
-                viewBox="0 0 520 420"
-                role="img"
-                aria-label="Program learning path"
-              >
-                <g className={styles.edges}>
-                  <path id="e0" d="M70 330 Q160 250 190 230" />
-                  <path id="e1" d="M190 230 Q170 150 90 130" />
-                  <path id="e2" d="M90 130 Q205 70 260 70" />
-                  <path id="e3" d="M260 70 Q360 80 400 150" />
-                  <path id="e4" d="M400 150 Q380 180 300 270" />
-                  <path id="e5" d="M300 270 Q400 275 440 340" />
-                </g>
-                {[0, 1, 2, 3, 4, 5].map((idx) => (
-                  <circle key={idx} className={styles.pulse} r="5">
-                    <animateMotion
-                      dur="2.4s"
-                      begin={`${idx * 0.4}s`}
-                      repeatCount="indefinite"
-                    >
-                      <mpath href={`#e${idx}`} />
-                    </animateMotion>
-                  </circle>
-                ))}
-                {graphCoords.map((coord, idx) => {
-                  const label = visualTheme.nodes[idx] ?? "";
+              {/* 4 Animated Counter Stats */}
+              <div className="js-stats mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {program.stats.map((st) => {
+                  const hasGst = /\+\s*GST/i.test(st.value);
+                  const baseValue = hasGst
+                    ? st.value.replace(/\s*\+\s*GST/i, "").trim()
+                    : st.value;
+                  const parsed = parseNumericStat(baseValue);
                   return (
-                    <g
-                      key={label}
-                      className={styles.node}
-                      transform={`translate(${coord.x} ${coord.y})`}
+                    <div
+                      key={st.value + st.label}
+                      className="flex flex-col justify-between rounded-[20px] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md transition-transform duration-300 hover:-translate-y-1 hover:border-white/25"
                     >
-                      <g className={`${styles.nodeInner} js-node-inner`}>
-                        <circle
-                          className={styles.halo}
-                          r="26"
-                          style={{ animationDelay: coord.delay }}
-                        />
-                        <circle r="11" />
-                        <text y="44">{label}</text>
-                      </g>
-                    </g>
+                      <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+                        {parsed.num !== null ? (
+                          <b
+                            className="text-[28px] font-extrabold leading-tight text-white sm:text-[32px]"
+                            data-n={parsed.num}
+                            data-pre={parsed.pre}
+                            data-suf={parsed.suf}
+                          >
+                            {baseValue}
+                          </b>
+                        ) : (
+                          <b className="text-[28px] font-extrabold leading-tight text-white sm:text-[32px]">
+                            {baseValue}
+                          </b>
+                        )}
+                        {hasGst && (
+                          <span className="text-[13px] font-semibold text-slate-300 sm:text-[14px]">
+                            + GST
+                          </span>
+                        )}
+                      </div>
+                      <span className="mt-1.5 text-[14px] text-slate-300">
+                        {st.label}
+                      </span>
+                    </div>
                   );
                 })}
-              </svg>
-            </div>
-
-            {/* 4 Animated Counter Stats */}
-            <div className={`${styles.wrap} ${styles.stats} js-stats`}>
-              {program.stats.map((st) => {
-                const hasGst = /\+\s*GST/i.test(st.value);
-                const baseValue = hasGst
-                  ? st.value.replace(/\s*\+\s*GST/i, "").trim()
-                  : st.value;
-                const parsed = parseNumericStat(baseValue);
-                return (
-                  <div
-                    key={st.value + st.label}
-                    className={`${styles.stat} js-glow flex flex-col justify-between`}
-                  >
-                    <div className="flex items-baseline gap-1.5 whitespace-nowrap">
-                      {parsed.num !== null ? (
-                        <b
-                          data-n={parsed.num}
-                          data-pre={parsed.pre}
-                          data-suf={parsed.suf}
-                        >
-                          {baseValue}
-                        </b>
-                      ) : (
-                        <b>{baseValue}</b>
-                      )}
-                      {hasGst && (
-                        <span className="text-[13px] sm:text-[14px] font-semibold opacity-85">
-                          + GST
-                        </span>
-                      )}
-                    </div>
-                    <span>{st.label}</span>
-                  </div>
-                );
-              })}
+              </div>
             </div>
           </section>
 
@@ -1467,45 +1575,66 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           )}
 
           {/* FINAL DARK CTA */}
-          <section className={styles.dark} data-spy-as={hasFaqs ? "faq" : "fees"}>
-            <div className={`${styles.blob} ${styles.blobA}`} />
-            <div className={`${styles.blob} ${styles.blobB}`} />
-            <div className={`${styles.wrap} ${styles.two}`}>
+          <section
+            data-spy-as={hasFaqs ? "faq" : "fees"}
+            className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] !py-14 text-white sm:!py-16"
+          >
+            <CourseHeroBackdrop />
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#534C9F]/25 blur-[110px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-sky-500/15 blur-[110px]"
+            />
+
+            <div className="relative z-10 mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
               <div>
-                <header className={styles.hd}>
-                  <SplitHeading text="Enquire About The Next Batch" />
-                  <p>
-                    Talk to a counsellor about dates, fees and whether this
-                    programme fits where you are now. Visit our Akurdi campus or
-                    book a free live demo.
-                  </p>
-                </header>
-                <div className="mt-7 flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[12.5px] font-bold uppercase tracking-[0.12em] text-sky-300">
+                  <span className="h-2 w-2 rounded-full bg-sky-400" />
+                  Admissions &amp; Counselling
+                </span>
+
+                <h2 className="!text-[34px] font-extrabold !leading-[1.08] tracking-[-0.025em] text-white sm:!text-[46px]">
+                  Enquire About
+                  <span className="mt-1 block bg-gradient-to-r from-[#C4B5FD] via-[#A78BFA] to-[#60A5FA] bg-clip-text text-transparent">
+                    The Next Batch
+                  </span>
+                </h2>
+
+                <p className="mt-4 max-w-[36em] text-[16.5px] leading-[1.7] text-slate-300">
+                  Talk to a counsellor about dates, fees and whether this
+                  programme fits where you are now. Visit our Akurdi campus or
+                  book a free live demo.
+                </p>
+
+                <div className="mt-8 flex flex-wrap lg:flex-nowrap items-center gap-2.5">
                   <a
-                    className={`${styles.btn} ${styles.btnSolid} js-mag !px-4 !py-2.5 !text-[14px]`}
                     href="#enquire"
+                    className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-[14px] font-bold text-[#121033] shadow-[0_14px_34px_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7E4F6]"
                   >
+                    <Calendar className="h-4 w-4 text-[#534C9F]" />
                     Book A Free Demo
                   </a>
                   <a
-                    className={`${styles.btn} js-mag !px-4 !py-2.5 !text-[14px]`}
                     href="tel:+919975670303"
+                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/20 bg-white/5 px-5 py-3 text-[14px] font-bold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/15"
                   >
                     +91 99756 70303
                   </a>
                   <a
-                    className={`${styles.btn} js-mag !px-4 !py-2.5 !text-[14px]`}
                     href="mailto:info@mindlyftai.com"
+                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-5 py-3 text-[14px] font-bold text-slate-200 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:text-white"
                   >
                     info@mindlyftai.com
                   </a>
                 </div>
               </div>
 
-              <div
-                className={`${styles.card} ${styles.glow} js-glow js-tilt group p-3 bg-white/10 border-white/20`}
-              >
-                <div className="relative h-[260px] sm:h-[310px] w-full overflow-hidden rounded-[16px]">
+              <div className="group rounded-[26px] border border-white/15 bg-[#121033]/80 p-3 shadow-[0_28px_70px_rgba(0,0,0,0.55)] backdrop-blur-md">
+                <div className="relative h-[260px] w-full overflow-hidden rounded-[18px] sm:h-[310px]">
                   <Image
                     src="/images/course-campus.jpg"
                     alt="MindLyft AI Akurdi campus classroom"
@@ -1513,9 +1642,14 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     loading="eager"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#312D63]/90 via-[#312D63]/35 to-transparent p-4">
-                    <span className="inline-block rounded-full bg-white/90 px-3.5 py-1 text-xs font-semibold text-[#312D63]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#09081B]/90 via-[#09081B]/25 to-transparent" />
+                  <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#09081B]/75 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+                      <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
                       Akurdi Campus · Pune
+                    </span>
+                    <span className="text-xs font-semibold text-sky-300">
+                      In-Person &amp; Hybrid
                     </span>
                   </div>
                 </div>

@@ -251,59 +251,59 @@ export default function WorkshopDetailClient({
             style={{ transform: `scaleX(${scrollProgress})` }}
           />
 
-          {/* Hero Section (Homepage Cosmic Dark + Crisp White/Gradient Typography + Full-Color Showcase) */}
+          {/* Hero Section (Compact spacing matching homepage & single course page) */}
           <section
             id="hero"
             ref={heroRef}
             onMouseMove={handleHeroMouseMove}
             onMouseLeave={handleHeroMouseLeave}
-            className="relative flex min-h-[90vh] items-center overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] pt-24 text-white"
+            className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] pt-7 pb-10 text-white sm:pt-9 sm:pb-12"
           >
             <WorkshopNetworkCanvas />
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-24 top-20 h-80 w-80 rounded-full bg-[#534C9F]/25 blur-[120px]"
+              className="pointer-events-none absolute -left-24 top-8 h-80 w-80 rounded-full bg-[#534C9F]/25 blur-[120px]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-sky-500/15 blur-[130px]"
+              className="pointer-events-none absolute -right-24 bottom-6 h-96 w-96 rounded-full bg-sky-500/15 blur-[130px]"
             />
 
-            <div className="relative z-10 mx-auto grid w-full max-w-[1220px] grid-cols-1 items-center gap-12 px-6 pb-20 pt-8 lg:grid-cols-[1.08fr_0.92fr] lg:pb-24 lg:pt-12">
+            <div className="relative z-10 mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-8 px-6 lg:grid-cols-[1.08fr_0.92fr]">
               <div>
                 <Link
                   href="/ai-workshops"
-                  className="mb-5 inline-flex items-center gap-1.5 text-[14.5px] font-bold text-slate-300 transition-colors hover:text-white"
+                  className="mb-3.5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-slate-300 transition-colors hover:text-white"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Back To Workshops
                 </Link>
 
-                <div className="mb-4 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1 text-[13.5px] font-semibold text-slate-200 backdrop-blur-md">
+                <div className="mb-3.5 flex flex-wrap gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[12.5px] font-medium text-slate-200 backdrop-blur-md">
                     <span className="h-2 w-2 rounded-full bg-sky-400" />
                     Completed · {workshop.date}
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-1 text-[13.5px] font-semibold text-slate-200">
+                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[12.5px] font-medium text-slate-200">
                     {workshop.fee}
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-1 text-[13.5px] font-semibold text-slate-200">
+                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[12.5px] font-medium text-slate-200">
                     {workshop.mode}
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-1 text-[13.5px] font-semibold text-slate-200">
+                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[12.5px] font-medium text-slate-200">
                     {workshop.durationHours} hrs
                   </span>
                 </div>
 
-                <h1 className="text-[44px] font-extrabold leading-[1.06] tracking-[-0.025em] text-white sm:text-[62px] lg:text-[74px]">
+                <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[42px] lg:text-[48px] xl:text-[54px]">
                   {workshop.heroTitleStart}
                   <span className="mt-1 block bg-gradient-to-r from-[#C4B5FD] via-[#A78BFA] to-[#60A5FA] bg-clip-text text-transparent">
                     {workshop.heroTitleHighlight}
                   </span>
                 </h1>
 
-                <p className="mt-5 max-w-[34em] text-[17.5px] leading-[1.68] text-slate-300 sm:text-[18.5px]">
+                <p className="mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-slate-300/95 sm:text-[16px] xl:text-[17px]">
                   {workshop.description}
                 </p>
 
@@ -412,7 +412,7 @@ export default function WorkshopDetailClient({
           {/* Dual-Track Kinetic Marquee */}
           <section
             aria-hidden="true"
-            className={`overflow-hidden bg-[#F8F7FB] py-10 ${styles.marqueeWrap}`}
+            className={`overflow-hidden bg-[#F8F7FB] py-6 ${styles.marqueeWrap}`}
           >
             <div className={styles.kineticMarquee}>
               {marqueeRow1.map((item, idx) => (
@@ -490,7 +490,7 @@ export default function WorkshopDetailClient({
           </div>
 
           {/* Boarding Pass Ticket + Bento Session Info */}
-          <section id="info" className="py-20 sm:py-24">
+          <section id="info" className="py-14 sm:py-16">
             <div className="mx-auto max-w-[1180px] px-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -498,13 +498,11 @@ export default function WorkshopDetailClient({
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5 }}
               >
-                <p className="mb-3 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-[#534C9F]">
+                <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#534C9F]">
                   Session info
                 </p>
-                <h2 className="mb-8 text-[34px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-[52px]">
-                  Your Boarding Pass
-                  <br />
-                  To Better Prompts
+                <h2 className="mb-7 text-[28px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#312D63] sm:text-[40px]">
+                  Your Boarding Pass To Better Prompts
                 </h2>
               </motion.div>
 
@@ -699,16 +697,14 @@ export default function WorkshopDetailClient({
           {/* Interactive Prompt Lab */}
           <section
             id="lab"
-            className="bg-[#312D63] py-20 text-[#F8F7FB] sm:py-24"
+            className="bg-[#312D63] py-14 text-[#F8F7FB] sm:py-16"
           >
             <div ref={labRef} className="mx-auto max-w-[1180px] px-6">
-              <p className="mb-3 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-[#E7E4F6]">
+              <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#E7E4F6]">
                 {workshop.labEyebrow}
               </p>
-              <h2 className="mb-4 text-[34px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-[52px]">
-                {workshop.labTitleLine1}
-                <br />
-                {workshop.labTitleLine2}
+              <h2 className="mb-3 text-[28px] font-extrabold leading-[1.2] tracking-[-0.02em] text-white sm:text-[40px]">
+                {workshop.labTitleLine1} {workshop.labTitleLine2}
               </h2>
               <p className="mb-9 max-w-[40em] text-[#E7E4F6]">
                 {workshop.labSubtitle}
@@ -816,7 +812,7 @@ export default function WorkshopDetailClient({
           </section>
 
           {/* Your Instructor */}
-          <section className="py-20 sm:py-24">
+          <section className="py-14 sm:py-16">
             <div className="mx-auto max-w-[1180px] px-6">
               <p className="mb-4 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-[#534C9F]">
                 Your instructor
@@ -852,12 +848,12 @@ export default function WorkshopDetailClient({
           </section>
 
           {/* More Free Workshops (With Cover Images) */}
-          <section className="bg-[#E7E4F6] py-20 sm:py-24">
+          <section className="bg-[#E7E4F6] py-14 sm:py-16">
             <div className="mx-auto max-w-[1180px] px-6">
-              <p className="mb-3 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-[#534C9F]">
+              <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#534C9F]">
                 Keep exploring
               </p>
-              <h2 className="mb-9 text-[34px] font-extrabold leading-[1.05] tracking-[-0.025em] sm:text-[52px]">
+              <h2 className="mb-8 text-[28px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#312D63] sm:text-[40px]">
                 More Free Workshops
               </h2>
 
@@ -910,7 +906,7 @@ export default function WorkshopDetailClient({
           </section>
 
           {/* Bottom Enquiry / CTA (Homepage Hero Cosmic Dark Aesthetic) */}
-          <section className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] py-20 text-center text-white sm:py-24">
+          <section className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] py-14 text-center text-white sm:py-16">
             <div className={styles.gridBg} aria-hidden="true" />
             <div
               aria-hidden="true"
