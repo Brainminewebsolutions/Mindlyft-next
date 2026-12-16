@@ -130,13 +130,6 @@ export default function ExperienceSection() {
                   loading="eager"
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                {isCenter && (
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#171436]/85 via-[#171436]/30 to-transparent px-6 py-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <p className="text-[15px] font-semibold text-[#F8F7FB]">
-                      {slide.title}
-                    </p>
-                  </div>
-                )}
                 {!isCenter && (
                   <div className="absolute inset-0 bg-[#171436]/45 transition-opacity hover:bg-[#171436]/25" />
                 )}

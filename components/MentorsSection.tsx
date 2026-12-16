@@ -27,8 +27,8 @@ export default function MentorsSection() {
     setCenterIndex((prev) => (prev - 1 + count) % count);
   const handleNext = () => setCenterIndex((prev) => (prev + 1) % count);
 
-  // Arrange the 4 mentors in slots [-1, 0, +1, +2] around centerIndex
-  const slots = [-1, 0, 1, 2].map((offset) => {
+  // Arrange 3 visible mentors in slots [-1, 0, +1] so the active card stays centered
+  const slots = [-1, 0, 1].map((offset) => {
     const idx = (centerIndex + offset + count) % count;
     return { offset, idx, mentor: MENTORS[idx] };
   });
@@ -70,7 +70,7 @@ export default function MentorsSection() {
           </p>
         </motion.div>
 
-        {/* Desktop 5-Card Spotlight Carousel */}
+        {/* Desktop 3-Card Spotlight Carousel */}
         <div className="mt-9 hidden lg:flex items-center justify-center gap-4 xl:gap-6">
           <motion.button
             type="button"
@@ -96,8 +96,8 @@ export default function MentorsSection() {
                   whileHover={!isCenter ? { y: -4, scale: 1.03 } : undefined}
                   className={`group relative overflow-hidden cursor-pointer ${
                     isCenter
-                      ? "h-[364px] w-[262px] rounded-[22px] border border-[#E7E4F6]/35 shadow-[0_22px_52px_rgba(49,45,99,0.36)]"
-                      : "h-[266px] w-[196px] xl:w-[207px] rounded-[18px] bg-[#E7E4F6] border border-[#534C9F]/20 shadow-md"
+                      ? "h-[364px] w-[272px] xl:w-[286px] rounded-[22px] border border-[#E7E4F6]/35 shadow-[0_22px_52px_rgba(49,45,99,0.36)]"
+                      : "h-[272px] w-[210px] xl:w-[232px] rounded-[18px] bg-[#E7E4F6] border border-[#534C9F]/20 shadow-md"
                   }`}
                   style={
                     isCenter
