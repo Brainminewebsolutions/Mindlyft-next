@@ -17,6 +17,7 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
   void onOpenSignIn;
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [hideOnScroll, setHideOnScroll] = useState(false);
   const [anchorOverride, setAnchorOverride] = useState<{
     path: string;
     label: string;
@@ -26,6 +27,10 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
   const coursesDropdownRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const isCourseSubpage = Boolean(
+    pathname && pathname.startsWith("/courses/") && pathname !== "/courses"
+  );
 
   const routeActiveLabel = pathname?.startsWith("/about-us")
     ? "About Us"
@@ -39,10 +44,14 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
       : routeActiveLabel;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 18);
+      setHideOnScroll(isCourseSubpage && window.scrollY > 140);
+    };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isCourseSubpage]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -101,12 +110,19 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
     setAnchorOverride(null);
   };
 
+  const shouldHideHeader = hideOnScroll && !mobileOpen && !coursesOpen;
+
   return (
     <motion.header
       initial={{ y: -16, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
-      className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+      animate={{
+        y: shouldHideHeader ? "-105%" : 0,
+        opacity: shouldHideHeader ? 0 : 1,
+      }}
+      transition={{ duration: 0.28, ease: "easeOut" }}
+      className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
+        shouldHideHeader ? "pointer-events-none" : ""
+      } ${
         scrolled
           ? "bg-white/95 backdrop-blur-md shadow-[0_4px_20px_rgba(15,23,42,0.06)]"
           : "bg-white"

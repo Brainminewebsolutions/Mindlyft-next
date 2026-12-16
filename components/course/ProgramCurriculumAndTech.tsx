@@ -26,7 +26,10 @@ function SyllabusAccordionGroup({
       {modules.map((mod) => {
         const isOpen = openId === mod.id;
         return (
-          <div key={mod.id} className="py-5">
+          <div
+            key={mod.id}
+            className="group rounded-[12px] px-2 -mx-2 py-5 transition-colors hover:bg-[#F8FAFF]/90"
+          >
             <button
               type="button"
               onClick={() => onToggle(mod.id)}
@@ -35,10 +38,10 @@ function SyllabusAccordionGroup({
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center rounded-md bg-[#EEF2FF] px-2.5 py-0.5 text-[12.5px] font-bold text-[#003385]">
+                  <span className="inline-flex items-center rounded-md bg-[#EEF2FF] px-2.5 py-0.5 text-[12.5px] font-bold text-[#003385] transition-colors group-hover:bg-[#534C9F] group-hover:text-white">
                     {mod.number}
                   </span>
-                  <h3 className="text-[17px] sm:text-[18.5px] font-bold text-[#0F172A]">
+                  <h3 className="text-[17px] sm:text-[18.5px] font-bold text-[#0F172A] transition-colors group-hover:text-[#003385]">
                     {mod.title}
                   </h3>
                 </div>
@@ -47,7 +50,7 @@ function SyllabusAccordionGroup({
                 </p>
               </div>
 
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black text-white transition-transform duration-200 hover:scale-105">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black text-white transition-all duration-200 group-hover:bg-[#534C9F] group-hover:scale-105">
                 {isOpen ? (
                   <ArrowUp className="h-4 w-4 stroke-[2.4]" />
                 ) : (
@@ -132,14 +135,20 @@ export default function ProgramCurriculumAndTech({
 
             {/* Group 1: Photo Left + First Half Right */}
             <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              <div className="lg:col-span-6 relative pb-6">
+              <motion.div
+                initial={{ opacity: 0, x: -32 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="lg:col-span-6 relative pb-6 group"
+              >
                 <div className="relative h-[300px] sm:h-[400px] w-full overflow-hidden rounded-[20px] shadow-sm">
                   <Image
                     src="/images/course-module-1.jpg"
                     alt={`${program.title} curriculum`}
                     fill
                     loading="eager"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
                 <div className="mt-4 lg:mt-0 lg:absolute lg:bottom-0 lg:right-4 bg-white p-1.5 rounded-[14px]">
@@ -152,9 +161,15 @@ export default function ProgramCurriculumAndTech({
                     <ArrowDown className="h-4 w-4 stroke-[2]" />
                   </button>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="lg:col-span-6">
+              <motion.div
+                initial={{ opacity: 0, x: 32 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="lg:col-span-6"
+              >
                 <SyllabusAccordionGroup
                   modules={groupOne}
                   openId={openOne}
@@ -162,13 +177,19 @@ export default function ProgramCurriculumAndTech({
                     setOpenOne((prev) => (prev === id ? null : id))
                   }
                 />
-              </div>
+              </motion.div>
             </div>
 
             {/* Group 2: Second Half Left + Photo Right */}
             {groupTwo.length > 0 && (
               <div className="mt-14 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-                <div className="lg:col-span-6 order-2 lg:order-1">
+                <motion.div
+                  initial={{ opacity: 0, x: -32 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                  className="lg:col-span-6 order-2 lg:order-1"
+                >
                   <SyllabusAccordionGroup
                     modules={groupTwo}
                     openId={openTwo}
@@ -176,16 +197,22 @@ export default function ProgramCurriculumAndTech({
                       setOpenTwo((prev) => (prev === id ? null : id))
                     }
                   />
-                </div>
+                </motion.div>
 
-                <div className="lg:col-span-6 relative pb-6 order-1 lg:order-2">
+                <motion.div
+                  initial={{ opacity: 0, x: 32 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                  className="lg:col-span-6 relative pb-6 order-1 lg:order-2 group"
+                >
                   <div className="relative h-[300px] sm:h-[410px] w-full overflow-hidden rounded-[20px] shadow-sm">
                     <Image
                       src="/images/course-module-2.jpg"
                       alt={`${program.title} practical labs`}
                       fill
                       loading="eager"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                   <div className="mt-4 lg:mt-0 lg:absolute lg:bottom-0 lg:left-4 bg-white p-1.5 rounded-[14px]">
@@ -198,7 +225,7 @@ export default function ProgramCurriculumAndTech({
                       <ArrowDown className="h-4 w-4 stroke-[2]" />
                     </button>
                   </div>
-                </div>
+                </motion.div>
               </div>
             )}
           </div>
@@ -219,13 +246,18 @@ export default function ProgramCurriculumAndTech({
             </h2>
 
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
-              {techStack.map((tech) => (
-                <div
+              {techStack.map((tech, idx) => (
+                <motion.div
                   key={tech.name}
-                  className="flex h-[68px] items-center justify-center gap-2.5 rounded-[8px] bg-white px-4 shadow-[0_6px_18px_rgba(15,23,42,0.04)] transition-transform duration-200 hover:-translate-y-0.5"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.35, delay: (idx % 6) * 0.04 }}
+                  whileHover={{ y: -5, scale: 1.04 }}
+                  className="group flex h-[68px] items-center justify-center gap-2.5 rounded-[10px] border border-transparent bg-white px-4 shadow-[0_6px_18px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-[#534C9F]/30 hover:shadow-[0_14px_28px_rgba(83,76,159,0.14)]"
                 >
                   <div
-                    className={`relative shrink-0 ${
+                    className={`relative shrink-0 transition-transform duration-200 group-hover:scale-110 ${
                       tech.hideLabel ? "h-8 w-28" : "h-8 w-8"
                     }`}
                   >
@@ -242,7 +274,7 @@ export default function ProgramCurriculumAndTech({
                       {tech.name}
                     </span>
                   )}
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

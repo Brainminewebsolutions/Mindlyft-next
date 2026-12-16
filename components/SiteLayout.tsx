@@ -40,7 +40,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen w-full bg-white text-slate-900 overflow-x-hidden">
+      <div className="min-h-screen w-full bg-white text-slate-900 overflow-x-clip">
         <Navbar onOpenSignIn={actions.openSignIn} />
         <main>{children(actions)}</main>
         <Footer onOpenSignIn={actions.openSignIn} />

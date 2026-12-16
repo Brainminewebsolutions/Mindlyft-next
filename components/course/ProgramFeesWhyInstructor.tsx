@@ -11,6 +11,7 @@ import {
   Plus,
 } from "lucide-react";
 import type { CourseProgramData } from "@/content/programsData";
+import styles from "@/components/course/CourseMotion.module.css";
 
 interface ProgramFeesWhyInstructorProps {
   program: CourseProgramData;
@@ -34,6 +35,28 @@ export default function ProgramFeesWhyInstructor({
     setTimeout(() => input?.focus(), 350);
   };
 
+  const handleWhyPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches
+    ) {
+      return;
+    }
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    el.style.setProperty("--mx", `${x}px`);
+    el.style.setProperty("--my", `${y}px`);
+    el.style.transform = `perspective(900px) rotateX(${
+      (0.5 - y / r.height) * 7
+    }deg) rotateY(${(x / r.width - 0.5) * 7}deg) translateY(-8px)`;
+  };
+
+  const handleWhyPointerLeave = (e: React.PointerEvent<HTMLElement>) => {
+    e.currentTarget.style.transform = "";
+  };
+
   const hasPlusGst = program.feeDetails.some((d) =>
     d.value.includes("+ GST")
   );
@@ -53,12 +76,18 @@ export default function ProgramFeesWhyInstructor({
           </div>
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-7 rounded-[22px] border border-[#E7EBFF] bg-[#F8FAFF] p-6 sm:p-8 shadow-sm">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45 }}
+              className="lg:col-span-7 rounded-[22px] border border-[#E7EBFF] bg-[#F8FAFF] p-6 sm:p-8 shadow-sm"
+            >
               <div className="divide-y divide-[#E2E8F0]">
                 {program.feeDetails.map((row) => (
                   <div
                     key={row.label}
-                    className="grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-4 items-baseline py-4 first:pt-0 last:pb-0 text-left"
+                    className="grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-4 items-baseline py-4 first:pt-0 last:pb-0 text-left rounded-lg px-2 -mx-2 transition-colors hover:bg-white/80"
                   >
                     <span className="text-[14.5px] font-semibold text-[#64748B]">
                       {row.label}
@@ -69,10 +98,15 @@ export default function ProgramFeesWhyInstructor({
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
-            <div
-              className="lg:col-span-5 flex flex-col justify-between rounded-[22px] border border-[#E7EBFF] p-7 sm:p-9 shadow-[0_14px_40px_rgba(109,96,224,0.08)]"
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              whileHover={{ y: -4 }}
+              className="lg:col-span-5 flex flex-col justify-between rounded-[22px] border border-[#E7EBFF] p-7 sm:p-9 shadow-[0_14px_40px_rgba(109,96,224,0.08)] transition-shadow hover:shadow-[0_20px_48px_rgba(83,76,159,0.16)]"
               style={{
                 background:
                   "linear-gradient(142deg, #ECF4FF 0%, #E7EEFF 52%, #DFD8FF 100%)",
@@ -117,7 +151,7 @@ export default function ProgramFeesWhyInstructor({
                   {program.secondaryCtaLabel}
                 </button>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -164,42 +198,62 @@ export default function ProgramFeesWhyInstructor({
         </section>
       )}
 
-      {/* Why learn at MindLyft AI */}
+      {/* Why learn at MindLyft AI (3-over-2 Bento with Cursor Spotlight & 3D Tilt) */}
       {program.whyMindLyft && program.whyMindLyft.length > 0 && (
         <section
-          className="py-14 sm:py-18"
-          style={{
-            background:
-              "linear-gradient(180deg, #F5F8FF 0%, #ECF3FF 60%, #FFFFFF 100%)",
-          }}
+          id="why"
+          className="relative overflow-x-clip bg-[#312D63] py-20 sm:py-24 text-[#F8F7FB] text-center"
         >
-          <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#6D60E0]">
-                MindLyft AI
-              </p>
-              <h2 className="mt-2 text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#003385]">
+          <div className={styles.ambientOrb} aria-hidden="true" />
+
+          <div className="relative z-10 mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className="text-[13.5px] font-semibold uppercase tracking-[0.06em] text-[#E7E4F6]">
+                MINDLYFT AI
+              </span>
+              <h2
+                className={`mx-auto mt-2.5 w-fit max-w-full text-[30px] sm:text-[42px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#F8F7FB] ${styles.shineCard} ${styles.shineLoop}`}
+              >
                 Why learn at MindLyft AI
               </h2>
-            </div>
+            </motion.div>
 
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {program.whyMindLyft.map((item) => (
-                <div
-                  key={item.number}
-                  className="rounded-[18px] border border-[#E5E9F6] bg-white p-6 sm:p-7 shadow-[0_8px_24px_rgba(15,23,42,0.04)]"
-                >
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF2FF] text-[15px] font-extrabold text-[#003385]">
-                    {item.number}
-                  </div>
-                  <h3 className="mt-4 text-[18px] sm:text-[19px] font-bold leading-snug text-[#0F172A]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-[14.5px] sm:text-[15.5px] leading-[1.6] text-[#334155]">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-12 grid grid-cols-1 lg:grid-cols-6 gap-7 text-left">
+              {program.whyMindLyft.map((item, idx) => {
+                const spanClass =
+                  idx >= 3 ? "lg:col-span-3" : "lg:col-span-2";
+                return (
+                  <motion.article
+                    key={item.number}
+                    initial={{ opacity: 0, y: 42 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.6,
+                      delay: idx * 0.12,
+                      ease: [0.2, 1.3, 0.4, 1],
+                    }}
+                    onPointerMove={handleWhyPointerMove}
+                    onPointerLeave={handleWhyPointerLeave}
+                    className={`group ${spanClass} rounded-[24px] p-8 text-[#312D63] ${styles.whyCard}`}
+                  >
+                    <b className="mb-5 grid h-[54px] w-[54px] place-items-center rounded-full bg-[#E7E4F6] text-[17px] font-extrabold text-[#403A82] transition-all duration-500 group-hover:rotate-[360deg] group-hover:bg-[#403A82] group-hover:text-[#F8F7FB]">
+                      {item.number}
+                    </b>
+                    <h3 className="mb-2.5 text-[20px] sm:text-[21px] font-bold leading-[1.38] text-[#312D63]">
+                      {item.title}
+                    </h3>
+                    <p className="text-[15.5px] leading-[1.75] text-[#312D63]/90">
+                      {item.description}
+                    </p>
+                  </motion.article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -263,20 +317,24 @@ export default function ProgramFeesWhyInstructor({
                   </div>
                 </div>
 
-                <div className="lg:col-span-6 relative pb-5 lg:pb-0">
+                <div className="lg:col-span-6 relative pb-5 lg:pb-0 group">
                   <div className="relative h-[280px] sm:h-[360px] w-full overflow-hidden rounded-[20px] shadow-md">
                     <Image
                       src="/images/course-instructor.jpg"
                       alt={`${program.instructor.name} teaching at MindLyft AI`}
                       fill
                       loading="eager"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
-                  <div className="mt-3 lg:mt-0 lg:absolute lg:-bottom-4 lg:-left-8 inline-flex items-center gap-2.5 rounded-[12px] bg-white px-5 py-3 text-[15.5px] sm:text-[16.5px] font-medium text-[#0F172A] shadow-[0_8px_24px_rgba(15,23,42,0.12)]">
+                  <motion.div
+                    animate={{ y: [0, -4, 0] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                    className="mt-3 lg:mt-0 lg:absolute lg:-bottom-4 lg:-left-8 inline-flex items-center gap-2.5 rounded-[12px] bg-white px-5 py-3 text-[15.5px] sm:text-[16.5px] font-medium text-[#0F172A] shadow-[0_8px_24px_rgba(15,23,42,0.12)]"
+                  >
                     <Clock className="h-5 w-5 text-[#007CFF]" />
                     <span>{program.instructor.teachingBadge}</span>
-                  </div>
+                  </motion.div>
                 </div>
               </div>
             </div>
@@ -359,9 +417,10 @@ export default function ProgramFeesWhyInstructor({
             ].map((batch) => {
               const isSelected = selectedBatch === batch.name;
               return (
-                <article
+                <motion.article
                   key={batch.name}
-                  className={`rounded-[20px] bg-white p-4 sm:p-5 shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-all ${
+                  whileHover={{ y: -5 }}
+                  className={`group rounded-[20px] bg-white p-4 sm:p-5 shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-all hover:shadow-[0_20px_44px_rgba(83,76,159,0.16)] ${
                     isSelected ? "ring-2 ring-[#6D60E0]" : ""
                   }`}
                 >
@@ -371,7 +430,7 @@ export default function ProgramFeesWhyInstructor({
                       alt={batch.name}
                       fill
                       loading="eager"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
 
@@ -402,7 +461,7 @@ export default function ProgramFeesWhyInstructor({
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>
@@ -412,6 +471,7 @@ export default function ProgramFeesWhyInstructor({
       {/* Frequently Asked Questions */}
       {program.faqs.length > 0 && (
         <section
+          id="faq"
           className="py-16 sm:py-22"
           style={{
             background:

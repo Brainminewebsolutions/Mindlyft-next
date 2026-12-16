@@ -1,0 +1,1451 @@
+"use client";
+
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowDown, ArrowRight, Briefcase } from "lucide-react";
+import SiteLayout from "@/components/SiteLayout";
+import type { CourseProgramData } from "@/content/programsData";
+import styles from "@/components/course/MotionCourse.module.css";
+
+interface MotionCourseClientProps {
+  program: CourseProgramData;
+}
+
+function SplitHeading({
+  as: Tag = "h2",
+  text,
+  className = "",
+}: {
+  as?: "h1" | "h2";
+  text: string;
+  className?: string;
+}) {
+  const words = text.split(" ");
+  return (
+    <Tag aria-label={text} className={`js-split ${className}`}>
+      {words.map((word, idx) => (
+        <React.Fragment key={`${word}-${idx}`}>
+          <span className={styles.w} aria-hidden="true">
+            {word}
+          </span>
+          {idx < words.length - 1 ? " " : ""}
+        </React.Fragment>
+      ))}
+    </Tag>
+  );
+}
+
+const DEFAULT_BUILDER_STEPS: string[][] = [
+  ["Python", "Machine Learning & NLP", "RAG", "Agentic AI projects"],
+  [
+    "Transformers",
+    "Hugging Face fine-tuning",
+    "LangChain & LlamaIndex",
+    "LangGraph agents",
+  ],
+  [
+    "Python foundations",
+    "120 hours in person",
+    "PhD mentorship",
+    "Deployed AI systems",
+  ],
+];
+
+const DEFAULT_TECH_STACK = [
+  { icon: "/images/course-tech-python.png", name: "Python" },
+  { icon: "/images/course-tech-openai.png", name: "OpenAI" },
+  { icon: "/images/course-tech-llama.png", name: "Llama" },
+  { icon: "/images/course-tech-mistral.png", name: "Mistral" },
+  { icon: "/images/course-tech-langchain.png", name: "LangChain" },
+  { icon: "/images/course-tech-langgraph.png", name: "LangGraph" },
+  { icon: "/images/course-tech-huggingface.png", name: "Hugging Face" },
+  { icon: "/images/course-tech-faiss.png", name: "FAISS", hideLabel: true },
+  { icon: "/images/course-tech-fastapi.png", name: "FastAPI", hideLabel: true },
+  { icon: "/images/course-tech-streamlit.png", name: "Streamlit" },
+  { icon: "/images/course-tech-docker.png", name: "Docker" },
+  { icon: "/images/course-tech-github.png", name: "Git & GitHub" },
+];
+
+function getInitials(name: string): string {
+  const parts = name.replace(/Dr\.|Mr\.|Ms\./gi, "").trim().split(/\s+/);
+  return parts
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || "")
+    .join("");
+}
+
+function parseNumericStat(val: string): {
+  num: number | null;
+  pre: string;
+  suf: string;
+} {
+  const match = val.match(/^([^\d]*)([\d,]+)(.*)$/);
+  if (!match) return { num: null, pre: "", suf: "" };
+  const n = Number(match[2].replace(/,/g, ""));
+  if (!Number.isFinite(n) || n <= 0) return { num: null, pre: "", suf: "" };
+  return { num: n, pre: match[1] || "", suf: match[3] || "" };
+}
+
+export default function MotionCourseClient({ program }: MotionCourseClientProps) {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const [batch, setBatch] = useState("Weekday");
+  const [formSent, setFormSent] = useState(false);
+  const [name, setName] = useState("");
+  const [mobile, setMobile] = useState("");
+
+  const hasOutcomes = Boolean(program.outcomes && program.outcomes.length > 0);
+  const hasBuilders = Boolean(
+    program.builderCards && program.builderCards.length > 0
+  );
+  const hasSyllabus = Boolean(
+    program.syllabusModules && program.syllabusModules.length > 0
+  );
+  const techItems =
+    program.techStack && program.techStack.length > 0
+      ? program.techStack
+      : hasSyllabus
+        ? DEFAULT_TECH_STACK
+        : [];
+  const hasTools = techItems.length > 0;
+  const hasCareers = Boolean(
+    program.careerRoles && program.careerRoles.length > 0
+  );
+  const hasWhy = Boolean(program.whyMindLyft && program.whyMindLyft.length > 0);
+  const hasInstructor = Boolean(program.instructor);
+  const hasReviews = Boolean(
+    program.studentReviews && program.studentReviews.length > 0
+  );
+  const hasFaqs = Boolean(program.faqs && program.faqs.length > 0);
+
+  const navTabs = useMemo(
+    () => [
+      ...(hasOutcomes ? [{ id: "outcomes", label: "Outcomes" }] : []),
+      ...(hasSyllabus ? [{ id: "syllabus", label: "Syllabus" }] : []),
+      { id: "fees", label: "Fees" },
+      ...(hasCareers ? [{ id: "careers", label: "Careers" }] : []),
+      ...(hasWhy ? [{ id: "why", label: "Why Us" }] : []),
+      ...(hasInstructor ? [{ id: "instructor", label: "Instructor" }] : []),
+      ...(hasFaqs ? [{ id: "faq", label: "FAQ" }] : []),
+    ],
+    [hasOutcomes, hasSyllabus, hasCareers, hasWhy, hasInstructor, hasFaqs]
+  );
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = window.matchMedia("(hover: hover)").matches;
+
+    const tabs = root.querySelector<HTMLElement>(".js-tabs");
+    const tabsIn = root.querySelector<HTMLElement>(".js-tabs-in");
+    const ind = root.querySelector<HTMLElement>(".js-ind");
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>(".js-tabs a"));
+    const bar = root.querySelector<HTMLElement>(".js-bar");
+    let lastOn: HTMLAnchorElement | undefined;
+
+    const spy = () => {
+      let id = "";
+      root.querySelectorAll<HTMLElement>("[data-spy],[data-spy-as]").forEach((s) => {
+        if (s.getBoundingClientRect().top < window.innerHeight / 3) {
+          id = s.dataset.spyAs || s.id;
+        }
+      });
+      if (tabs) {
+        const navTop = parseFloat(getComputedStyle(tabs).top) || 0;
+        tabs.classList.toggle(
+          styles.tabsStuck,
+          tabs.getBoundingClientRect().top <= navTop + 1
+        );
+      }
+      if (bar) {
+        const maxScroll = Math.max(
+          1,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+        bar.style.scale = `${window.scrollY / maxScroll} 1`;
+      }
+      const on = links.find((a) => a.hash === `#${id}`) || links[0];
+      links.forEach((a) => a.classList.toggle(styles.on, a === on));
+      if (ind) {
+        ind.style.width = on ? `${on.offsetWidth}px` : "0";
+        if (on) {
+          ind.style.translate = `${on.offsetLeft}px 0`;
+          if (on !== lastOn && tabsIn) {
+            tabsIn.scrollTo({
+              left: on.offsetLeft - tabsIn.clientWidth / 2 + on.offsetWidth / 2,
+              behavior: "smooth",
+            });
+          }
+        }
+      }
+      lastOn = on;
+    };
+
+    window.addEventListener("scroll", spy, { passive: true });
+    window.addEventListener("resize", spy);
+    document.fonts?.ready.then(spy);
+    spy();
+
+    const cleanups: Array<() => void> = [];
+    if (fine && !calm) {
+      root.querySelectorAll<HTMLElement>(".js-glow, .js-who").forEach((c) => {
+        const onMove = (e: PointerEvent) => {
+          const r = c.getBoundingClientRect();
+          c.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          c.style.setProperty("--my", `${e.clientY - r.top}px`);
+        };
+        c.addEventListener("pointermove", onMove);
+        cleanups.push(() => c.removeEventListener("pointermove", onMove));
+      });
+
+      root.querySelectorAll<HTMLElement>(".js-tilt").forEach((c) => {
+        const onMove = (e: PointerEvent) => {
+          const r = c.getBoundingClientRect();
+          c.style.transform = `perspective(900px) rotateX(${
+            (0.5 - (e.clientY - r.top) / r.height) * 7
+          }deg) rotateY(${((e.clientX - r.left) / r.width - 0.5) * 7}deg)`;
+        };
+        const onLeave = () => {
+          c.style.transform = "";
+        };
+        c.addEventListener("pointermove", onMove);
+        c.addEventListener("pointerleave", onLeave);
+        cleanups.push(() => {
+          c.removeEventListener("pointermove", onMove);
+          c.removeEventListener("pointerleave", onLeave);
+        });
+      });
+
+      root.querySelectorAll<HTMLElement>(".js-mag").forEach((b) => {
+        const onMove = (e: PointerEvent) => {
+          const r = b.getBoundingClientRect();
+          b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.12}px ${
+            (e.clientY - r.top - r.height / 2) * 0.25
+          }px`;
+        };
+        const onLeave = () => {
+          b.style.translate = "";
+        };
+        b.addEventListener("pointermove", onMove);
+        b.addEventListener("pointerleave", onLeave);
+        cleanups.push(() => {
+          b.removeEventListener("pointermove", onMove);
+          b.removeEventListener("pointerleave", onLeave);
+        });
+      });
+    }
+
+    if (calm) {
+      return () => {
+        window.removeEventListener("scroll", spy);
+        window.removeEventListener("resize", spy);
+        cleanups.forEach((fn) => fn());
+      };
+    }
+
+    const rows = Array.from(root.querySelectorAll<HTMLElement>(".js-mq")).map(
+      (m) => {
+        const t = m.firstElementChild as HTMLElement;
+        return {
+          m,
+          t,
+          dir: Number(m.dataset.dir || -1),
+          x: 0,
+          half: t ? t.scrollWidth / 2 : 0,
+          speed: 1,
+          hover: false,
+        };
+      }
+    );
+
+    rows.forEach((r) => {
+      const enter = () => {
+        r.hover = true;
+      };
+      const leave = () => {
+        r.hover = false;
+      };
+      r.m.addEventListener("pointerenter", enter);
+      r.m.addEventListener("pointerleave", leave);
+      cleanups.push(() => {
+        r.m.removeEventListener("pointerenter", enter);
+        r.m.removeEventListener("pointerleave", leave);
+      });
+    });
+
+    const measure = () => {
+      rows.forEach((r) => {
+        if (r.t) r.half = r.t.scrollWidth / 2;
+      });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure);
+
+    let prev = performance.now();
+    let boost = 0;
+    let py = window.scrollY;
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - prev, 50) / 1000;
+      prev = now;
+      boost = Math.min(boost * 0.92 + Math.abs(window.scrollY - py) * 0.03, 5);
+      py = window.scrollY;
+      rows.forEach((r) => {
+        if (!r.t || !r.half) return;
+        r.speed += ((r.hover ? 0.15 : 1) - r.speed) * 0.08;
+        r.x =
+          (r.x +
+            (r.m.classList.contains(styles.tools) ? 70 : 45) *
+              dt *
+              r.speed *
+              (1 + boost)) %
+          r.half;
+        r.t.style.transform = `translate3d(${
+          r.dir < 0 ? -r.x : r.x - r.half
+        }px,0,0)`;
+      });
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      root.querySelectorAll<HTMLElement>(".js-split").forEach((h) => {
+        gsap.from(h.children, {
+          yPercent: 90,
+          opacity: 0,
+          rotate: 6,
+          duration: 0.8,
+          stagger: 0.06,
+          ease: "back.out(1.6)",
+          scrollTrigger: { trigger: h, start: "top 90%", once: true },
+        });
+      });
+
+      gsap.from(".js-hero-lead, .js-hero-btns", {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        delay: 0.35,
+      });
+
+      gsap.from(".js-node-inner", {
+        scale: 0,
+        opacity: 0,
+        transformOrigin: "center",
+        duration: 0.6,
+        stagger: 0.14,
+        delay: 0.25,
+        ease: "back.out(2)",
+      });
+
+      root.querySelectorAll<HTMLElement>(".js-stag, .js-stats").forEach((g) => {
+        gsap.from(g.children, {
+          y: 56,
+          opacity: 0,
+          scale: 0.92,
+          duration: 0.7,
+          stagger: 0.09,
+          ease: "power3.out",
+          clearProps: "transform,translate,scale,rotate,opacity",
+          scrollTrigger: { trigger: g, start: "top 88%", once: true },
+        });
+      });
+
+      root.querySelectorAll<SVGPathElement>(".js-ck-path").forEach((p, i) => {
+        gsap.fromTo(
+          p,
+          { strokeDashoffset: 1 },
+          {
+            strokeDashoffset: 0,
+            duration: 0.6,
+            delay: i * 0.08,
+            scrollTrigger: { trigger: ".js-outs", start: "top 75%", once: true },
+          }
+        );
+      });
+
+      root.querySelectorAll<HTMLElement>(".js-who-ol").forEach((o) => {
+        gsap.from(o.children, {
+          x: -20,
+          opacity: 0,
+          stagger: 0.18,
+          delay: 0.3,
+          scrollTrigger: { trigger: o, start: "top 85%", once: true },
+        });
+      });
+
+      if (root.querySelector(".js-mods")) {
+        gsap.fromTo(
+          ".js-spine",
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".js-mods",
+              start: "top 70%",
+              end: "bottom 60%",
+              scrub: true,
+            },
+          }
+        );
+
+        gsap.from(".js-mod-item", {
+          x: 70,
+          opacity: 0,
+          stagger: 0.1,
+          clearProps: "transform,opacity,translate",
+          scrollTrigger: { trigger: ".js-mods", start: "top 85%", once: true },
+        });
+      }
+
+      root
+        .querySelectorAll<HTMLElement>(".js-price, .js-who-i, .js-form-card")
+        .forEach((el) => {
+          gsap.from(el, {
+            y: 60,
+            opacity: 0,
+            duration: 0.85,
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          });
+        });
+
+      root.querySelectorAll<HTMLElement>("[data-n]").forEach((el) => {
+        const o = { v: 0 };
+        const n = Number(el.dataset.n || 0);
+        const pre = el.dataset.pre || "";
+        const suf = el.dataset.suf || "";
+        const fmt = (v: number) =>
+          `${pre}${Math.round(v).toLocaleString("en-IN")}${suf}`;
+        gsap.to(o, {
+          v: n,
+          duration: 1.5,
+          ease: "power2.out",
+          onStart: () => {
+            el.textContent = fmt(0);
+          },
+          onUpdate: () => {
+            el.textContent = fmt(o.v);
+          },
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        });
+      });
+
+      gsap.to(".js-graph", {
+        y: 60,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".js-hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    }, root);
+
+    const detailsEls = Array.from(
+      root.querySelectorAll<HTMLDetailsElement>("details")
+    );
+    detailsEls.forEach((d) => {
+      const onToggle = () => {
+        if (d.open) {
+          gsap.from(d.querySelectorAll(".js-mb li"), {
+            y: 14,
+            opacity: 0,
+            stagger: 0.04,
+            duration: 0.35,
+          });
+        }
+        ScrollTrigger.refresh();
+      };
+      d.addEventListener("toggle", onToggle);
+      cleanups.push(() => d.removeEventListener("toggle", onToggle));
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", spy);
+      window.removeEventListener("resize", spy);
+      window.removeEventListener("resize", measure);
+      cleanups.forEach((fn) => fn());
+      ctx.revert();
+    };
+  }, []);
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormSent(true);
+  };
+
+  const feeParsed = parseNumericStat(program.feeAmount);
+  const hasPlusGst = program.feeDetails.some((d) =>
+    d.value.includes("+ GST")
+  );
+  const feeDetailCount = program.feeDetails.filter(
+    (d) => d.label.toLowerCase() !== "fees"
+  );
+
+  const toolsRow1 = techItems.slice(0, Math.ceil(techItems.length / 2));
+  const toolsRow2 = techItems.slice(Math.ceil(techItems.length / 2));
+
+  return (
+    <SiteLayout>
+      {({ openCounselling, openSyllabus }) => (
+        <div ref={rootRef} className={styles.ml}>
+          <div className={`${styles.bar} js-bar`} aria-hidden="true" />
+
+          {/* HERO SECTION */}
+          <section className={`${styles.hero} ${styles.dark} js-hero`} id="top">
+            <div className={`${styles.blob} ${styles.blobA}`} />
+            <div className={`${styles.blob} ${styles.blobB}`} />
+            <div className={`${styles.wrap} ${styles.two} ${styles.heroTwo}`}>
+              <div>
+                <SplitHeading as="h1" text={program.title} />
+                <p className={`${styles.lead} js-hero-lead`}>
+                  {program.description}
+                </p>
+                <div className={`${styles.btns} js-hero-btns`}>
+                  <a
+                    className={`${styles.btn} ${styles.btnSolid} js-mag`}
+                    href="#enquire"
+                  >
+                    {program.primaryCtaLabel}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => openCounselling(`Enquiry — ${program.title}`)}
+                    className={`${styles.btn} js-mag`}
+                  >
+                    {program.secondaryCtaLabel}
+                  </button>
+                  {hasSyllabus && (
+                    <a className={`${styles.btn} js-mag`} href="#syllabus">
+                      Syllabus
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {/* Animated SVG Learning Path Graph */}
+              <svg
+                className={`${styles.graph} js-graph`}
+                viewBox="0 0 520 420"
+                role="img"
+                aria-label="Program learning path"
+              >
+                <g className={styles.edges}>
+                  <path id="e0" d="M70 330 Q160 250 190 230" />
+                  <path id="e1" d="M190 230 Q170 150 90 130" />
+                  <path id="e2" d="M90 130 Q205 70 260 70" />
+                  <path id="e3" d="M260 70 Q360 80 400 150" />
+                  <path id="e4" d="M400 150 Q380 180 300 270" />
+                  <path id="e5" d="M300 270 Q400 275 440 340" />
+                </g>
+                {[0, 1, 2, 3, 4, 5].map((idx) => (
+                  <circle key={idx} className={styles.pulse} r="5">
+                    <animateMotion
+                      dur="2.4s"
+                      begin={`${idx * 0.4}s`}
+                      repeatCount="indefinite"
+                    >
+                      <mpath href={`#e${idx}`} />
+                    </animateMotion>
+                  </circle>
+                ))}
+                {[
+                  { x: 70, y: 330, label: "Foundations", delay: "0s" },
+                  { x: 190, y: 230, label: "Core Concepts", delay: "0.3s" },
+                  { x: 90, y: 130, label: "Applied Labs", delay: "0.6s" },
+                  { x: 260, y: 70, label: "AI Workflows", delay: "0.9s" },
+                  { x: 400, y: 150, label: "Real Projects", delay: "1.2s" },
+                  { x: 300, y: 270, label: "Mentorship", delay: "1.5s" },
+                  { x: 440, y: 340, label: "Deployment", delay: "1.8s" },
+                ].map((node) => (
+                  <g
+                    key={node.label}
+                    className={styles.node}
+                    transform={`translate(${node.x} ${node.y})`}
+                  >
+                    <g className={`${styles.nodeInner} js-node-inner`}>
+                      <circle
+                        className={styles.halo}
+                        r="26"
+                        style={{ animationDelay: node.delay }}
+                      />
+                      <circle r="11" />
+                      <text y="44">{node.label}</text>
+                    </g>
+                  </g>
+                ))}
+              </svg>
+            </div>
+
+            {/* 4 Animated Counter Stats */}
+            <div className={`${styles.wrap} ${styles.stats} js-stats`}>
+              {program.stats.map((st) => {
+                const parsed = parseNumericStat(st.value);
+                return (
+                  <div
+                    key={st.value + st.label}
+                    className={`${styles.stat} js-glow`}
+                  >
+                    {parsed.num !== null ? (
+                      <b
+                        data-n={parsed.num}
+                        data-pre={parsed.pre}
+                        data-suf={parsed.suf}
+                      >
+                        {st.value}
+                      </b>
+                    ) : (
+                      <b>{st.value}</b>
+                    )}
+                    <span>{st.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* BOOK FREE DEMO & ENQUIRE */}
+          <section className={styles.soft} id="enquire">
+            <div className={`${styles.wrap} ${styles.two}`}>
+              <header className={styles.hd}>
+                <SplitHeading text="Book A Free Demo & Enquire" />
+                <p>Tell us a little about yourself and the batch you prefer.</p>
+              </header>
+              <form
+                onSubmit={handleFormSubmit}
+                className={`${styles.card} ${styles.glow} ${styles.form} js-glow js-form-card`}
+              >
+                <label>
+                  Full Name
+                  <input
+                    name="Name"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    autoComplete="name"
+                    placeholder="Enter your full name"
+                  />
+                </label>
+                <label>
+                  Mobile (WhatsApp)
+                  <input
+                    name="Mobile"
+                    type="tel"
+                    required
+                    value={mobile}
+                    onChange={(e) => setMobile(e.target.value)}
+                    autoComplete="tel"
+                    placeholder="Enter your mobile number"
+                  />
+                </label>
+                <label>
+                  Email
+                  <input
+                    name="Email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="Enter your email address"
+                  />
+                </label>
+                <label>
+                  I Am A…
+                  <select name="Role">
+                    <option>Final-year student / Fresher</option>
+                    <option>Working developer</option>
+                    <option>Career switcher</option>
+                    <option>Business / Non-Tech professional</option>
+                  </select>
+                </label>
+                <label className={styles.full}>
+                  Preferred Batch
+                  <select
+                    name="Batch"
+                    value={batch}
+                    onChange={(e) => setBatch(e.target.value)}
+                  >
+                    <option value="Weekday">Weekday</option>
+                    <option value="Weekend">Weekend</option>
+                  </select>
+                </label>
+                <button
+                  type="submit"
+                  className={`${styles.btn} ${styles.btnSolid} ${styles.full} js-mag`}
+                >
+                  Book My Free Demo
+                </button>
+                <p className={`${styles.note} ${styles.full}`} role="status">
+                  {formSent
+                    ? `Thank you, ${name}! Our admissions mentor will reach out on ${mobile} regarding ${program.title} (${batch}).`
+                    : ""}
+                </p>
+              </form>
+            </div>
+          </section>
+
+          {/* FLOATING STICKY SCROLL-SPY PILL TABS */}
+          <nav className={`${styles.tabs} js-tabs`} aria-label="Page sections">
+            <div className={`${styles.tabsIn} js-tabs-in`}>
+              <span className={`${styles.ind} js-ind`} />
+              {navTabs.map((t) => (
+                <a key={t.id} href={`#${t.id}`}>
+                  {t.label}
+                </a>
+              ))}
+            </div>
+          </nav>
+
+          {/* OUTCOMES */}
+          {hasOutcomes && (
+            <section id="outcomes" data-spy>
+              <div className={styles.rib} aria-hidden="true">
+                <div className={`${styles.mq} js-mq`} data-dir="-1">
+                  <div className={styles.mqT}>
+                    {[0, 1, 2].map((dup) => (
+                      <React.Fragment key={dup}>
+                        <span>Python</span>
+                        <span>Machine Learning</span>
+                        <span>Deep Learning</span>
+                        <span>Transformers</span>
+                        <span>RAG</span>
+                        <span>Agentic AI</span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+                <div className={`${styles.mq} js-mq`} data-dir="1">
+                  <div className={styles.mqT}>
+                    {[0, 1, 2].map((dup) => (
+                      <React.Fragment key={dup}>
+                        <span>Agentic AI</span>
+                        <span>RAG</span>
+                        <span>Transformers</span>
+                        <span>Deep Learning</span>
+                        <span>Machine Learning</span>
+                        <span>Python</span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className={`${styles.wrap} ${styles.split23}`}>
+                <div className={styles.stick}>
+                  <header className={styles.hd}>
+                    <SplitHeading
+                      text={`${program.outcomesHeading ?? "What You Will Be Able To"} ${program.outcomesHighlight ?? "Build And Deploy."}`}
+                    />
+                    {program.outcomesSubtext && <p>{program.outcomesSubtext}</p>}
+                  </header>
+                </div>
+                <ul className={`${styles.outs} js-stag js-outs`}>
+                  {program.outcomes!.map((item) => (
+                    <li
+                      key={item}
+                      className={`${styles.card} ${styles.glow} js-glow`}
+                    >
+                      <svg
+                        className={styles.ck}
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path
+                          className="js-ck-path"
+                          pathLength="1"
+                          d="M7.5 12.5l3 3 6-6.5"
+                        />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
+          {/* BUILT FOR THREE KINDS OF BUILDERS */}
+          {hasBuilders && (
+            <section
+              className={styles.soft}
+              id="builders"
+              data-spy-as={hasOutcomes ? "outcomes" : undefined}
+            >
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Built For Three Kinds Of Builders" />
+                </header>
+                <div className={`${styles.g3} js-stag`}>
+                  {program.builderCards!.map((b, idx) => (
+                    <article
+                      key={b.title}
+                      tabIndex={0}
+                      className={`${styles.card} ${styles.glow} ${styles.who} js-glow js-tilt js-who`}
+                    >
+                      <h3>{b.title}</h3>
+                      <p>{b.description}</p>
+                      <ol className="js-who-ol">
+                        {(DEFAULT_BUILDER_STEPS[idx] ?? DEFAULT_BUILDER_STEPS[0]).map(
+                          (s) => (
+                            <li key={s}>{s}</li>
+                          )
+                        )}
+                      </ol>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* COURSE SYLLABUS */}
+          {hasSyllabus && (
+            <section id="syllabus" data-spy>
+              <div className={styles.rib} aria-hidden="true">
+                <div className={`${styles.mq} js-mq`} data-dir="-1">
+                  <div className={styles.mqT}>
+                    {[0, 1, 2].map((dup) => (
+                      <React.Fragment key={dup}>
+                        <span>Structured Modules</span>
+                        <span>Hands-On Projects</span>
+                        <span>Live Mentorship</span>
+                        <span>Capstone Deployment</span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+                <div className={`${styles.mq} js-mq`} data-dir="1">
+                  <div className={styles.mqT}>
+                    {[0, 1, 2].map((dup) => (
+                      <React.Fragment key={dup}>
+                        <span>Capstone Deployment</span>
+                        <span>Live Mentorship</span>
+                        <span>Hands-On Projects</span>
+                        <span>Structured Modules</span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Course Syllabus" />
+                  {program.syllabusSubtitle && <p>{program.syllabusSubtitle}</p>}
+                </header>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                  <div className="lg:col-span-5 lg:sticky lg:top-[84px]">
+                    <div
+                      className={`${styles.card} ${styles.glow} js-glow js-tilt p-3 group`}
+                    >
+                      <div className="relative h-[260px] sm:h-[330px] w-full overflow-hidden rounded-[16px]">
+                        <Image
+                          src="/images/course-module-1.jpg"
+                          alt={`${program.title} curriculum`}
+                          fill
+                          loading="eager"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="mt-4 flex justify-center">
+                        <button
+                          type="button"
+                          onClick={openSyllabus}
+                          className={`${styles.btn} ${styles.btnSolid} js-mag`}
+                        >
+                          <span>Get The Detailed Syllabus (PDF)</span>
+                          <ArrowDown className="h-4 w-4 shrink-0" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-7">
+                    <div className={`${styles.mods} js-mods`}>
+                      <span
+                        className={`${styles.spine} js-spine`}
+                        aria-hidden="true"
+                      />
+                      {program.syllabusModules!.map((m, idx) => (
+                        <details
+                          key={m.id}
+                          className={`${styles.mod} ${styles.glow} js-glow js-mod-item`}
+                          open={idx === 0}
+                        >
+                          <summary>
+                            <b>{m.number}</b>
+                            <h3>{m.title}</h3>
+                            <em>{m.lessonsLabel}</em>
+                            <i aria-hidden="true" />
+                          </summary>
+                          <div className={`${styles.mb} js-mb`}>
+                            {m.description && (
+                              <p className="mb-3 text-sm">{m.description}</p>
+                            )}
+                            {m.units.length > 0 && (
+                              <ul>
+                                {m.units.map((u) => (
+                                  <li key={u}>{u}</li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        </details>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* TOOLS & TECHNOLOGIES COVERED */}
+          {hasTools && (
+            <section
+              className={styles.dark}
+              id="tools"
+              data-spy-as={hasSyllabus ? "syllabus" : undefined}
+            >
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Tools & Technologies Covered" />
+                </header>
+              </div>
+              <div className={`${styles.mq} ${styles.tools} js-mq`} data-dir="-1">
+                <div className={styles.mqT}>
+                  {[...toolsRow1, ...toolsRow1, ...toolsRow1].map((t, idx) => (
+                    <span
+                      key={`t1-${t.name}-${idx}`}
+                      className={`${styles.tool} ${styles.glow} js-glow`}
+                    >
+                      <span className={`${styles.toolLogo} h-8 w-8`}>
+                        <Image
+                          src={t.icon}
+                          alt={t.name}
+                          fill
+                          loading="eager"
+                          className="object-contain"
+                        />
+                      </span>
+                      <span>{t.name}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+              {toolsRow2.length > 0 && (
+                <div className={`${styles.mq} ${styles.tools} js-mq`} data-dir="1">
+                  <div className={styles.mqT}>
+                    {[...toolsRow2, ...toolsRow2, ...toolsRow2].map((t, idx) => (
+                      <span
+                        key={`t2-${t.name}-${idx}`}
+                        className={`${styles.tool} ${styles.glow} js-glow`}
+                      >
+                        <span
+                          className={`${styles.toolLogo} ${
+                            t.hideLabel ? "h-8 w-24" : "h-8 w-8"
+                          }`}
+                        >
+                          <Image
+                            src={t.icon}
+                            alt={t.name}
+                            fill
+                            loading="eager"
+                            className="object-contain"
+                          />
+                        </span>
+                        {!t.hideLabel && <span>{t.name}</span>}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* FEES, DURATION & BATCH DETAILS */}
+          <section className={styles.soft} id="fees" data-spy>
+            <div className={styles.rib} aria-hidden="true">
+              <div className={`${styles.mq} js-mq`} data-dir="-1">
+                <div className={styles.mqT}>
+                  {[0, 1, 2].map((dup) => (
+                    <React.Fragment key={dup}>
+                      <span>Flexible Batches</span>
+                      <span>Weekday Batch</span>
+                      <span>Weekend Batch</span>
+                      <span>Live Mentor Guidance</span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+              <div className={`${styles.mq} js-mq`} data-dir="1">
+                <div className={styles.mqT}>
+                  {[0, 1, 2].map((dup) => (
+                    <React.Fragment key={dup}>
+                      <span>Live Mentor Guidance</span>
+                      <span>Weekend Batch</span>
+                      <span>Weekday Batch</span>
+                      <span>Flexible Batches</span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.wrap}>
+              <header className={styles.hd}>
+                <SplitHeading text="Fees, Duration And Batch Details" />
+              </header>
+              <div className={`${styles.two} ${styles.twoTop}`}>
+                <dl className="js-stag">
+                  {feeDetailCount.map((row) => (
+                    <div
+                      key={row.label}
+                      className={`${styles.card} ${styles.glow} js-glow`}
+                    >
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className={`${styles.price} js-tilt js-price`}>
+                  <div>
+                    <h3>Programme Fee</h3>
+                    {feeParsed.num !== null ? (
+                      <b
+                        data-n={feeParsed.num}
+                        data-pre={feeParsed.pre}
+                        data-suf={feeParsed.suf}
+                      >
+                        {program.feeAmount}
+                      </b>
+                    ) : (
+                      <b>{program.feeAmount}</b>
+                    )}
+                    {hasPlusGst && <span>+ GST</span>}
+                    <p>{program.feeNote}</p>
+                    <a
+                      className={`${styles.btn} ${styles.btnSolid} js-mag`}
+                      href="#enquire"
+                    >
+                      {program.primaryCtaLabel}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openCounselling(`Fee & Batch Enquiry — ${program.title}`)
+                      }
+                      className={`${styles.btn} js-mag w-full`}
+                    >
+                      {program.secondaryCtaLabel}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* CAREER OPPORTUNITIES (IF PRESENT) */}
+          {hasCareers && (
+            <section id="careers" data-spy>
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading
+                    text={program.careerRolesTitle ?? "Career Opportunities"}
+                  />
+                  <p>Roles employers are actively recruiting for:</p>
+                </header>
+                <div className={`${styles.g3} js-stag`}>
+                  {program.careerRoles!.map((roleName) => (
+                    <div
+                      key={roleName}
+                      className={`${styles.card} ${styles.glow} js-glow flex items-center gap-3`}
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E7E4F6] text-[#403A82]">
+                        <Briefcase className="h-4 w-4" />
+                      </span>
+                      <span className="font-semibold text-[16px]">
+                        {roleName}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* WHY LEARN AT MINDLYFT AI */}
+          {hasWhy && (
+            <section className={styles.dark} id="why" data-spy>
+              <div className={styles.rib} aria-hidden="true">
+                <div className={`${styles.mq} js-mq`} data-dir="-1">
+                  <div className={styles.mqT}>
+                    {[0, 1, 2].map((dup) => (
+                      <React.Fragment key={dup}>
+                        <span>Real Data</span>
+                        <span>Real Projects</span>
+                        <span>Guest Lectures</span>
+                        <span>Live Teaching</span>
+                        <span>Industry Tools</span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+                <div className={`${styles.mq} js-mq`} data-dir="1">
+                  <div className={styles.mqT}>
+                    {[0, 1, 2].map((dup) => (
+                      <React.Fragment key={dup}>
+                        <span>Industry Tools</span>
+                        <span>Live Teaching</span>
+                        <span>Guest Lectures</span>
+                        <span>Real Projects</span>
+                        <span>Real Data</span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Why Learn At MindLyft AI" />
+                </header>
+                <div className={`${styles.why} js-stag`}>
+                  {program.whyMindLyft!.map((item) => (
+                    <article
+                      key={item.number}
+                      className={`${styles.card} ${styles.glow} js-glow js-tilt`}
+                    >
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* YOUR INSTRUCTOR */}
+          {hasInstructor && (
+            <section id="instructor" data-spy>
+              <div className={styles.rib} aria-hidden="true">
+                <div className={`${styles.mq} js-mq`} data-dir="-1">
+                  <div className={styles.mqT}>
+                    {[0, 1, 2].map((dup) => (
+                      <React.Fragment key={dup}>
+                        <span>Expert Mentorship</span>
+                        <span>Industry Experience</span>
+                        <span>Practical Training</span>
+                        <span>Career Guidance</span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+                <div className={`${styles.mq} js-mq`} data-dir="1">
+                  <div className={styles.mqT}>
+                    {[0, 1, 2].map((dup) => (
+                      <React.Fragment key={dup}>
+                        <span>Career Guidance</span>
+                        <span>Practical Training</span>
+                        <span>Industry Experience</span>
+                        <span>Expert Mentorship</span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Your Instructor" />
+                </header>
+                <div
+                  className={`${styles.card} ${styles.glow} ${styles.whoI} js-glow js-who-i group`}
+                >
+                  <div className="relative h-[220px] w-[220px] shrink-0 overflow-hidden rounded-[22px] border-2 border-[#E7E4F6] shadow-md mx-auto">
+                    <Image
+                      src="/images/course-instructor.jpg"
+                      alt={program.instructor!.name}
+                      fill
+                      loading="eager"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div>
+                    <h3>{program.instructor!.name}</h3>
+                    <p className="mt-2">{program.instructor!.bio}</p>
+                    <ul className={styles.facts}>
+                      <li>
+                        <b>{getInitials(program.instructor!.name)}</b>{" "}
+                        {program.instructor!.teachingBadge}
+                      </li>
+                    </ul>
+                    <div className={styles.btns}>
+                      <a
+                        className={`${styles.btn} ${styles.btnSolid} js-mag`}
+                        href="#enquire"
+                      >
+                        {program.primaryCtaLabel}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openCounselling(
+                            `Talk to a Counsellor — ${program.title}`
+                          )
+                        }
+                        className={`${styles.btn} js-mag`}
+                      >
+                        Talk To A Counsellor
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* STUDENT REVIEWS (IF PRESENT) */}
+          {hasReviews && (
+            <section
+              className={styles.soft}
+              id="reviews"
+              data-spy-as={hasInstructor ? "instructor" : "fees"}
+            >
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Student Reviews" />
+                  <p>Real experiences from learners who completed this program.</p>
+                </header>
+                <div className={`${styles.g3} js-stag`}>
+                  {program.studentReviews!.map((rev) => (
+                    <article
+                      key={rev.name}
+                      className={`${styles.card} ${styles.glow} js-glow flex flex-col justify-between`}
+                    >
+                      <p className="text-[14.5px]">&ldquo;{rev.quote}&rdquo;</p>
+                      <div className="mt-5 flex items-center gap-3 pt-3 border-t border-[#E7E4F6]">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#312D63] text-xs font-bold text-white">
+                          {rev.initials}
+                        </span>
+                        <div>
+                          <div className="font-bold text-[15px]">
+                            {rev.name}
+                          </div>
+                          <div className="text-xs text-[#534C9F]">
+                            {rev.role}
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* CHOOSE A BATCH */}
+          <section
+            className={styles.soft}
+            id="batches"
+            data-spy-as={hasInstructor ? "instructor" : "fees"}
+          >
+            <div className={styles.wrap}>
+              <header className={styles.hd}>
+                <SplitHeading text="Choose A Batch That Fits Your Week" />
+                <p>Weekday and Weekend batches with live mentor guidance.</p>
+              </header>
+              <div className={`${styles.g2} js-stag`}>
+                <article
+                  className={`${styles.card} ${styles.glow} js-glow js-tilt group p-5`}
+                >
+                  <div className="relative h-[220px] w-full overflow-hidden rounded-[14px] bg-[#EEF2FF] mb-5">
+                    <Image
+                      src="/images/course-batch-weekday.jpg"
+                      alt="Weekday batch at Akurdi campus"
+                      fill
+                      loading="eager"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h3>Weekday Batch</h3>
+                      <p className="mt-1 flex items-center gap-2 text-sm">
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#E10500] inline-block" />
+                        Structured weekday schedule.
+                      </p>
+                    </div>
+                    <a
+                      className={`${styles.btn} ${styles.btnSolid} js-mag`}
+                      href="#enquire"
+                      onClick={() => setBatch("Weekday")}
+                    >
+                      <span>Reserve Seat</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" />
+                    </a>
+                  </div>
+                </article>
+                <article
+                  className={`${styles.card} ${styles.glow} js-glow js-tilt group p-5`}
+                >
+                  <div className="relative h-[220px] w-full overflow-hidden rounded-[14px] bg-[#EEF2FF] mb-5">
+                    <Image
+                      src="/images/course-batch-weekend.jpg"
+                      alt="Weekend batch at Akurdi campus"
+                      fill
+                      loading="eager"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h3>Weekend Batch</h3>
+                      <p className="mt-1 flex items-center gap-2 text-sm">
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#14AE00] inline-block" />
+                        Ideal for working professionals &amp; students.
+                      </p>
+                    </div>
+                    <a
+                      className={`${styles.btn} ${styles.btnSolid} js-mag`}
+                      href="#enquire"
+                      onClick={() => setBatch("Weekend")}
+                    >
+                      <span>Reserve Seat</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" />
+                    </a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* FAQ */}
+          {hasFaqs && (
+            <section id="faq" data-spy>
+              <div className={styles.rib} aria-hidden="true">
+                <div className={`${styles.mq} js-mq`} data-dir="-1">
+                  <div className={styles.mqT}>
+                    {[0, 1, 2].map((dup) => (
+                      <React.Fragment key={dup}>
+                        <span>Questions</span>
+                        <span>Answers</span>
+                        <span>Fees</span>
+                        <span>Batches</span>
+                        <span>Mentorship</span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+                <div className={`${styles.mq} js-mq`} data-dir="1">
+                  <div className={styles.mqT}>
+                    {[0, 1, 2].map((dup) => (
+                      <React.Fragment key={dup}>
+                        <span>Mentorship</span>
+                        <span>Batches</span>
+                        <span>Fees</span>
+                        <span>Answers</span>
+                        <span>Questions</span>
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className={`${styles.wrap} ${styles.narrow}`}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Frequently Asked Questions" />
+                </header>
+                <div className="js-stag">
+                  {program.faqs.map((f) => (
+                    <details
+                      key={f.question}
+                      className={`${styles.mod} ${styles.faq} ${styles.glow} js-glow`}
+                      name="faq"
+                    >
+                      <summary>
+                        <h3>{f.question}</h3>
+                        <i aria-hidden="true" />
+                      </summary>
+                      <div className={`${styles.mb} js-mb`}>
+                        <p>{f.answer}</p>
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* FINAL DARK CTA */}
+          <section className={styles.dark} data-spy-as={hasFaqs ? "faq" : "fees"}>
+            <div className={`${styles.blob} ${styles.blobA}`} />
+            <div className={`${styles.blob} ${styles.blobB}`} />
+            <div className={`${styles.wrap} ${styles.two}`}>
+              <div>
+                <header className={styles.hd}>
+                  <SplitHeading text="Enquire About The Next Batch" />
+                  <p>
+                    Talk to a counsellor about dates, fees and whether this
+                    programme fits where you are now. Visit our Akurdi campus or
+                    book a free live demo.
+                  </p>
+                </header>
+                <div className="mt-7 flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                  <a
+                    className={`${styles.btn} ${styles.btnSolid} js-mag !px-4 !py-2.5 !text-[14px]`}
+                    href="#enquire"
+                  >
+                    Book A Free Demo
+                  </a>
+                  <a
+                    className={`${styles.btn} js-mag !px-4 !py-2.5 !text-[14px]`}
+                    href="tel:+919975670303"
+                  >
+                    +91 99756 70303
+                  </a>
+                  <a
+                    className={`${styles.btn} js-mag !px-4 !py-2.5 !text-[14px]`}
+                    href="mailto:info@mindlyftai.com"
+                  >
+                    info@mindlyftai.com
+                  </a>
+                </div>
+              </div>
+
+              <div
+                className={`${styles.card} ${styles.glow} js-glow js-tilt group p-3 bg-white/10 border-white/20`}
+              >
+                <div className="relative h-[260px] sm:h-[310px] w-full overflow-hidden rounded-[16px]">
+                  <Image
+                    src="/images/course-campus.jpg"
+                    alt="MindLyft AI Akurdi campus classroom"
+                    fill
+                    loading="eager"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#312D63]/90 via-[#312D63]/35 to-transparent p-4">
+                    <span className="inline-block rounded-full bg-white/90 px-3.5 py-1 text-xs font-semibold text-[#312D63]">
+                      Akurdi Campus · Pune
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
+    </SiteLayout>
+  );
+}

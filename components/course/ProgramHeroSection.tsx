@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
@@ -85,32 +85,77 @@ export default function ProgramHeroSection({
       : []),
   ];
 
-  const navTabs = [
-    ...(program.outcomes?.length ? [{ label: "Outcomes", href: "#outcomes" }] : []),
-    ...(program.syllabusModules?.length
-      ? [{ label: "Syllabus", href: "#syllabus" }]
-      : []),
-    { label: "Fees", href: "#fees" },
-    ...(program.careerRoles?.length
-      ? [{ label: "Careers", href: "#careers" }]
-      : []),
-    ...(program.instructor
-      ? [{ label: "Instructor", href: "#instructor" }]
-      : []),
-  ];
+  const navTabs = useMemo(
+    () => [
+      ...(program.outcomes?.length
+        ? [{ id: "outcomes", label: "Outcomes", href: "#outcomes" }]
+        : []),
+      ...(program.builderCards?.length
+        ? [{ id: "builders", label: "Who it’s for", href: "#builders" }]
+        : []),
+      ...(program.syllabusModules?.length
+        ? [{ id: "syllabus", label: "Syllabus", href: "#syllabus" }]
+        : []),
+      { id: "fees", label: "Fees", href: "#fees" },
+      ...(program.whyMindLyft?.length
+        ? [{ id: "why", label: "Why us", href: "#why" }]
+        : []),
+      ...(program.careerRoles?.length
+        ? [{ id: "careers", label: "Careers", href: "#careers" }]
+        : []),
+      ...(program.instructor
+        ? [{ id: "instructor", label: "Instructor", href: "#instructor" }]
+        : []),
+      ...(program.faqs?.length
+        ? [{ id: "faq", label: "FAQ", href: "#faq" }]
+        : []),
+    ],
+    [program]
+  );
+
+  const [activeTab, setActiveTab] = useState<string>(navTabs[0]?.id ?? "fees");
+
+  useEffect(() => {
+    const handleScrollSpy = () => {
+      let currentId = navTabs[0]?.id ?? "";
+      for (const tab of navTabs) {
+        const el = document.getElementById(tab.id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight / 2.6) {
+          currentId = tab.id;
+        }
+      }
+      if (currentId) setActiveTab(currentId);
+    };
+    window.addEventListener("scroll", handleScrollSpy, { passive: true });
+    handleScrollSpy();
+    return () => window.removeEventListener("scroll", handleScrollSpy);
+  }, [navTabs]);
 
   return (
     <>
       <section className="bg-white pt-4 pb-8 sm:pt-7 sm:pb-10">
         <div className="mx-auto max-w-[1340px] px-4 sm:px-6 lg:px-8">
           <div
-            className="rounded-[22px] sm:rounded-[28px] border border-[#E7EBFF] p-6 sm:p-10 lg:px-12 lg:py-11 shadow-[0_14px_42px_rgba(109,96,224,0.08)]"
+            className="relative overflow-hidden rounded-[22px] sm:rounded-[28px] border border-[#E7EBFF] p-6 sm:p-10 lg:px-12 lg:py-11 shadow-[0_14px_42px_rgba(109,96,224,0.08)]"
             style={{
               background:
                 "linear-gradient(142deg, #ECF4FF 0%, #E7EEFF 52%, #DFD8FF 100%)",
             }}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Ambient Floating Motion-Graphic Orbs */}
+            <motion.div
+              aria-hidden="true"
+              animate={{ x: [0, 18, 0], y: [0, -14, 0], scale: [1, 1.06, 1] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              className="pointer-events-none absolute -top-24 -left-20 h-72 w-72 rounded-full bg-[#A155FF]/15 blur-3xl"
+            />
+            <motion.div
+              aria-hidden="true"
+              animate={{ x: [0, -16, 0], y: [0, 16, 0], scale: [1, 1.08, 1] }}
+              transition={{ duration: 9.5, repeat: Infinity, ease: "easeInOut" }}
+              className="pointer-events-none absolute -bottom-28 right-1/3 h-80 w-80 rounded-full bg-[#006CFF]/15 blur-3xl"
+            />
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Program Overview matching reference screenshot */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
@@ -143,9 +188,15 @@ export default function ProgramHeroSection({
                 {/* Clean 4-column inline divider metrics */}
                 <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-y-4 sm:gap-y-0 sm:divide-x sm:divide-slate-300/80 border-b border-slate-200/70 pb-5">
                   {heroMetrics.map((m, idx) => (
-                    <div
+                    <motion.div
                       key={m.value + m.label}
-                      className={idx > 0 ? "sm:pl-5 pr-3" : "pr-3"}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: 0.1 + idx * 0.06 }}
+                      whileHover={{ y: -2 }}
+                      className={`transition-transform ${
+                        idx > 0 ? "sm:pl-5 pr-3" : "pr-3"
+                      }`}
                     >
                       <div className="text-[18px] sm:text-[20px] font-extrabold text-[#002878] leading-tight">
                         {m.value}
@@ -153,7 +204,7 @@ export default function ProgramHeroSection({
                       <div className="mt-0.5 text-[12.5px] sm:text-[13px] text-[#475569]">
                         {m.label}
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
 
@@ -179,42 +230,53 @@ export default function ProgramHeroSection({
                 </div>
 
                 {/* Primary CTAs on single row */}
-                <div className="mt-6 flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-                  <button
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.22 }}
+                  className="mt-6 flex flex-wrap sm:flex-nowrap items-center gap-2.5"
+                >
+                  <motion.button
                     type="button"
+                    whileHover={{ y: -2, scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={focusDemoForm}
-                    className="whitespace-nowrap rounded-[12px] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(79,70,229,0.28)] transition-all duration-200 hover:brightness-105 cursor-pointer"
+                    className="whitespace-nowrap rounded-[12px] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(79,70,229,0.28)] transition-all duration-200 hover:brightness-105 hover:shadow-[0_14px_30px_rgba(83,76,159,0.4)] cursor-pointer"
                     style={{
                       background:
                         "linear-gradient(90deg, #A155FF 0%, #5075FF 55%, #006CFF 100%)",
                     }}
                   >
                     {program.primaryCtaLabel}
-                  </button>
+                  </motion.button>
 
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ y: -2, scale: 1.01 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() =>
                       onOpenCounselling(`Enquiry — ${program.title}`)
                     }
-                    className="whitespace-nowrap rounded-[12px] border border-slate-200 bg-white/90 px-4 py-3 text-[15px] font-medium text-[#0F172A] shadow-sm transition-colors hover:bg-white cursor-pointer"
+                    className="whitespace-nowrap rounded-[12px] border border-slate-200 bg-white/90 px-4 py-3 text-[15px] font-medium text-[#0F172A] shadow-sm transition-all hover:border-[#534C9F]/40 hover:bg-white hover:shadow-md cursor-pointer"
                   >
                     {program.secondaryCtaLabel}
-                  </button>
+                  </motion.button>
 
                   {program.syllabusModules && program.syllabusModules.length > 0 && (
-                    <button
+                    <motion.button
                       type="button"
+                      whileHover={{ y: -2, scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
                       onClick={onDownloadSyllabus}
                       title="Download Syllabus"
                       aria-label="Download Syllabus"
-                      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[12px] border border-slate-200 bg-white/90 px-3.5 py-3 text-[14.5px] font-medium text-[#0F172A] shadow-sm transition-colors hover:bg-white cursor-pointer"
+                      className="group/syl inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[12px] border border-slate-200 bg-white/90 px-3.5 py-3 text-[14.5px] font-medium text-[#0F172A] shadow-sm transition-all hover:border-[#534C9F]/40 hover:bg-white hover:shadow-md cursor-pointer"
                     >
                       <span>Syllabus</span>
-                      <ArrowDown className="h-4 w-4 stroke-[2]" />
-                    </button>
+                      <ArrowDown className="h-4 w-4 stroke-[2] transition-transform duration-200 group-hover/syl:translate-y-0.5" />
+                    </motion.button>
                   )}
-                </div>
+                </motion.div>
               </motion.div>
 
               {/* Right Inline Demo & Enrolment Form */}
@@ -423,23 +485,38 @@ export default function ProgramHeroSection({
         </div>
       </section>
 
-      {/* Quick Section Navigation Strip */}
-      <nav
-        aria-label="Program sections"
-        className="border-b border-slate-100 bg-white/95"
-      >
-        <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
-          {navTabs.map((tab) => (
-            <a
-              key={tab.href}
-              href={tab.href}
-              className="rounded-full border border-[#E5E9F6] bg-[#F8FAFF] px-4 py-1.5 text-[14px] font-medium text-[#003385] transition hover:border-[#6D60E0] hover:bg-[#EEF2FF]"
-            >
-              {tab.label}
-            </a>
-          ))}
-        </div>
-      </nav>
+      {/* Centered Floating Sticky Scroll-Spy Pill Bar */}
+      <div className="sticky top-[92px] z-30 flex justify-center px-3 py-2 pointer-events-none">
+        <nav
+          aria-label="Program sections"
+          className="pointer-events-auto flex max-w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-[#E7E4F6] bg-[#F8F7FB]/90 p-1.5 backdrop-blur-md shadow-[0_10px_30px_rgba(49,45,99,0.18)]"
+        >
+          {navTabs.map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <a
+                key={tab.href}
+                href={tab.href}
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative whitespace-nowrap rounded-full px-4 py-2 text-[13px] sm:text-[13.5px] font-semibold transition-all duration-200 ${
+                  isActive
+                    ? "text-[#F8F7FB]"
+                    : "text-[#312D63] hover:-translate-y-0.5 hover:bg-[#E7E4F6]"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="course-scrollspy-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#403A82] shadow-sm"
+                  />
+                )}
+                <span className="relative z-10">{tab.label}</span>
+              </a>
+            );
+          })}
+        </nav>
+      </div>
     </>
   );
 }

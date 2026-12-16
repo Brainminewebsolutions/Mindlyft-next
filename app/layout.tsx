@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   description:
     "Master Data Analytics, Generative AI, Agentic AI & Cybersecurity through hands-on projects, expert mentorship, and IIT Kanpur's C3iHub joint certification in Akurdi, Pune.",
   icons: {
-    icon: "/images/logo-header.png",
-    shortcut: "/images/logo-header.png",
-    apple: "/images/logo-header.png",
+    icon: "/images/favicon.png",
+    shortcut: "/images/favicon.png",
+    apple: "/images/favicon.png",
   },
 };
 

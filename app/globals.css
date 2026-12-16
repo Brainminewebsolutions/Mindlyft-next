@@ -22,7 +22,7 @@ body {
   background: #ffffff;
   color: #0f172a;
   font-family: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Hide scrollbars cleanly for interactive scroll-snap containers */

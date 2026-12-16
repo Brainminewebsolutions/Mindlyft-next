@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ProgramDetailClient from "@/components/course/ProgramDetailClient";
+import MotionCourseClient from "@/components/course/MotionCourseClient";
 import { PROGRAMS_BY_SLUG } from "@/content/programsData";
 import { createPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 
@@ -56,7 +56,7 @@ export default async function CourseSlugPage({ params }: CourseSlugPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <ProgramDetailClient program={program} />
+      <MotionCourseClient program={program} />
     </>
   );
 }
