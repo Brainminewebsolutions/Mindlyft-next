@@ -774,23 +774,34 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
             {/* 4 Animated Counter Stats */}
             <div className={`${styles.wrap} ${styles.stats} js-stats`}>
               {program.stats.map((st) => {
-                const parsed = parseNumericStat(st.value);
+                const hasGst = /\+\s*GST/i.test(st.value);
+                const baseValue = hasGst
+                  ? st.value.replace(/\s*\+\s*GST/i, "").trim()
+                  : st.value;
+                const parsed = parseNumericStat(baseValue);
                 return (
                   <div
                     key={st.value + st.label}
-                    className={`${styles.stat} js-glow`}
+                    className={`${styles.stat} js-glow flex flex-col justify-between`}
                   >
-                    {parsed.num !== null ? (
-                      <b
-                        data-n={parsed.num}
-                        data-pre={parsed.pre}
-                        data-suf={parsed.suf}
-                      >
-                        {st.value}
-                      </b>
-                    ) : (
-                      <b>{st.value}</b>
-                    )}
+                    <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+                      {parsed.num !== null ? (
+                        <b
+                          data-n={parsed.num}
+                          data-pre={parsed.pre}
+                          data-suf={parsed.suf}
+                        >
+                          {baseValue}
+                        </b>
+                      ) : (
+                        <b>{baseValue}</b>
+                      )}
+                      {hasGst && (
+                        <span className="text-[13px] sm:text-[14px] font-semibold opacity-85">
+                          + GST
+                        </span>
+                      )}
+                    </div>
                     <span>{st.label}</span>
                   </div>
                 );
@@ -989,33 +1000,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           {/* COURSE SYLLABUS */}
           {hasSyllabus && (
             <section id="syllabus" data-spy>
-              <div className={styles.rib} aria-hidden="true">
-                <div className={`${styles.mq} js-mq`} data-dir="-1">
-                  <div className={styles.mqT}>
-                    {[0, 1, 2].map((dup) => (
-                      <React.Fragment key={dup}>
-                        <span>Structured Modules</span>
-                        <span>Hands-On Projects</span>
-                        <span>Live Mentorship</span>
-                        <span>Capstone Deployment</span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-                <div className={`${styles.mq} js-mq`} data-dir="1">
-                  <div className={styles.mqT}>
-                    {[0, 1, 2].map((dup) => (
-                      <React.Fragment key={dup}>
-                        <span>Capstone Deployment</span>
-                        <span>Live Mentorship</span>
-                        <span>Hands-On Projects</span>
-                        <span>Structured Modules</span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
               <div className={styles.wrap}>
                 <header className={styles.hd}>
                   <SplitHeading text="Course Syllabus" />
@@ -1152,33 +1136,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
 
           {/* FEES, DURATION & BATCH DETAILS */}
           <section className={styles.soft} id="fees" data-spy>
-            <div className={styles.rib} aria-hidden="true">
-              <div className={`${styles.mq} js-mq`} data-dir="-1">
-                <div className={styles.mqT}>
-                  {[0, 1, 2].map((dup) => (
-                    <React.Fragment key={dup}>
-                      <span>Flexible Batches</span>
-                      <span>Weekday Batch</span>
-                      <span>Weekend Batch</span>
-                      <span>Live Mentor Guidance</span>
-                    </React.Fragment>
-                  ))}
-                </div>
-              </div>
-              <div className={`${styles.mq} js-mq`} data-dir="1">
-                <div className={styles.mqT}>
-                  {[0, 1, 2].map((dup) => (
-                    <React.Fragment key={dup}>
-                      <span>Live Mentor Guidance</span>
-                      <span>Weekend Batch</span>
-                      <span>Weekday Batch</span>
-                      <span>Flexible Batches</span>
-                    </React.Fragment>
-                  ))}
-                </div>
-              </div>
-            </div>
-
             <div className={styles.wrap}>
               <header className={styles.hd}>
                 <SplitHeading text="Fees, Duration And Batch Details" />
@@ -1316,33 +1273,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           {/* YOUR INSTRUCTOR */}
           {hasInstructor && (
             <section id="instructor" data-spy>
-              <div className={styles.rib} aria-hidden="true">
-                <div className={`${styles.mq} js-mq`} data-dir="-1">
-                  <div className={styles.mqT}>
-                    {[0, 1, 2].map((dup) => (
-                      <React.Fragment key={dup}>
-                        <span>Expert Mentorship</span>
-                        <span>Industry Experience</span>
-                        <span>Practical Training</span>
-                        <span>Career Guidance</span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-                <div className={`${styles.mq} js-mq`} data-dir="1">
-                  <div className={styles.mqT}>
-                    {[0, 1, 2].map((dup) => (
-                      <React.Fragment key={dup}>
-                        <span>Career Guidance</span>
-                        <span>Practical Training</span>
-                        <span>Industry Experience</span>
-                        <span>Expert Mentorship</span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
               <div className={styles.wrap}>
                 <header className={styles.hd}>
                   <SplitHeading text="Your Instructor" />
@@ -1511,35 +1441,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           {/* FAQ */}
           {hasFaqs && (
             <section id="faq" data-spy>
-              <div className={styles.rib} aria-hidden="true">
-                <div className={`${styles.mq} js-mq`} data-dir="-1">
-                  <div className={styles.mqT}>
-                    {[0, 1, 2].map((dup) => (
-                      <React.Fragment key={dup}>
-                        <span>Questions</span>
-                        <span>Answers</span>
-                        <span>Fees</span>
-                        <span>Batches</span>
-                        <span>Mentorship</span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-                <div className={`${styles.mq} js-mq`} data-dir="1">
-                  <div className={styles.mqT}>
-                    {[0, 1, 2].map((dup) => (
-                      <React.Fragment key={dup}>
-                        <span>Mentorship</span>
-                        <span>Batches</span>
-                        <span>Fees</span>
-                        <span>Answers</span>
-                        <span>Questions</span>
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
               <div className={`${styles.wrap} ${styles.narrow}`}>
                 <header className={styles.hd}>
                   <SplitHeading text="Frequently Asked Questions" />

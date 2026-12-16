@@ -166,7 +166,7 @@ export default function AllCoursesCatalogClient() {
             headline={
               <>
                 AI Courses in Pune —{" "}
-                <span className="bg-gradient-to-r from-[#7C3AED] to-[#2563EB] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#534C9F] to-[#403A82] bg-clip-text text-transparent">
                   IIT Kanpur-Backed
                 </span>{" "}
                 Certification Programs
@@ -189,7 +189,7 @@ export default function AllCoursesCatalogClient() {
                 <div className="lg:col-span-6">
                   <h2 className="text-[28px] sm:text-[34px] font-extrabold leading-[1.3] tracking-[-0.015em] text-[#8E8E8E]">
                     AI is moving from chatbots to agents.{" "}
-                    <span className="text-[#003385]">
+                    <span className="text-[#312D63]">
                       Companies need people
                     </span>{" "}
                     who can build them.
@@ -235,7 +235,7 @@ export default function AllCoursesCatalogClient() {
                           className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-white shadow-sm"
                           style={{
                             background:
-                              "linear-gradient(150deg, #5F9BFF 0%, #6D60E0 100%)",
+                              "linear-gradient(150deg, #534C9F 0%, #312D63 100%)",
                           }}
                         >
                           <Icon className="h-6 w-6 stroke-[1.9]" />
@@ -260,7 +260,7 @@ export default function AllCoursesCatalogClient() {
             className="py-14 sm:py-18"
             style={{
               background:
-                "linear-gradient(180deg, #CCE7FF 0%, #D9E4FF 55%, #DDD5FF 100%)",
+                "linear-gradient(180deg, #E7E4F6 0%, #F8F7FB 100%)",
             }}
           >
             <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
@@ -271,7 +271,7 @@ export default function AllCoursesCatalogClient() {
                 transition={{ duration: 0.45 }}
                 className="text-center"
               >
-                <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#003385]">
+                <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#312D63]">
                   Browse AI Courses by Specialisation
                 </h2>
                 <p className="mt-2 text-[15.5px] sm:text-[16px] text-[#1E293B]">
@@ -301,7 +301,7 @@ export default function AllCoursesCatalogClient() {
 
                     <Link
                       href={card.href}
-                      className="mt-6 self-start text-[15.5px] font-medium text-[#1072D8] hover:underline"
+                      className="mt-6 self-start text-[15.5px] font-medium text-[#534C9F] hover:underline"
                     >
                       Explore track →
                     </Link>
@@ -324,7 +324,7 @@ export default function AllCoursesCatalogClient() {
                 <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#534C9F]">
                   The Trail Ahead
                 </p>
-                <h2 className="mt-2 text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#003385]">
+                <h2 className="mt-2 text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#312D63]">
                   From trailhead to summit
                 </h2>
                 <p className="mt-2 text-[15.5px] sm:text-[16px] text-[#1E293B]">
@@ -345,7 +345,7 @@ export default function AllCoursesCatalogClient() {
                     whileInView={{ scaleX: 1 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#534C9F] via-[#3B82F6] to-[#006CFF]"
+                    className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#534C9F] via-[#403A82] to-[#312D63]"
                   />
                 </div>
 
@@ -359,7 +359,7 @@ export default function AllCoursesCatalogClient() {
                     whileInView={{ scaleY: 1 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-full w-full origin-top rounded-full bg-gradient-to-b from-[#534C9F] to-[#006CFF]"
+                    className="h-full w-full origin-top rounded-full bg-gradient-to-b from-[#534C9F] to-[#312D63]"
                   />
                 </div>
 
@@ -399,7 +399,7 @@ export default function AllCoursesCatalogClient() {
           <section id="all-courses" className="bg-white py-14 sm:py-20">
             <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
               <div className="text-center">
-                <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#003385]">
+                <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#312D63]">
                   All AI Certification Courses in Pune
                 </h2>
                 <p className="mt-2.5 text-[15.5px] sm:text-[16px] text-[#111827]">
@@ -425,7 +425,7 @@ export default function AllCoursesCatalogClient() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.1 }}
                       transition={{ duration: 0.35, delay: (idx % 3) * 0.05 }}
-                      className="group flex flex-col justify-between rounded-[22px] bg-[#EBF4FF] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(0,51,133,0.12)]"
+                      className="group flex flex-col justify-between rounded-[22px] border border-[#E7E4F6] bg-[#F8F7FB] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#534C9F]/40 hover:shadow-[0_16px_34px_rgba(49,45,99,0.12)]"
                     >
                       <div>
                         <div className="relative h-[185px] w-full overflow-hidden rounded-[14px] bg-white">
@@ -436,7 +436,7 @@ export default function AllCoursesCatalogClient() {
                             loading="eager"
                             className="object-cover transition-transform duration-700 group-hover:scale-105"
                           />
-                          <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3.5 py-1 text-[13px] font-bold text-[#003385] shadow-sm">
+                          <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3.5 py-1 text-[13px] font-bold text-[#312D63] shadow-sm">
                             {course.feeAmount}
                           </span>
                           {course.launchingSoon && (
@@ -454,23 +454,23 @@ export default function AllCoursesCatalogClient() {
                           {course.description}
                         </p>
 
-                        <div className="mt-4 flex flex-wrap gap-3 text-[13px] font-medium text-[#0F172A]">
+                        <div className="mt-4 flex flex-wrap gap-3 text-[13px] font-medium text-[#312D63]">
                           <span className="inline-flex items-center gap-1.5">
-                            <Clock className="h-3.5 w-3.5 text-[#007CFF]" />
+                            <Clock className="h-3.5 w-3.5 text-[#534C9F]" />
                             {duration}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
-                            <Globe className="h-3.5 w-3.5 text-[#007CFF]" />
+                            <Globe className="h-3.5 w-3.5 text-[#534C9F]" />
                             English
                           </span>
                           <span className="inline-flex items-center gap-1.5">
-                            <Monitor className="h-3.5 w-3.5 text-[#007CFF]" />
+                            <Monitor className="h-3.5 w-3.5 text-[#534C9F]" />
                             {mode.split(" ")[0]}
                           </span>
                         </div>
 
                         {course.instructor && (
-                          <div className="mt-2.5 flex items-center gap-1.5 text-[13.5px] font-medium text-[#003385]">
+                          <div className="mt-2.5 flex items-center gap-1.5 text-[13.5px] font-medium text-[#403A82]">
                             <User className="h-3.5 w-3.5 shrink-0" />
                             <span>{course.instructor.name}</span>
                           </div>
@@ -482,7 +482,7 @@ export default function AllCoursesCatalogClient() {
                         className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[12px] px-5 py-3 text-[15px] font-semibold text-white shadow-sm transition hover:brightness-105"
                         style={{
                           background:
-                            "linear-gradient(90deg, #3B82F6 0%, #7C5CFA 100%)",
+                            "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
                         }}
                       >
                         <span>View Course</span>

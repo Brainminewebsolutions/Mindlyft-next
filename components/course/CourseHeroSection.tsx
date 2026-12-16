@@ -52,10 +52,10 @@ export default function CourseHeroSection({
       <section className="bg-white pt-4 pb-8 sm:pt-7 sm:pb-10">
         <div className="mx-auto max-w-[1340px] px-4 sm:px-6 lg:px-8">
           <div
-            className="rounded-[22px] sm:rounded-[28px] border border-[#E7EBFF] p-6 sm:p-10 lg:px-12 lg:py-11 shadow-[0_14px_42px_rgba(109,96,224,0.08)]"
+            className="rounded-[22px] sm:rounded-[28px] border border-[#E7E4F6] p-6 sm:p-10 lg:px-12 lg:py-11 shadow-[0_14px_42px_rgba(49,45,99,0.08)]"
             style={{
               background:
-                "linear-gradient(142deg, #ECF4FF 0%, #E7EEFF 52%, #DFD8FF 100%)",
+                "linear-gradient(142deg, #F8F7FB 0%, #EFEBF9 52%, #E7E4F6 100%)",
             }}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -70,7 +70,7 @@ export default function CourseHeroSection({
                   {eyebrow}
                 </p>
 
-                <h1 className="mt-3.5 text-[30px] sm:text-[40px] xl:text-[44px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#003181]">
+                <h1 className="mt-3.5 text-[30px] sm:text-[40px] xl:text-[44px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#312D63]">
                   {headline}
                 </h1>
 
@@ -106,7 +106,7 @@ export default function CourseHeroSection({
                     className="whitespace-nowrap rounded-[12px] px-5 py-3.5 text-[15.5px] sm:text-[16.5px] font-semibold text-white shadow-[0_10px_24px_rgba(79,70,229,0.28)] transition-all duration-200 hover:brightness-105 cursor-pointer"
                     style={{
                       background:
-                        "linear-gradient(90deg, #A155FF 0%, #5075FF 55%, #006CFF 100%)",
+                        "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
                     }}
                   >
                     Book A Free Demo Class
@@ -117,7 +117,7 @@ export default function CourseHeroSection({
                     whileHover={{ y: -2, scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={onDownloadSyllabus}
-                    className="group/dl inline-flex whitespace-nowrap items-center gap-2 rounded-[12px] border border-[#1E293B] bg-white/60 px-5 py-3.5 text-[15.5px] sm:text-[16.5px] font-medium text-[#0F172A] transition-all hover:bg-white cursor-pointer"
+                    className="group/dl inline-flex whitespace-nowrap items-center gap-2 rounded-[12px] border border-[#312D63] bg-white/75 px-5 py-3.5 text-[15.5px] sm:text-[16.5px] font-medium text-[#312D63] transition-all hover:bg-white cursor-pointer"
                   >
                     <span>Download the Syllabus</span>
                     <ArrowDown className="h-4 w-4 stroke-[2] transition-transform duration-200 group-hover/dl:translate-y-0.5" />
@@ -149,7 +149,7 @@ export default function CourseHeroSection({
                 transition={{ duration: 0.55 }}
                 className="lg:col-span-6 rounded-[20px] bg-white p-6 sm:p-8 shadow-[0_14px_40px_rgba(15,23,42,0.08)]"
               >
-                <h2 className="text-[23px] sm:text-[26px] font-bold text-[#003181]">
+                <h2 className="text-[23px] sm:text-[26px] font-bold text-[#312D63]">
                   Book a free demo class
                 </h2>
 
@@ -335,7 +335,7 @@ export default function CourseHeroSection({
         className="w-full py-9 sm:py-11"
         style={{
           background:
-            "linear-gradient(90deg, #E2F1FF 0%, #ECF4FF 45%, #E0E3FF 100%)",
+            "linear-gradient(90deg, #E7E4F6 0%, #F8F7FB 50%, #E7E4F6 100%)",
         }}
       >
         <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
@@ -348,10 +348,10 @@ export default function CourseHeroSection({
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.35, delay: idx * 0.06 }}
               >
-                <div className="text-[24px] sm:text-[28px] font-extrabold text-[#001F40]">
+                <div className="text-[24px] sm:text-[28px] font-extrabold text-[#312D63]">
                   {st.value}
                 </div>
-                <div className="mt-1 text-[14.5px] sm:text-[15.5px] text-[#1E293B]">
+                <div className="mt-1 text-[14.5px] sm:text-[15.5px] text-[#403A82]">
                   {st.label}
                 </div>
               </motion.div>

@@ -1,0 +1,432 @@
+.hl {
+  color: #e7e4f6;
+}
+
+.blinkDot {
+  animation: workshopBlink 1.6s infinite;
+}
+
+@keyframes workshopBlink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.gridBg {
+  position: absolute;
+  inset: -48px;
+  background-image: linear-gradient(rgba(231, 228, 246, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(231, 228, 246, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: gridMove 6s linear infinite;
+}
+
+@keyframes gridMove {
+  to {
+    transform: translate(48px, 48px);
+  }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  animation: blobMorph 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes blobMorph {
+  to {
+    transform: translate(90px, 60px) scale(1.25) rotate(40deg);
+  }
+}
+
+.splitChar {
+  display: inline-block;
+  transform: translateY(112%) rotate(9deg);
+  opacity: 0;
+  animation: charRise 0.85s calc(var(--i, 0) * 40ms + 0.15s)
+    cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+}
+
+@keyframes charRise {
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.squiggle path {
+  fill: none;
+  stroke: #e7e4f6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawLine 1.5s 0.9s forwards;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.scrollMouse::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: #e7e4f6;
+  animation: scrollDrop 1.8s infinite;
+}
+
+@keyframes scrollDrop {
+  to {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+.stackRing::before {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  border-radius: 9999px;
+  border: 2px dashed rgba(231, 228, 246, 0.38);
+  animation: workshopSpin 24s linear infinite;
+  pointer-events: none;
+}
+
+.lightSweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(231, 228, 246, 0.28) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  animation: sweepAcross 5s 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes sweepAcross {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+.orbRing1 {
+  transform-origin: 200px 200px;
+  animation: workshopSpin 16s linear infinite;
+}
+
+.orbRing2 {
+  transform-origin: 200px 200px;
+  animation: workshopSpin 24s linear infinite reverse;
+}
+
+.orbRing3 {
+  transform-origin: 200px 200px;
+  animation: workshopSpin 38s linear infinite;
+}
+
+.orbCore {
+  transform-origin: 200px 200px;
+  animation: workshopPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes workshopSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes workshopPulse {
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.floatPill {
+  animation: workshopFloat 5s ease-in-out infinite;
+}
+
+.floatWindow {
+  animation: workshopFloat 6s ease-in-out infinite;
+}
+
+@keyframes workshopFloat {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.radarRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid #e7e4f6;
+  animation: radarPulse 2.4s infinite;
+}
+
+.radarRingDelay {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid #e7e4f6;
+  animation: radarPulse 2.4s 0.8s infinite;
+}
+
+@keyframes radarPulse {
+  from {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.radarSweep {
+  transform-origin: 200px 200px;
+  animation: workshopSpin 4s linear infinite;
+}
+
+.radarExpand {
+  transform-origin: 200px 200px;
+  animation: radarSvgPulse 3s infinite;
+}
+
+.radarExpandDelay {
+  transform-origin: 200px 200px;
+  animation: radarSvgPulse 3s 1s infinite;
+}
+
+@keyframes radarSvgPulse {
+  from {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.kineticMarquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: workshopMarquee 38s linear infinite;
+}
+
+.kineticMarqueeReverse {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: workshopMarquee 44s linear infinite reverse;
+}
+
+.marqueeWrap:hover .kineticMarquee,
+.marqueeWrap:hover .kineticMarqueeReverse {
+  animation-play-state: paused;
+}
+
+@keyframes workshopMarquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.outlineWord {
+  color: transparent;
+  -webkit-text-stroke: 2px #534c9f;
+}
+
+.avatarRing {
+  position: relative;
+  isolation: isolate;
+}
+
+.avatarRing::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  background: conic-gradient(#e7e4f6, #534c9f, #e7e4f6);
+  z-index: -2;
+  animation: workshopSpin 4s linear infinite;
+}
+
+.avatarRing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #e7e4f6;
+  z-index: -1;
+}
+
+.robotEye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robotBlink 4s infinite;
+}
+
+@keyframes robotBlink {
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.robotAnt {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: antPulse 1.6s infinite;
+}
+
+@keyframes antPulse {
+  50% {
+    transform: scale(1.7);
+    opacity: 0.5;
+  }
+}
+
+.barcodeScan::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #534c9f;
+  box-shadow: 0 0 14px #534c9f;
+  animation: barcodeMove 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes barcodeMove {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 4px);
+  }
+}
+
+.mapRoute {
+  stroke-dasharray: 6 8;
+  animation: routeDash 2s linear infinite;
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.mapPinPulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pinPulse 2.4s infinite;
+}
+
+@keyframes pinPulse {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.ctaRings::before,
+.ctaRings::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  border: 2px dashed rgba(231, 228, 246, 0.35);
+  animation: workshopSpin 22s linear infinite;
+  pointer-events: none;
+}
+
+.ctaRings::before {
+  width: 440px;
+  height: 440px;
+  left: -150px;
+  top: -150px;
+}
+
+.ctaRings::after {
+  width: 300px;
+  height: 300px;
+  right: -80px;
+  bottom: -110px;
+  animation-direction: reverse;
+}
+
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background: #e7e4f6;
+  vertical-align: -2px;
+  margin-left: 2px;
+  animation: workshopBlink 1s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blinkDot,
+  .gridBg,
+  .blob,
+  .splitChar,
+  .squiggle path,
+  .scrollMouse::after,
+  .stackRing::before,
+  .lightSweep::after,
+  .orbRing1,
+  .orbRing2,
+  .orbRing3,
+  .orbCore,
+  .floatPill,
+  .floatWindow,
+  .radarRing,
+  .radarRingDelay,
+  .radarSweep,
+  .radarExpand,
+  .radarExpandDelay,
+  .kineticMarquee,
+  .kineticMarqueeReverse,
+  .avatarRing::before,
+  .robotEye,
+  .robotAnt,
+  .barcodeScan::after,
+  .mapRoute,
+  .mapPinPulse,
+  .ctaRings::before,
+  .ctaRings::after,
+  .caret::after {
+    animation: none !important;
+  }
+
+  .splitChar {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .squiggle path {
+    stroke-dashoffset: 0 !important;
+  }
+}

@@ -41,15 +41,15 @@ export default function CourseBottomSections({
       <section className="bg-white py-10 sm:py-14">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div
-            className="rounded-[24px] p-6 sm:p-10 lg:px-12 lg:py-11 shadow-[0_14px_40px_rgba(109,96,224,0.08)]"
+            className="rounded-[24px] p-6 sm:p-10 lg:px-12 lg:py-11 shadow-[0_14px_40px_rgba(49,45,99,0.08)]"
             style={{
               background:
-                "linear-gradient(118deg, #EDF3FF 0%, #E7E6FF 48%, #DED5FF 100%)",
+                "linear-gradient(118deg, #F8F7FB 0%, #EFEBF9 48%, #E7E4F6 100%)",
             }}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <div className="lg:col-span-6">
-                <h2 className="text-[28px] sm:text-[34px] font-extrabold leading-[1.28] text-[#003385]">
+                <h2 className="text-[28px] sm:text-[34px] font-extrabold leading-[1.28] text-[#312D63]">
                   Learn From Someone Who Teaches it for a Living
                 </h2>
 
@@ -57,10 +57,10 @@ export default function CourseBottomSections({
                   <button
                     type="button"
                     onClick={scrollToForm}
-                    className="rounded-[12px] px-6 py-3.5 text-[18px] font-semibold text-white shadow-[0_10px_22px_rgba(79,70,229,0.26)] transition hover:brightness-105 cursor-pointer"
+                    className="rounded-[12px] px-6 py-3.5 text-[18px] font-semibold text-white shadow-[0_10px_22px_rgba(83,76,159,0.28)] transition hover:brightness-105 cursor-pointer"
                     style={{
                       background:
-                        "linear-gradient(90deg, #9855FF 0%, #4E78FF 52%, #006BFF 100%)",
+                        "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
                     }}
                   >
                     Enroll Now
@@ -118,7 +118,7 @@ export default function CourseBottomSections({
             </p>
           </div>
 
-          <div className="mt-10 rounded-[20px] bg-[#EBF4FF] p-5 sm:p-8">
+          <div className="mt-10 rounded-[20px] bg-[#F8F7FB] border border-[#E7E4F6] p-5 sm:p-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[285px] overflow-hidden rounded-[14px] bg-white shadow-sm">
                 <Image
@@ -175,12 +175,12 @@ export default function CourseBottomSections({
         className="py-14 sm:py-20"
         style={{
           background:
-            "linear-gradient(180deg, #CFE8FF 0%, #D9E6FF 55%, #DFDCFF 100%)",
+            "linear-gradient(180deg, #E7E4F6 0%, #F8F7FB 100%)",
         }}
       >
         <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#003385]">
+            <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#312D63]">
               Choose A Batch Thats Fits Your Week
             </h2>
             <p className="mt-2.5 text-[15.5px] sm:text-[16px] text-[#111827]">
@@ -246,7 +246,7 @@ export default function CourseBottomSections({
                       className="inline-flex items-center gap-2 rounded-[10px] px-5 py-2.5 text-[15.5px] font-medium text-white shadow-sm transition hover:brightness-105 cursor-pointer"
                       style={{
                         background:
-                          "linear-gradient(90deg, #3B82F6 0%, #7C5CFA 100%)",
+                          "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
                       }}
                     >
                       <span>Reserve Seat</span>
@@ -278,13 +278,13 @@ export default function CourseBottomSections({
             <div className="lg:col-span-7 flex flex-col gap-5">
               {/* Top Row */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
-                <div className="sm:col-span-5 flex min-h-[205px] flex-col justify-between rounded-[16px] bg-[#EEF2FF] p-6">
-                  <div className="text-[44px] sm:text-[50px] font-bold leading-none text-[#003385]">
+                <div className="sm:col-span-5 flex min-h-[205px] flex-col justify-between rounded-[16px] bg-[#E7E4F6] p-6">
+                  <div className="text-[44px] sm:text-[50px] font-bold leading-none text-[#312D63]">
                     120
                   </div>
                   <div>
-                    <div className="mb-3 h-[1px] w-full bg-[#6D60E0]/55" />
-                    <div className="text-[17px] text-[#0F172A]">
+                    <div className="mb-3 h-[1px] w-full bg-[#534C9F]/45" />
+                    <div className="text-[17px] text-[#312D63]">
                       Hours of live classes
                     </div>
                   </div>
@@ -349,10 +349,10 @@ export default function CourseBottomSections({
                 <button
                   type="button"
                   onClick={scrollToForm}
-                  className="sm:col-span-4 flex min-h-[255px] flex-col justify-between rounded-[16px] p-6 text-left text-white shadow-[0_12px_28px_rgba(99,102,241,0.22)] transition hover:brightness-105 cursor-pointer"
+                  className="sm:col-span-4 flex min-h-[255px] flex-col justify-between rounded-[16px] p-6 text-left text-white shadow-[0_12px_28px_rgba(49,45,99,0.25)] transition hover:brightness-105 cursor-pointer"
                   style={{
                     background:
-                      "linear-gradient(155deg, #8DB9FD 0%, #6D7EF7 52%, #5C5CF2 100%)",
+                      "linear-gradient(155deg, #534C9F 0%, #403A82 55%, #312D63 100%)",
                   }}
                 >
                   <div className="text-[24px] sm:text-[26px] font-bold leading-[1.2]">
@@ -387,7 +387,7 @@ export default function CourseBottomSections({
         className="py-16 sm:py-22"
         style={{
           background:
-            "radial-gradient(ellipse 75% 65% at 50% 45%, #E0E8FF 0%, #EEF4FF 48%, #FFFFFF 100%)",
+            "radial-gradient(ellipse 75% 65% at 50% 45%, #E7E4F6 0%, #F8F7FB 50%, #FFFFFF 100%)",
         }}
       >
         <div className="mx-auto max-w-[1060px] px-4 sm:px-6 lg:px-8">
