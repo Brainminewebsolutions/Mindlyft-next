@@ -63,8 +63,7 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
   const isCourseSubpage = Boolean(
     pathname && pathname.startsWith("/courses/") && pathname !== "/courses"
   );
-  const isBlogPage = Boolean(pathname?.startsWith("/blog"));
-  const isHomeTop = (pathname === "/" && !pastHero) || isBlogPage;
+  const isHomeTop = pathname === "/" && !pastHero;
   const isContactActive = Boolean(pathname?.startsWith("/contact"));
 
   const routeActiveLabel = pathname?.startsWith("/blog")
@@ -238,11 +237,9 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
         shouldHideHeader ? "pointer-events-none" : ""
       } ${
         isHomeTop
-          ? isBlogPage
-            ? "bg-[#070B1E]/95 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_rgba(3,5,18,0.5)]"
-            : scrolled
-              ? "bg-[#070B1E]/85 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_rgba(3,5,18,0.5)]"
-              : "bg-transparent border-b border-transparent"
+          ? scrolled
+            ? "bg-[#070B1E]/85 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_rgba(3,5,18,0.5)]"
+            : "bg-transparent border-b border-transparent"
           : scrolled
             ? "bg-[#F8F7FB]/95 backdrop-blur-md shadow-[0_4px_24px_rgba(49,45,99,0.08)] border-b border-[#E7E4F6]"
             : "bg-white border-b border-[#E7E4F6]/60"
