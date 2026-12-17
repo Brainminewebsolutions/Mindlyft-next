@@ -4,6 +4,9 @@ import { connection } from "next/server";
 import type { Metadata } from "next";
 import { describeDbError } from "@/lib/db";
 import { getPublishedPostsPage } from "@/lib/posts";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import styles from "./blog.module.css";
 
 export const metadata: Metadata = {
   title: "AI Insights & Career Guides | MindLyft AI",
@@ -38,12 +41,16 @@ async function PublishedPosts() {
   }
   return (
     <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-      {result.posts.map((post) => (
-        <article key={post.id} className="overflow-hidden rounded-3xl border border-[#e7e4f6] bg-white shadow-[0_12px_42px_rgba(49,45,99,0.07)]">
+      {result.posts.map((post, index) => (
+        <article
+          key={post.id}
+          style={{ animationDelay: `${Math.min(index, 5) * 70}ms` }}
+          className={`${styles.articleCard} ${styles.reveal} overflow-hidden rounded-3xl border border-[#e7e4f6] bg-white shadow-[0_12px_42px_rgba(49,45,99,0.07)]`}
+        >
           <Link href={`/blog/${post.slug}`} className="group block">
             {post.featured_image_url ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={post.featured_image_url} alt={post.featured_image_alt} className="h-56 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+              <img src={post.featured_image_url} alt={post.featured_image_alt} className={`${styles.articleImage} h-56 w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]`} />
             ) : (
               <div className="h-56 bg-gradient-to-br from-[#e7e4f6] to-[#f8f7fb]" />
             )}
@@ -51,7 +58,7 @@ async function PublishedPosts() {
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7c73cf]">
                 {new Date(post.published_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
               </p>
-              <h2 className="mt-3 font-[family-name:var(--font-lora)] text-2xl font-semibold leading-snug group-hover:text-[#534c9f]">{post.title}</h2>
+              <h2 className="mt-3 text-2xl font-semibold leading-snug group-hover:text-[#534c9f]">{post.title}</h2>
               <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#77749a]">{post.excerpt}</p>
               <span className="mt-5 inline-flex font-semibold text-[#534c9f]">Read article <span aria-hidden="true" className="ml-2">→</span></span>
             </div>
@@ -64,24 +71,14 @@ async function PublishedPosts() {
 
 export default function BlogPage() {
   return (
-    <main className="min-h-screen bg-[#f8f7fb] text-[#312d63]">
-      <header className="border-b border-[#e7e4f6] bg-white/90">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8">
-          <Link href="/" className="flex items-center gap-3 font-semibold" aria-label="MindLyft AI home">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/mindlyft-emblem.png" alt="" width={38} height={38} />
-            <span>MindLyft <span className="text-[#534c9f]">AI</span></span>
-          </Link>
-          <nav className="flex items-center gap-5 text-sm font-medium">
-            <Link href="/blog" className="text-[#534c9f]">Insights</Link>
-            <Link href="/courses" className="hover:text-[#534c9f]">Explore courses</Link>
-            <Link href="/contact" className="rounded-full bg-[#534c9f] px-4 py-2 text-white hover:bg-[#403a82]">Talk to us</Link>
-          </nav>
-        </div>
-      </header>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#312d63] via-[#403a82] to-[#534c9f] px-5 py-20 text-white sm:px-8 sm:py-28">
+    <>
+      <Suspense fallback={<div className="h-[74px] bg-white" aria-hidden="true" />}>
+        <Navbar />
+      </Suspense>
+      <main className="min-h-screen bg-[#f8f7fb] text-[#312d63]">
+      <section className={`${styles.blogHero} relative overflow-hidden bg-gradient-to-br from-[#312d63] via-[#403a82] to-[#534c9f] px-5 py-20 text-white sm:px-8 sm:py-28`}>
         <div aria-hidden="true" className="absolute -right-24 -top-32 h-96 w-96 rounded-full bg-[#b9b2f3]/20 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl">
+        <div className={`${styles.reveal} relative mx-auto max-w-7xl`}>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#d9d5ff]">MindLyft AI journal</p>
           <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-lora)] text-4xl font-semibold leading-tight sm:text-6xl">Ideas for a future built with AI.</h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-white/80">Practical perspectives on AI, data, cybersecurity, and the skills shaping tomorrow’s careers.</p>
@@ -92,6 +89,8 @@ export default function BlogPage() {
           <PublishedPosts />
         </Suspense>
       </section>
-    </main>
+      </main>
+      <Footer />
+    </>
   );
 }

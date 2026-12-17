@@ -7,6 +7,8 @@ import { buildAllSchemas, serializeJsonLd } from "@/lib/schema";
 import { getPublishedPost, getRedirectTarget, postUrl, type Post } from "@/lib/posts";
 import { describeDbError } from "@/lib/db";
 import { sanitizePostHtml } from "@/lib/sanitize";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
 import styles from "../blog.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -66,7 +68,7 @@ async function BlogArticleContent({ params }: Props) {
       <main className="grid min-h-screen place-items-center bg-[#f8f7fb] px-5 text-[#312d63]">
         <div className="max-w-xl rounded-3xl border border-[#e7e4f6] bg-white p-8 text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#7c73cf]">MindLyft AI insights</p>
-          <h1 className="mt-3 font-[family-name:var(--font-lora)] text-3xl font-semibold">Article unavailable</h1>
+          <h1 className="mt-3 text-3xl font-semibold">Article unavailable</h1>
           <p className="mt-3 text-[#77749a]">We couldn’t load this article right now. Please try again shortly.</p>
           <Link href="/blog" className="mt-6 inline-flex rounded-full bg-[#534c9f] px-5 py-3 font-semibold text-white">Browse insights</Link>
         </div>
@@ -76,17 +78,14 @@ async function BlogArticleContent({ params }: Props) {
 
   const schema = buildAllSchemas(post, post.custom_schemas);
   return (
-    <main className="min-h-screen bg-[#f8f7fb] text-[#312d63]">
+    <main className={`${styles.articlePage} min-h-screen bg-[#f8f7fb] text-[#312d63]`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
-      <header className="border-b border-[#e7e4f6] bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link href="/" className="font-semibold">MindLyft <span className="text-[#534c9f]">AI</span></Link>
-          <Link href="/blog" className="text-sm font-semibold text-[#534c9f]">← All insights</Link>
-        </div>
-      </header>
-      <article className="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
+      <article className={`${styles.articleContent} mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16`}>
+        <Link href="/blog" className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-[#534c9f] transition hover:gap-3">
+          <span aria-hidden="true">←</span> All insights
+        </Link>
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#7c73cf]">AI insights &amp; career guides</p>
-        <h1 className="mt-4 font-[family-name:var(--font-lora)] text-4xl font-semibold leading-tight sm:text-6xl">{post.title}</h1>
+        <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-6xl">{post.title}</h1>
         {post.excerpt && <p className="mt-5 text-lg leading-8 text-[#77749a]">{post.excerpt}</p>}
         <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#77749a]">
           <span>By {post.author_name || "MindLyft AI"}</span>
@@ -99,7 +98,7 @@ async function BlogArticleContent({ params }: Props) {
         <div className={`${styles.articleBody} mt-10`} dangerouslySetInnerHTML={{ __html: sanitizePostHtml(post.content_html) }} />
         {post.faqs.length > 0 && (
           <section className="mt-12 border-t border-[#e7e4f6] pt-8">
-            <h2 className="font-[family-name:var(--font-lora)] text-2xl font-semibold">Frequently asked questions</h2>
+            <h2 className="text-2xl font-semibold">Frequently asked questions</h2>
             <div className="mt-5 space-y-5">
               {post.faqs.map((faq, index) => (
                 <div key={`${faq.question}-${index}`} className="rounded-2xl border border-[#e7e4f6] bg-white p-5">
@@ -118,8 +117,14 @@ async function BlogArticleContent({ params }: Props) {
 
 export default function BlogArticlePage({ params }: Props) {
   return (
-    <Suspense fallback={<main className="grid min-h-screen place-items-center bg-[#f8f7fb] px-5 text-[#77749a]">Loading article…</main>}>
-      <BlogArticleContent params={params} />
-    </Suspense>
+    <>
+      <Suspense fallback={<div className="h-[74px] bg-white" aria-hidden="true" />}>
+        <Navbar />
+      </Suspense>
+      <Suspense fallback={<main className="grid min-h-screen place-items-center bg-[#f8f7fb] px-5 text-[#77749a]">Loading article…</main>}>
+        <BlogArticleContent params={params} />
+      </Suspense>
+      <Footer />
+    </>
   );
 }

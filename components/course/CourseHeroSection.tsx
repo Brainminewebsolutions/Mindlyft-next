@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowDown, Check, CheckCircle2, ChevronDown } from "lucide-react";
 import { COURSE_HERO, HERO_STAT_STRIP } from "@/content/coursePageData";
 import { submitLead } from "@/lib/submit-lead";
+import PartnerLogos from "@/components/PartnerLogos";
 
 interface CourseHeroSectionProps {
   selectedBatch: string;
@@ -96,22 +97,9 @@ export default function CourseHeroSection({
                   {description}
                 </p>
 
-                {/* Optional Feature Pills */}
+                {/* Optional partner marks */}
                 {showPills && (
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    {COURSE_HERO.pills.map((pill) => (
-                      <span
-                        key={pill}
-                        className="rounded-[10px] px-4 py-2 text-[14.5px] sm:text-[15.5px] font-medium text-white shadow-[0_6px_16px_rgba(0,124,255,0.24)]"
-                        style={{
-                          background:
-                            "linear-gradient(90deg, #007CFF 0%, #1678FF 100%)",
-                        }}
-                      >
-                        {pill}
-                      </span>
-                    ))}
-                  </div>
+                  <PartnerLogos className="mt-6 justify-start" />
                 )}
 
                 {/* Primary CTAs aligned on one line */}

@@ -15,16 +15,14 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
-  Award,
   Calendar,
-  Cpu,
   Download,
   Pause,
   Play,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import ParticleFieldCanvas from "@/components/ParticleFieldCanvas";
+import PartnerLogos from "@/components/PartnerLogos";
 import { HERO_SLIDES } from "@/content/homepageData";
 
 interface HeroSectionProps {
@@ -52,27 +50,6 @@ const SLIDE_META = [
     tag: "WAR ROOM",
     subBadge: "Enterprise Hiring Benchmarks",
     coord: "LAB 03 · CYBER DEFENSE",
-  },
-];
-
-const HERO_PILLARS = [
-  {
-    icon: Cpu,
-    label: "10+ AI Programs",
-    accent: "text-sky-300",
-    borderHover: "hover:border-sky-400/50",
-  },
-  {
-    icon: Award,
-    label: "IIT Kanpur C3iHub",
-    accent: "text-violet-300",
-    borderHover: "hover:border-violet-400/50",
-  },
-  {
-    icon: ShieldCheck,
-    label: "Kalam Lab & Cyber Room",
-    accent: "text-indigo-300",
-    borderHover: "hover:border-indigo-400/50",
   },
 ];
 
@@ -308,23 +285,7 @@ export default function HeroSection({
               </button>
             </div>
 
-            {/* Refined Architectural Credibility Strip */}
-            <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-              {HERO_PILLARS.map((pillar) => {
-                const Icon = pillar.icon;
-                return (
-                  <div
-                    key={pillar.label}
-                    className={`group inline-flex items-center gap-2.5 rounded-xl border border-white/14 bg-[#0B112D]/75 px-3.5 py-2 sm:px-4 sm:py-2.5 text-[13px] sm:text-[13.5px] font-semibold text-slate-100 backdrop-blur-md transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#10183D]/90 ${pillar.borderHover}`}
-                  >
-                    <Icon
-                      className={`h-4 w-4 shrink-0 stroke-[2.1] ${pillar.accent} transition-transform duration-300 group-hover:scale-110`}
-                    />
-                    <span className="whitespace-nowrap">{pillar.label}</span>
-                  </div>
-                );
-              })}
-            </div>
+            <PartnerLogos className="mt-5 justify-center sm:mt-6 lg:justify-start" />
           </motion.div>
 
           {/* Right Column: Full-Scale Architectural Curtain-Wipe Showcase Deck */}

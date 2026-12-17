@@ -4,11 +4,12 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowRight, Award, BookOpen, Briefcase, Calendar, Cpu } from "lucide-react";
+import { ArrowDown, ArrowRight, BookOpen, Briefcase, Calendar } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import FAQSection from "@/components/FAQSection";
 import CompaniesSection from "@/components/CompaniesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import PartnerLogos from "@/components/PartnerLogos";
 import CourseHeroBackdrop from "@/components/course/CourseHeroBackdrop";
 import { MENTORS } from "@/content/homepageData";
 import type { CourseProgramData } from "@/content/programsData";
@@ -836,23 +837,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     )}
                   </div>
 
-                  <div className="mt-7 flex flex-wrap gap-2.5">
-                    {[
-                      { icon: Cpu, label: "Hands-On AI Projects" },
-                      { icon: Award, label: "IIT Kanpur C3iHub" },
-                    ].map((pill) => {
-                      const Icon = pill.icon;
-                      return (
-                        <span
-                          key={pill.label}
-                          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[13px] font-medium text-slate-200 backdrop-blur-sm"
-                        >
-                          <Icon className="h-3.5 w-3.5 text-sky-300" />
-                          {pill.label}
-                        </span>
-                      );
-                    })}
-                  </div>
+                  <PartnerLogos className="mt-7 justify-start" />
                 </div>
 
                 {/* Dark Glass Curriculum Constellation Stage */}
@@ -1604,16 +1589,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           <TestimonialsSection />
           <CompaniesSection />
 
-          {/* FAQ */}
-          {hasFaqs && (
-            <FAQSection
-              id="faq"
-              dataSpy
-              items={program.faqs}
-              style={{ padding: "64px 24px" }}
-            />
-          )}
-
           {/* FINAL DARK CTA */}
           <section
             data-spy-as={hasFaqs ? "faq" : "fees"}
@@ -1696,6 +1671,16 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
               </div>
             </div>
           </section>
+
+          {/* FAQ */}
+          {hasFaqs && (
+            <FAQSection
+              id="faq"
+              dataSpy
+              items={program.faqs}
+              style={{ padding: "64px 24px" }}
+            />
+          )}
         </div>
       )}
     </SiteLayout>

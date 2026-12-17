@@ -22,10 +22,13 @@ import {
   Wifi,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import FAQSection from "@/components/FAQSection";
+import PartnerLogos from "@/components/PartnerLogos";
 import WorkshopNetworkCanvas from "@/components/workshops/WorkshopNetworkCanvas";
 import { MENTORS } from "@/content/homepageData";
 import styles from "@/components/workshops/Workshops.module.css";
 import {
+  WORKSHOP_FAQS,
   WORKSHOPS_LIST,
   type WorkshopDetailData,
 } from "@/content/workshopsData";
@@ -317,6 +320,7 @@ export default function WorkshopDetailClient({
                   </a>
                 </div>
 
+                <PartnerLogos className="mt-6 justify-start" />
               </div>
 
               {/* Clean Full-Color Glassmorphic 3D Tilt Card + Floating Prompt Terminal */}
@@ -926,6 +930,12 @@ export default function WorkshopDetailClient({
               </div>
             </div>
           </section>
+
+          <FAQSection
+            items={WORKSHOP_FAQS}
+            description="Clear answers about workshop fees, prerequisites, format, and certificates."
+            className="bg-[#F8F7FB]"
+          />
 
           {/* Floating Sticky Bottom Pill Bar */}
           <div

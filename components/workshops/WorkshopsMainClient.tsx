@@ -11,20 +11,20 @@ import {
 } from "framer-motion";
 import {
   ArrowRight,
-  Award,
   Calendar,
   Clock,
-  Cpu,
   Globe,
   MapPin,
   Search,
   Sparkles,
   User,
-  Users,
   Wifi,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import FAQSection from "@/components/FAQSection";
+import MentorsSection from "@/components/MentorsSection";
+import PartnerLogos from "@/components/PartnerLogos";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import WorkshopNetworkCanvas from "@/components/workshops/WorkshopNetworkCanvas";
 import styles from "@/components/workshops/Workshops.module.css";
 import {
@@ -259,24 +259,7 @@ export default function WorkshopsMainClient() {
                   </a>
                 </div>
 
-                <div className="mt-7 flex flex-wrap gap-2.5">
-                  {[
-                    { icon: Cpu, label: "10+ Workshops Run" },
-                    { icon: Users, label: "Small Hands-On Cohorts" },
-                    { icon: Award, label: "Free Certificate" },
-                  ].map((pillar) => {
-                    const Icon = pillar.icon;
-                    return (
-                      <span
-                        key={pillar.label}
-                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[13px] font-medium text-slate-200 backdrop-blur-sm"
-                      >
-                        <Icon className="h-3.5 w-3.5 text-sky-300" />
-                        {pillar.label}
-                      </span>
-                    );
-                  })}
-                </div>
+                <PartnerLogos className="mt-7 justify-start" />
               </div>
 
               {/* Clean Full-Color Glassmorphic 3D Tilt Showcase */}
@@ -996,11 +979,8 @@ export default function WorkshopsMainClient() {
             </div>
           </section>
 
-          <FAQSection
-            items={WORKSHOP_FAQS}
-            description="Clear answers about fees, prerequisites, location, and certificates."
-            className="bg-[#F8F7FB]"
-          />
+          <TestimonialsSection />
+          <MentorsSection />
 
           {/* Bottom Enquiry / CTA (Homepage Hero Cosmic Dark Aesthetic) */}
           <section className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] py-14 text-center text-white sm:py-16">
@@ -1051,6 +1031,12 @@ export default function WorkshopsMainClient() {
               </div>
             </div>
           </section>
+
+          <FAQSection
+            items={WORKSHOP_FAQS}
+            description="Clear answers about fees, prerequisites, location, and certificates."
+            className="bg-[#F8F7FB]"
+          />
 
           {/* Floating Sticky Bottom Pill Bar */}
           <div

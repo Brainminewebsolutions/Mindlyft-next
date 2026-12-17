@@ -8,6 +8,7 @@ import CompaniesSection from "@/components/CompaniesSection";
 import TrainingHubSection from "@/components/TrainingHubSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import WorkshopsSection from "@/components/WorkshopsSection";
+import HomeEnquiryPopup from "@/components/HomeEnquiryPopup";
 import ExperienceSection from "@/components/ExperienceSection";
 import MentorsSection from "@/components/MentorsSection";
 import Footer from "@/components/Footer";
@@ -61,6 +62,7 @@ export default function HomeClient() {
 
         <TestimonialsSection />
         <WorkshopsSection />
+        <HomeEnquiryPopup />
         <ExperienceSection />
         <MentorsSection />
       </main>

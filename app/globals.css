@@ -38,6 +38,62 @@
   }
 }
 
+@layer components {
+  .home-enquiry-dialog {
+    max-height: calc(100dvh - 24px);
+  }
+
+  @media (max-width: 1023px) {
+    .home-enquiry-dialog__visual {
+      display: none !important;
+    }
+
+    .home-enquiry-dialog {
+      max-width: 560px !important;
+    }
+  }
+
+  @media (max-height: 620px) {
+    .home-enquiry-dialog__visual,
+    .home-enquiry-dialog__form-description,
+    .home-enquiry-dialog__partners {
+      display: none !important;
+    }
+
+    .home-enquiry-dialog {
+      max-width: 560px !important;
+    }
+
+    .home-enquiry-dialog__form {
+      padding: 16px 24px !important;
+    }
+
+    .home-enquiry-dialog__form-fields {
+      margin-top: 12px !important;
+      gap: 8px !important;
+    }
+
+    .home-enquiry-dialog__field {
+      height: 40px !important;
+    }
+  }
+
+  @media (max-height: 460px) {
+    .home-enquiry-dialog__form {
+      padding: 10px 24px !important;
+    }
+
+    .home-enquiry-dialog__eyebrow {
+      display: none !important;
+    }
+
+    .home-enquiry-dialog__form h3 {
+      margin-top: 0 !important;
+      font-size: 1.25rem !important;
+    }
+  }
+}
+
 /* Infinite bidirectional logo marquees that pause cleanly on hover */
 @keyframes marquee-scroll-left {
   0% {
@@ -108,6 +164,15 @@
     background-image: linear-gradient(90deg, #534c9f 0%, #403a82 100%) !important;
     border-color: transparent !important;
     color: #f8f7fb !important;
+  }
+
+  .cta-gradient > svg {
+    color: #f8f7fb !important;
+    flex: 0 0 auto;
+    opacity: 1;
+    stroke: currentColor;
+    stroke-width: 2;
+    visibility: visible;
   }
 
   .cta-gradient:hover {

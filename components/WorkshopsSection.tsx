@@ -7,6 +7,7 @@ import { WORKSHOPS } from "@/content/homepageData";
 
 export default function WorkshopsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const instructorName = (instructor: string) => instructor.split("·")[0].trim();
 
   return (
     <section id="workshops" className="relative bg-[#F8F7FB] py-12 sm:py-16">
@@ -81,9 +82,9 @@ export default function WorkshopsSection() {
                       <h3 className="text-[24px] font-bold leading-tight text-white">
                         {item.title}
                       </h3>
-                      <div className="mt-3 flex items-end justify-between gap-3">
-                        <div className="max-w-[245px]">
-                          <p className="text-[12.3px] leading-[1.48] text-white/90">
+                      <div className="mt-3 flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
+                        <div className="w-full min-w-0 sm:max-w-[245px] sm:flex-1">
+                          <p className="line-clamp-4 text-[12.3px] leading-[1.48] text-white/90 sm:line-clamp-none">
                             {item.description}
                           </p>
                           <p className="mt-2.5 text-[12.3px] font-medium text-white/95">
@@ -91,8 +92,8 @@ export default function WorkshopsSection() {
                           </p>
                         </div>
 
-                        <span className="shrink-0 rounded-full bg-white px-4 py-1.5 text-[13.5px] font-semibold text-black shadow-sm">
-                          {item.instructor}
+                        <span className="max-w-full whitespace-normal break-words rounded-full bg-white px-4 py-1.5 text-[12px] font-semibold leading-snug text-black shadow-sm sm:max-w-[48%] sm:text-center sm:text-[13px]">
+                          {instructorName(item.instructor)}
                         </span>
                       </div>
                     </motion.div>
@@ -142,12 +143,12 @@ export default function WorkshopsSection() {
                       <p className="mt-1.5 text-xs text-white/90">
                         {item.description}
                       </p>
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                      <div className="mt-3 flex flex-col items-start gap-2">
                         <span className="text-xs text-white/85">
                           {item.dateTime}
                         </span>
-                        <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-black">
-                          {item.instructor}
+                        <span className="max-w-full whitespace-normal break-words rounded-full bg-white px-3 py-1 text-xs font-semibold leading-snug text-black">
+                          {instructorName(item.instructor)}
                         </span>
                       </div>
                     </>

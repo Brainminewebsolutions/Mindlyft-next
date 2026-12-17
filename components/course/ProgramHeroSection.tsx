@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { CourseProgramData } from "@/content/programsData";
 import { submitLead } from "@/lib/submit-lead";
+import PartnerLogos from "@/components/PartnerLogos";
 
 interface ProgramHeroSectionProps {
   program: CourseProgramData;
@@ -306,6 +307,8 @@ export default function ProgramHeroSection({
                     </motion.button>
                   )}
                 </motion.div>
+
+                <PartnerLogos className="mt-6 justify-start" />
               </motion.div>
 
               {/* Right Inline Demo & Enrolment Form */}
