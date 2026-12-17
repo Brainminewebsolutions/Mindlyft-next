@@ -93,7 +93,7 @@ export default function CourseModulesAndTech({
       <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#003385]">
+            <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#312D63]">
               120 hours, from first prompt to production
             </h2>
             <p className="mx-auto mt-3 max-w-[660px] text-[15.5px] sm:text-[16px] leading-[1.55] text-[#111827]">
@@ -176,7 +176,7 @@ export default function CourseModulesAndTech({
         className="overflow-hidden py-14 sm:py-16"
         style={{
           background:
-            "linear-gradient(180deg, #ECE8FF 0%, #F4F1FF 65%, #FFFFFF 100%)",
+            "linear-gradient(180deg, #E7E4F6 0%, #F8F7FB 65%, #FFFFFF 100%)",
         }}
       >
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
@@ -185,15 +185,14 @@ export default function CourseModulesAndTech({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.45 }}
-            className="text-center text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#0F172A]"
+            className="text-center text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#312D63]"
           >
             Tools &amp; Technologies Covered
           </motion.h2>
 
-          <div className="marquee-wrapper mt-10 space-y-5 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <div className="animate-marquee gap-4 sm:gap-5">
+          <div className="marquee-row mt-10 space-y-5 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <div className="flex w-max flex-nowrap gap-4 sm:gap-5 marquee-track-left">
               {[
-                ...TECH_STACK_ITEMS.slice(0, 6),
                 ...TECH_STACK_ITEMS.slice(0, 6),
                 ...TECH_STACK_ITEMS.slice(0, 6),
               ].map((tech, idx) => (
@@ -223,9 +222,8 @@ export default function CourseModulesAndTech({
               ))}
             </div>
 
-            <div className="animate-marquee-reverse gap-4 sm:gap-5">
+            <div className="flex w-max flex-nowrap gap-4 sm:gap-5 marquee-track-right">
               {[
-                ...TECH_STACK_ITEMS.slice(6),
                 ...TECH_STACK_ITEMS.slice(6),
                 ...TECH_STACK_ITEMS.slice(6),
               ].map((tech, idx) => (
