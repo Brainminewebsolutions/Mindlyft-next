@@ -923,12 +923,12 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                   return (
                     <div
                       key={st.value + st.label}
-                      className="flex flex-col justify-between rounded-[20px] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md transition-transform duration-300 hover:-translate-y-1 hover:border-white/25"
+                      className="flex min-w-0 flex-col justify-between rounded-[20px] border border-white/15 bg-white/[0.06] p-4 sm:p-6 backdrop-blur-md transition-transform duration-300 hover:-translate-y-1 hover:border-white/25"
                     >
-                      <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+                      <div className="flex w-full min-w-0 flex-wrap items-baseline gap-x-1.5">
                         {parsed.num !== null ? (
                           <b
-                            className="text-[28px] font-extrabold leading-tight text-white sm:text-[32px]"
+                            className="min-w-0 max-w-full whitespace-normal break-words text-[clamp(1rem,5vw,1.75rem)] font-extrabold leading-tight text-white sm:text-[32px]"
                             data-n={parsed.num}
                             data-pre={parsed.pre}
                             data-suf={parsed.suf}
@@ -936,17 +936,17 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                             {baseValue}
                           </b>
                         ) : (
-                          <b className="text-[28px] font-extrabold leading-tight text-white sm:text-[32px]">
+                          <b className="min-w-0 max-w-full whitespace-normal break-words text-[clamp(1rem,5vw,1.75rem)] font-extrabold leading-tight text-white sm:text-[32px]">
                             {baseValue}
                           </b>
                         )}
                         {hasGst && (
-                          <span className="text-[13px] font-semibold text-slate-300 sm:text-[14px]">
+                          <span className="shrink-0 text-[13px] font-semibold text-slate-300 sm:text-[14px]">
                             + GST
                           </span>
                         )}
                       </div>
-                      <span className="mt-1.5 text-[14px] text-slate-300">
+                      <span className="mt-1.5 w-full whitespace-normal break-words text-[14px] text-slate-300">
                         {st.label}
                       </span>
                     </div>

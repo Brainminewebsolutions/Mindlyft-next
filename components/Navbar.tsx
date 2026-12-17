@@ -873,7 +873,7 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
               setAnchorOverride(null);
               setMobileOpen(false);
             }}
-            className={`group inline-flex h-[40px] sm:h-[46px] items-center gap-2 sm:gap-3 whitespace-nowrap rounded-[10px] pl-3.5 pr-1.5 sm:pl-5 sm:pr-2 text-[14px] sm:text-[16px] font-medium text-white shadow-sm transition-all duration-200 hover:shadow-md cursor-pointer ${
+            className={`group hidden min-[360px]:inline-flex h-[40px] sm:h-[46px] items-center gap-2 sm:gap-3 whitespace-nowrap rounded-[10px] pl-3.5 pr-1.5 sm:pl-5 sm:pr-2 text-[14px] sm:text-[16px] font-medium text-white shadow-sm transition-all duration-200 hover:shadow-md cursor-pointer ${
               isHomeTop
                 ? "bg-white/[0.08] hover:bg-white/[0.16] border border-white/25 hover:border-sky-400/55 backdrop-blur-md"
                 : isContactActive

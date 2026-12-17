@@ -906,7 +906,6 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     ],
     whyMindLyft: WHY_MINDLYFT_ONLINE,
     instructor: DR_PALLAVI_INSTRUCTOR("75 Hours Online Technical Program"),
-    studentReviews: IIT_STUDENT_REVIEWS,
     faqs: [
       {
         question: "Who is the 75 Hours Technical Course designed for?",
