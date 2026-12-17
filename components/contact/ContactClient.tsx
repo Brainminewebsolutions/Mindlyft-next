@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import { CONTACT_PAGE_CONTENT } from "@/content/webinarsAndContactData";
+import { submitLead } from "@/lib/submit-lead";
 
 interface FormState {
   name: string;
@@ -89,6 +90,7 @@ export default function ContactClient() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submissionError, setSubmissionError] = useState("");
 
   const heroRef = useRef<HTMLElement | null>(null);
   const pointerX = useMotionValue(0.5);
@@ -127,7 +129,7 @@ export default function ContactClient() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const validation = validateForm(form);
     setErrors(validation);
@@ -140,12 +142,23 @@ export default function ContactClient() {
       return;
     }
 
+    setSubmissionError("");
     setSubmitting(true);
-    setTimeout(() => {
+    try {
+      await submitLead({
+        formName: "Contact page",
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        message: `Subject: ${form.subject}\n${form.message}`,
+      });
       setSubmitting(false);
       setSubmitted(true);
       setForm(INITIAL_FORM);
-    }, 550);
+    } catch (error) {
+      setSubmissionError(error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.");
+      setSubmitting(false);
+    }
   };
 
   const inputClass = (err?: string) =>
@@ -775,6 +788,11 @@ export default function ContactClient() {
                           )}
                         </button>
 
+                        {submissionError && (
+                          <p className="text-center text-[13px] font-medium text-rose-600" role="alert">
+                            {submissionError}
+                          </p>
+                        )}
                         <p className="text-center text-[13.5px] text-[#312D63]/60">
                           {CONTACT_PAGE_CONTENT.formSection.footnote}
                         </p>

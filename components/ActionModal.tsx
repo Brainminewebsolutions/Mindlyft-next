@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, CheckCircle2, Calendar, Download, LogIn } from "lucide-react";
+import { submitLead } from "@/lib/submit-lead";
 
 export type ModalKind = "counselling" | "syllabus" | "signin" | null;
 
@@ -64,9 +65,29 @@ function ActionModalBody({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmissionError("");
+    if (kind !== "signin") {
+      setSubmitting(true);
+      try {
+        await submitLead({
+          formName: kind === "counselling" ? "Counselling request" : "Syllabus request",
+          name,
+          email,
+          phone,
+          message: contextLabel ? `Program: ${contextLabel}` : "",
+        });
+      } catch (error) {
+        setSubmissionError(error instanceof Error ? error.message : "We couldn't send your request. Please try again.");
+        setSubmitting(false);
+        return;
+      }
+      setSubmitting(false);
+    }
     setSubmitted(true);
     if (kind === "syllabus") {
       const syllabusText = [
@@ -145,6 +166,7 @@ function ActionModalBody({
           </p>
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+            {submissionError && <p className="text-sm text-rose-600" role="alert">{submissionError}</p>}
             {kind !== "signin" && (
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
@@ -207,9 +229,12 @@ function ActionModalBody({
 
             <button
               type="submit"
+              disabled={submitting}
               className="mt-2 w-full rounded-xl bg-black py-3 text-sm font-semibold text-white hover:bg-slate-800 transition-colors cursor-pointer"
             >
-              {kind === "counselling"
+              {submitting
+                ? "Sending…"
+                : kind === "counselling"
                 ? "Confirm Free Session"
                 : kind === "syllabus"
                   ? "Download Syllabus Now"

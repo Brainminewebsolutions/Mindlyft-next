@@ -167,10 +167,10 @@ export default function AboutHero({ onBookCounselling }: AboutHeroProps) {
               <span>{ABOUT_HERO.eyebrow}</span>
             </div>
 
-            <h1 className="mt-3 text-[34px] sm:text-[42px] lg:text-[46px] xl:text-[52px] 2xl:text-[56px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#F8F7FB]">
+            <h1 className="mt-3 text-[28px] sm:text-[40px] lg:text-[46px] xl:text-[52px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#F8F7FB]">
               <span className="block">{ABOUT_HERO.headlineTop}</span>
               <span
-                className="hero-gradient-text mt-1 block bg-clip-text pb-1 text-transparent font-[family-name:var(--font-lora)] font-semibold italic"
+                className="hero-gradient-text mt-1 block bg-clip-text pb-1 text-transparent"
                 style={{
                   backgroundImage:
                     "linear-gradient(110deg, #A78BFA 0%, #818CF8 28%, #38BDF8 56%, #E0E7FF 80%, #9E86F7 100%)",
@@ -180,7 +180,7 @@ export default function AboutHero({ onBookCounselling }: AboutHeroProps) {
               </span>
             </h1>
 
-            <p className="mt-3 max-w-[640px] text-[15px] sm:text-[16.5px] xl:text-[18px] font-medium leading-[1.52] text-sky-100/92">
+            <p className="mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-sky-100/92 sm:text-[16px] xl:text-[17px]">
               {ABOUT_HERO.subtitle}
             </p>
 

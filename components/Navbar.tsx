@@ -8,6 +8,26 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { ACADEMY_DROPDOWN_ITEMS, NAV_ITEMS } from "@/content/homepageData";
 import { COURSE_DROPDOWN_ITEMS } from "@/content/coursesRegistry";
+import { WORKSHOPS_LIST } from "@/content/workshopsData";
+
+const WORKSHOP_DROPDOWN_SLUGS = [
+  "generative-and-agentic-ai",
+  "data-analytics-with-ai",
+  "python-using-ai-3",
+  "data-science-with-machine-learning-2",
+  "prompt-engineering-4",
+  "data-science-career-accelerator-5",
+  "smart-ai-systems-using-llm-rag",
+  "next-gen-ai-neural-networks-applications",
+];
+
+const WORKSHOP_DROPDOWN_ITEMS = WORKSHOP_DROPDOWN_SLUGS.map((slug) => {
+  const workshop = WORKSHOPS_LIST.find((item) => item.slug === slug);
+  if (!workshop) {
+    throw new Error(`Missing workshop navigation item: ${slug}`);
+  }
+  return workshop;
+});
 
 interface NavbarProps {
   onOpenSignIn?: () => void;
@@ -28,12 +48,17 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
   const [mobileAcademyOpen, setMobileAcademyOpen] = useState(false);
   const [coursesOpen, setCoursesOpen] = useState(false);
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
+  const [workshopsOpen, setWorkshopsOpen] = useState(false);
+  const [mobileWorkshopsOpen, setMobileWorkshopsOpen] = useState(false);
   const academyDropdownRef = useRef<HTMLDivElement>(null);
   const academyCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const academyHoverOpenedAtRef = useRef<number>(0);
   const coursesDropdownRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const coursesHoverOpenedAtRef = useRef<number>(0);
+  const workshopsDropdownRef = useRef<HTMLDivElement>(null);
+  const workshopsCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const workshopsHoverOpenedAtRef = useRef<number>(0);
 
   const isCourseSubpage = Boolean(
     pathname && pathname.startsWith("/courses/") && pathname !== "/courses"
@@ -41,7 +66,9 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
   const isHomeTop = pathname === "/" && !pastHero;
   const isContactActive = Boolean(pathname?.startsWith("/contact"));
 
-  const routeActiveLabel = pathname?.startsWith("/about-us")
+  const routeActiveLabel = pathname?.startsWith("/blog")
+    ? "Blogs"
+    : pathname?.startsWith("/about-us")
     ? "About Us"
     : pathname?.startsWith("/academy") ||
         pathname?.startsWith("/iit-kanpur-cyber-security-course")
@@ -49,9 +76,11 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
       : pathname?.startsWith("/courses") ||
           pathname?.startsWith("/course-categories")
         ? "Courses"
-        : pathname?.startsWith("/contact")
-          ? "Contact"
-          : "Home";
+        : pathname?.startsWith("/ai-workshops")
+          ? "Workshops"
+          : pathname?.startsWith("/contact")
+            ? "Contact"
+            : "Home";
 
   const activeLabel =
     anchorOverride && anchorOverride.path === pathname
@@ -93,11 +122,18 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
       ) {
         setAcademyOpen(false);
       }
+      if (
+        workshopsDropdownRef.current &&
+        !workshopsDropdownRef.current.contains(e.target as Node)
+      ) {
+        setWorkshopsOpen(false);
+      }
     };
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setCoursesOpen(false);
         setAcademyOpen(false);
+        setWorkshopsOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -107,6 +143,9 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
       document.removeEventListener("keydown", handleEscape);
       if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
       if (academyCloseTimerRef.current) clearTimeout(academyCloseTimerRef.current);
+      if (workshopsCloseTimerRef.current) {
+        clearTimeout(workshopsCloseTimerRef.current);
+      }
     };
   }, []);
 
@@ -114,6 +153,7 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
     if (academyCloseTimerRef.current) clearTimeout(academyCloseTimerRef.current);
     academyHoverOpenedAtRef.current = Date.now();
     setCoursesOpen(false);
+    setWorkshopsOpen(false);
     setAcademyOpen(true);
   };
 
@@ -125,11 +165,29 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     coursesHoverOpenedAtRef.current = Date.now();
     setAcademyOpen(false);
+    setWorkshopsOpen(false);
     setCoursesOpen(true);
   };
 
   const scheduleCloseCoursesMenu = () => {
     closeTimerRef.current = setTimeout(() => setCoursesOpen(false), 180);
+  };
+
+  const openWorkshopsMenu = () => {
+    if (workshopsCloseTimerRef.current) {
+      clearTimeout(workshopsCloseTimerRef.current);
+    }
+    workshopsHoverOpenedAtRef.current = Date.now();
+    setAcademyOpen(false);
+    setCoursesOpen(false);
+    setWorkshopsOpen(true);
+  };
+
+  const scheduleCloseWorkshopsMenu = () => {
+    workshopsCloseTimerRef.current = setTimeout(
+      () => setWorkshopsOpen(false),
+      180
+    );
   };
 
   const handleLinkClick = (
@@ -161,7 +219,11 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
   };
 
   const shouldHideHeader =
-    hideOnScroll && !mobileOpen && !coursesOpen && !academyOpen;
+    hideOnScroll &&
+    !mobileOpen &&
+    !coursesOpen &&
+    !academyOpen &&
+    !workshopsOpen;
 
   return (
     <motion.header
@@ -385,6 +447,159 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
               );
             }
 
+            if (item.label === "Workshops") {
+              return (
+                <div
+                  key={item.label}
+                  ref={workshopsDropdownRef}
+                  className="relative"
+                  onMouseEnter={openWorkshopsMenu}
+                  onMouseLeave={scheduleCloseWorkshopsMenu}
+                >
+                  <div className="relative inline-flex items-center gap-0.5 py-1">
+                    <Link
+                      href="/ai-workshops"
+                      onClick={() => {
+                        setAnchorOverride(null);
+                        setWorkshopsOpen(false);
+                      }}
+                      className={`text-[17px] xl:text-[18.5px] transition-colors ${
+                        isHomeTop
+                          ? isActive
+                            ? "font-semibold text-white"
+                            : "font-normal text-[#E7E4F6]/90 hover:text-white"
+                          : isActive
+                            ? "font-semibold text-[#312D63]"
+                            : "font-normal text-[#312D63]/80 hover:text-[#534C9F]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label="Toggle Workshops submenu"
+                      aria-expanded={workshopsOpen}
+                      aria-haspopup="menu"
+                      onClick={() => {
+                        if (
+                          workshopsOpen &&
+                          Date.now() - workshopsHoverOpenedAtRef.current < 400
+                        ) {
+                          return;
+                        }
+                        setWorkshopsOpen((prev) => !prev);
+                      }}
+                      className={`inline-flex items-center justify-center rounded p-0.5 transition-colors cursor-pointer ${
+                        isHomeTop
+                          ? isActive
+                            ? "text-white"
+                            : "text-[#E7E4F6]/90 hover:text-white"
+                          : isActive
+                            ? "text-[#312D63]"
+                            : "text-[#312D63]/80 hover:text-[#534C9F]"
+                      }`}
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          workshopsOpen
+                            ? isHomeTop
+                              ? "rotate-180 text-sky-300"
+                              : "rotate-180 text-[#534C9F]"
+                            : ""
+                        }`}
+                      />
+                    </button>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-underline"
+                        className={`absolute bottom-0 left-0 right-0 h-[2px] rounded-full ${
+                          isHomeTop
+                            ? "bg-gradient-to-r from-violet-400 to-sky-400"
+                            : "bg-[#534C9F]"
+                        }`}
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                  </div>
+
+                  <AnimatePresence>
+                    {workshopsOpen && (
+                      <motion.div
+                        role="menu"
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: "easeOut" }}
+                        className="absolute left-0 top-full pt-3 z-50"
+                      >
+                        <div
+                          className={`w-[340px] rounded-[16px] border p-2 backdrop-blur-xl ${
+                            isHomeTop
+                              ? "border-white/15 bg-[#0A102A]/95 shadow-[0_22px_56px_rgba(3,6,22,0.85)]"
+                              : "border-[#E7E4F6] bg-white shadow-[0_20px_50px_rgba(49,45,99,0.16)]"
+                          }`}
+                        >
+                          <Link
+                            href="/ai-workshops"
+                            role="menuitem"
+                            onClick={() => setWorkshopsOpen(false)}
+                            className={`flex items-center justify-between rounded-[10px] px-3.5 py-2.5 text-[15px] font-bold transition-colors ${
+                              isHomeTop
+                                ? "text-white hover:bg-white/[0.08]"
+                                : pathname === "/ai-workshops"
+                                  ? "bg-[#E7E4F6]/65 text-[#312D63]"
+                                  : "text-[#312D63] hover:bg-[#F8F7FB]"
+                            }`}
+                          >
+                            <span>All Workshops</span>
+                            <span
+                              className={`text-[11.5px] font-medium ${
+                                isHomeTop ? "text-violet-300" : "text-[#534C9F]"
+                              }`}
+                            >
+                              Overview
+                            </span>
+                          </Link>
+
+                          <div
+                            className={`my-1.5 h-[1px] ${
+                              isHomeTop ? "bg-white/10" : "bg-[#E7E4F6]"
+                            }`}
+                          />
+
+                          <div className="max-h-[360px] space-y-0.5 overflow-y-auto pr-1">
+                            {WORKSHOP_DROPDOWN_ITEMS.map((workshop) => {
+                              const href = `/ai-workshops/${workshop.slug}`;
+                              const isWorkshopActive = pathname === href;
+                              return (
+                                <Link
+                                  key={workshop.slug}
+                                  href={href}
+                                  role="menuitem"
+                                  onClick={() => setWorkshopsOpen(false)}
+                                  className={`block rounded-[10px] px-3.5 py-2.5 text-[14px] leading-snug transition-colors ${
+                                    isHomeTop
+                                      ? isWorkshopActive
+                                        ? "bg-white/12 font-medium text-sky-300"
+                                        : "text-slate-200 hover:bg-white/[0.08] hover:text-white"
+                                      : isWorkshopActive
+                                        ? "bg-[#E7E4F6]/65 font-medium text-[#403A82]"
+                                        : "text-[#312D63]/85 hover:bg-[#F8F7FB] hover:text-[#534C9F]"
+                                  }`}
+                                >
+                                  {workshop.title}
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            }
+
             if (item.label === "Courses") {
               return (
                 <div
@@ -525,6 +740,89 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
                                   Soon
                                 </span>
                               </div>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            }
+
+            if (item.label === "Workshops") {
+              return (
+                <div key={item.label} className="rounded-lg">
+                  <div
+                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base transition-colors ${
+                      isHomeTop
+                        ? activeLabel === item.label
+                          ? "bg-white/[0.12] font-semibold text-white"
+                          : "text-slate-200 hover:bg-white/[0.08]"
+                        : activeLabel === item.label
+                          ? "bg-[#E7E4F6] font-semibold text-[#312D63]"
+                          : "text-[#312D63]/85 hover:bg-[#E7E4F6]/50"
+                    }`}
+                  >
+                    <Link
+                      href="/ai-workshops"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex-1"
+                    >
+                      Workshops
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label="Toggle Workshops submenu"
+                      aria-expanded={mobileWorkshopsOpen}
+                      onClick={() => setMobileWorkshopsOpen((v) => !v)}
+                      className="p-1"
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          mobileWorkshopsOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  <AnimatePresence initial={false}>
+                    {mobileWorkshopsOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden pl-3"
+                      >
+                        <div
+                          className={`my-1 max-h-[320px] space-y-1 overflow-y-auto border-l-2 pl-3 ${
+                            isHomeTop ? "border-white/15" : "border-[#E7E4F6]"
+                          }`}
+                        >
+                          {WORKSHOP_DROPDOWN_ITEMS.map((workshop) => {
+                            const href = `/ai-workshops/${workshop.slug}`;
+                            const isWorkshopActive = pathname === href;
+                            return (
+                              <Link
+                                key={workshop.slug}
+                                href={href}
+                                onClick={() => {
+                                  setMobileOpen(false);
+                                  setMobileWorkshopsOpen(false);
+                                }}
+                                className={`block rounded-lg px-3 py-2 text-[14px] leading-snug ${
+                                  isHomeTop
+                                    ? isWorkshopActive
+                                      ? "bg-white/12 font-medium text-sky-300"
+                                      : "text-slate-200 hover:bg-white/[0.08]"
+                                    : isWorkshopActive
+                                      ? "bg-[#E7E4F6] font-medium text-[#403A82]"
+                                      : "text-[#312D63]/85 hover:bg-[#E7E4F6]/50"
+                                }`}
+                              >
+                                {workshop.title}
+                              </Link>
                             );
                           })}
                         </div>

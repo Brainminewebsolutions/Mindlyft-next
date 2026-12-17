@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { CourseProgramData } from "@/content/programsData";
+import { submitLead } from "@/lib/submit-lead";
 
 interface ProgramHeroSectionProps {
   program: CourseProgramData;
@@ -35,6 +36,8 @@ export default function ProgramHeroSection({
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState("");
 
   const focusDemoForm = () => {
     const formEl = document.getElementById("demo-form");
@@ -43,9 +46,24 @@ export default function ProgramHeroSection({
     setTimeout(() => nameInput?.focus(), 350);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmissionError("");
+    try {
+      await submitLead({
+        formName: `${program.title} demo enquiry`,
+        name: fullName,
+        email,
+        phone: mobile,
+        message: `Batch: ${selectedBatch || "Not selected"}\nRole: ${role || "Not specified"}`,
+      });
+      setSubmitted(true);
+    } catch (error) {
+      setSubmissionError(error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const hasPlusGst = program.feeDetails.some((d) =>
@@ -335,6 +353,7 @@ export default function ProgramHeroSection({
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+                    {submissionError && <p className="text-sm text-rose-600" role="alert">{submissionError}</p>}
                     <div>
                       <label
                         htmlFor="demo-full-name"
@@ -466,11 +485,14 @@ export default function ProgramHeroSection({
 
                     <button
                       type="submit"
+                      disabled={submitting}
                       className="mt-1 w-full rounded-[10px] bg-black py-3.5 text-[16px] font-semibold text-white shadow-sm transition hover:bg-neutral-900 cursor-pointer"
                     >
-                      {program.launchingSoon
-                        ? "Notify me & request counselling"
-                        : "Book my free demo"}
+                      {submitting
+                        ? "Sending…"
+                        : program.launchingSoon
+                          ? "Notify me & request counselling"
+                          : "Book my free demo"}
                     </button>
 
                     <p className="text-[13.5px] text-[#334155]">

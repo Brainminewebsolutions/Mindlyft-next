@@ -20,7 +20,6 @@ import {
   Briefcase,
   CalendarCheck,
   CheckCircle2,
-  ChevronDown,
   Clock,
   FlaskConical,
   Globe,
@@ -37,6 +36,7 @@ import {
   X,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import FAQSection from "@/components/FAQSection";
 import {
   IIT_BUILT_FOR,
   IIT_COLLABORATION,
@@ -105,7 +105,6 @@ export default function IitKanpurClient() {
   const [modeFilter, setModeFilter] = useState<"All" | "Online" | "Hybrid">("All");
   const [activeTrackIdx, setActiveTrackIdx] = useState(0);
   const [hoveredJourneyIdx, setHoveredJourneyIdx] = useState<number | null>(null);
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [selectedInstructor, setSelectedInstructor] =
     useState<IitInstructor | null>(null);
 
@@ -250,10 +249,10 @@ export default function IitKanpurClient() {
                     <span>Joint Certification · C3iHub, IIT Kanpur</span>
                   </div>
 
-                  <h1 className="mt-5 text-[32px] sm:text-[46px] lg:text-[54px] font-extrabold leading-[1.09] tracking-[-0.025em] text-[#F8F7FB]">
+                  <h1 className="mt-5 text-[28px] sm:text-[40px] lg:text-[46px] xl:text-[52px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#F8F7FB]">
                     <span>{IIT_HERO.headlineMain}</span>{" "}
                     <span
-                      className="hero-gradient-text mt-1 inline-block bg-clip-text text-transparent font-[family-name:var(--font-lora)] italic font-semibold"
+                      className="hero-gradient-text mt-1 inline-block bg-clip-text text-transparent"
                       style={{
                         backgroundImage:
                           "linear-gradient(110deg, #A78BFA 0%, #818CF8 28%, #38BDF8 56%, #E0E7FF 82%, #9E86F7 100%)",
@@ -263,7 +262,7 @@ export default function IitKanpurClient() {
                     </span>
                   </h1>
 
-                  <p className="mt-5 text-[16.5px] sm:text-[18.5px] font-semibold leading-[1.58] text-sky-200">
+                  <p className="mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-sky-200 sm:text-[16px] xl:text-[17px]">
                     {IIT_HERO.leadStatement}
                   </p>
 
@@ -497,7 +496,7 @@ export default function IitKanpurClient() {
                     </span>
                     <h2 className="mt-4 text-[28px] sm:text-[38px] font-extrabold leading-tight text-white">
                       {IIT_ECOSYSTEM.headingTop}{" "}
-                      <span className="font-[family-name:var(--font-lora)] italic font-semibold text-sky-300">
+                      <span className="text-sky-300">
                         {IIT_ECOSYSTEM.headingHighlight}
                       </span>
                     </h2>
@@ -666,7 +665,7 @@ export default function IitKanpurClient() {
                   </span>
                   <h2 className="mt-4 text-[30px] sm:text-[40px] font-extrabold leading-tight tracking-tight text-[#312D63]">
                     {IIT_COURSES_SECTION.headingTop}{" "}
-                    <span className="font-[family-name:var(--font-lora)] italic font-semibold text-[#534C9F]">
+                    <span className="text-[#534C9F]">
                       {IIT_COURSES_SECTION.headingHighlight}
                     </span>
                   </h2>
@@ -870,7 +869,7 @@ export default function IitKanpurClient() {
                     </span>
                     <h2 className="mt-4 text-[30px] sm:text-[40px] font-extrabold leading-tight tracking-tight text-[#312D63]">
                       {IIT_LEARNING_JOURNEY.headingTop}{" "}
-                      <span className="font-[family-name:var(--font-lora)] italic font-semibold text-[#534C9F]">
+                      <span className="text-[#534C9F]">
                         {IIT_LEARNING_JOURNEY.headingHighlight}
                       </span>
                     </h2>
@@ -1002,7 +1001,7 @@ export default function IitKanpurClient() {
                 </span>
                 <h2 className="mt-4 text-[30px] sm:text-[42px] font-extrabold leading-tight tracking-tight text-[#312D63]">
                   {IIT_OUTCOMES.headingTop}{" "}
-                  <span className="font-[family-name:var(--font-lora)] italic font-semibold text-[#534C9F]">
+                  <span className="text-[#534C9F]">
                     {IIT_OUTCOMES.headingHighlight}
                   </span>
                 </h2>
@@ -1167,99 +1166,44 @@ export default function IitKanpurClient() {
             </div>
           </section>
 
-          {/* 7. Split Counselling CTA + FAQ Finale */}
+          {/* 7. Counselling CTA + FAQ */}
           <section className="bg-[#EFEBF9] py-10 sm:py-14">
             <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-[50px]">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                {/* Left Counselling Card */}
-                <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.5 }}
-                  className="lg:col-span-5 rounded-[28px] border border-[#534C9F]/25 p-8 sm:p-10 text-white shadow-[0_22px_56px_rgba(49,45,99,0.22)]"
-                  style={{
-                    background:
-                      "linear-gradient(145deg, #171436 0%, #312D63 55%, #534C9F 100%)",
-                  }}
-                >
-                  <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11.5px] font-bold uppercase tracking-[0.16em] text-sky-200">
-                    Counselling
-                  </span>
-                  <h2 className="mt-4 text-[26px] sm:text-[34px] font-extrabold leading-tight text-white">
-                    {IIT_COUNSELLING_CTA.heading}
-                  </h2>
-                  <p className="mt-4 text-[15px] leading-[1.68] text-[#E7E4F6]/90">
-                    {IIT_COUNSELLING_CTA.description}
-                  </p>
-                  <div className="mt-7 flex flex-wrap gap-3">
-                    <Link
-                      href={IIT_COUNSELLING_CTA.ctaHref}
-                      className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-white px-6 text-[14.5px] font-bold text-[#312D63] shadow-lg transition-all hover:bg-[#E7E4F6]"
-                    >
-                      <CalendarCheck className="h-4 w-4 text-[#534C9F]" />
-                      <span>{IIT_COUNSELLING_CTA.ctaLabel}</span>
-                    </Link>
-                  </div>
-                </motion.div>
-
-                {/* Right FAQ Accordion */}
-                <div className="lg:col-span-7">
-                  <span className="inline-flex rounded-full border border-[#534C9F]/25 bg-white px-4 py-1 text-[12px] font-bold uppercase tracking-[0.16em] text-[#403A82]">
-                    FAQ
-                  </span>
-                  <h2 className="mt-4 text-[30px] sm:text-[38px] font-extrabold text-[#312D63]">
-                    Common questions
-                  </h2>
-
-                  <div className="mt-7 space-y-4">
-                    {IIT_FAQS.map((faq, idx) => {
-                      const isOpen = openFaqIdx === idx;
-                      return (
-                        <div
-                          key={faq.question}
-                          className={`overflow-hidden rounded-[20px] border bg-white transition-all ${
-                            isOpen
-                              ? "border-[#534C9F] shadow-[0_14px_34px_rgba(83,76,159,0.14)]"
-                              : "border-[#E7E4F6] hover:border-[#534C9F]/45"
-                          }`}
-                        >
-                          <button
-                            type="button"
-                            aria-expanded={isOpen}
-                            onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                            className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
-                          >
-                            <h3 className="text-[16px] sm:text-[17.5px] font-bold text-[#312D63]">
-                              {faq.question}
-                            </h3>
-                            <ChevronDown
-                              className={`h-5 w-5 shrink-0 text-[#534C9F] transition-transform duration-300 ${
-                                isOpen ? "rotate-180" : ""
-                              }`}
-                            />
-                          </button>
-                          <AnimatePresence initial={false}>
-                            {isOpen && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.24 }}
-                                className="overflow-hidden"
-                              >
-                                <p className="border-t border-[#F1EEF9] px-6 py-4 text-[14.5px] leading-[1.68] text-[#312D63]/80">
-                                  {faq.answer}
-                                </p>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      );
-                    })}
-                  </div>
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.5 }}
+                className="mx-auto max-w-3xl rounded-[28px] border border-[#534C9F]/25 p-8 sm:p-10 text-white shadow-[0_22px_56px_rgba(49,45,99,0.22)]"
+                style={{
+                  background:
+                    "linear-gradient(145deg, #171436 0%, #312D63 55%, #534C9F 100%)",
+                }}
+              >
+                <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11.5px] font-bold uppercase tracking-[0.16em] text-sky-200">
+                  Counselling
+                </span>
+                <h2 className="mt-4 text-[26px] sm:text-[34px] font-extrabold leading-tight text-white">
+                  {IIT_COUNSELLING_CTA.heading}
+                </h2>
+                <p className="mt-4 text-[15px] leading-[1.68] text-[#E7E4F6]/90">
+                  {IIT_COUNSELLING_CTA.description}
+                </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Link
+                    href={IIT_COUNSELLING_CTA.ctaHref}
+                    className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-white px-6 text-[14.5px] font-bold text-[#312D63] shadow-lg transition-all hover:bg-[#E7E4F6]"
+                  >
+                    <CalendarCheck className="h-4 w-4 text-[#534C9F]" />
+                    <span>{IIT_COUNSELLING_CTA.ctaLabel}</span>
+                  </Link>
                 </div>
-              </div>
+              </motion.div>
+              <FAQSection
+                id="faq"
+                className="!py-0"
+                items={IIT_FAQS}
+              />
             </div>
           </section>
 

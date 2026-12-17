@@ -1,0 +1,238 @@
+.section {
+  padding: 64px 24px;
+  scroll-margin-top: 110px;
+  color: #312d63;
+  font-family: var(--font-poppins), "Poppins", Arial, sans-serif;
+}
+
+.container {
+  max-width: 1232px;
+  margin: 0 auto;
+}
+
+.header {
+  margin: 0 auto;
+  max-width: 900px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #312d63;
+}
+
+.rule {
+  display: block;
+  width: 135px;
+  height: 7px;
+  margin: 24px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #534c9f 0%, #a9a2ea 100%);
+}
+
+.description {
+  margin: 20px auto 0;
+  max-width: 720px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #403a82;
+}
+
+.list {
+  display: grid;
+  gap: 22px;
+  margin-top: 60px;
+}
+
+.item {
+  overflow: hidden;
+  border: 1px solid #e7e4f6;
+  border-radius: 28px;
+  background: linear-gradient(100deg, #ffffff 68%, #e7e4f6 100%);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    translate 180ms ease;
+}
+
+.item:hover,
+.item[open] {
+  border-color: #b7b2e2;
+  box-shadow: 0 12px 30px rgb(49 45 99 / 9%);
+}
+
+.item:hover {
+  translate: 0 -2px;
+}
+
+.summary {
+  display: flex;
+  min-height: 122px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 34px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::marker {
+  content: "";
+}
+
+.question {
+  margin: 0;
+  flex: 1;
+  font-size: clamp(18px, 1.65vw, 24px);
+  font-weight: 400;
+  line-height: 1.45;
+  color: #312d63;
+}
+
+.icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  place-items: center;
+  color: #312d63;
+}
+
+.icon::before {
+  content: "+";
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  transition: rotate 180ms ease;
+}
+
+.item[open] .icon::before {
+  rotate: 45deg;
+}
+
+.answer {
+  padding: 0 34px 28px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #403a82;
+  animation: reveal 180ms ease-out;
+}
+
+.answer > p {
+  margin: 0;
+}
+
+.actionWrap {
+  margin-top: 36px;
+  text-align: center;
+}
+
+.action {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #534c9f;
+  padding: 0 28px;
+  color: #ffffff;
+  font: 700 15px/1.4 var(--font-poppins), "Poppins", Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    translate 180ms ease;
+}
+
+.action:hover {
+  translate: 0 -2px;
+  background: #403a82;
+  box-shadow: 0 12px 24px rgb(83 76 159 / 22%);
+}
+
+.action:focus-visible,
+.summary:focus-visible {
+  outline: 3px solid rgb(83 76 159 / 45%);
+  outline-offset: 3px;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 48px 20px;
+  }
+
+  .title {
+    font-size: clamp(32px, 8vw, 42px);
+  }
+
+  .rule {
+    width: 100px;
+    height: 5px;
+    margin-top: 18px;
+  }
+
+  .description {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  .list {
+    gap: 14px;
+    margin-top: 36px;
+  }
+
+  .item {
+    border-radius: 22px;
+  }
+
+  .summary {
+    min-height: 82px;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .question {
+    font-size: 17px;
+  }
+
+  .answer {
+    padding: 0 20px 20px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .icon::before,
+  .action {
+    transition: none;
+  }
+
+  .answer {
+    animation: none;
+  }
+}

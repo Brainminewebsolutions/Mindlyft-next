@@ -24,8 +24,8 @@ import {
   Wifi,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import FAQSection from "@/components/FAQSection";
 import WorkshopNetworkCanvas from "@/components/workshops/WorkshopNetworkCanvas";
-import courseStyles from "@/components/course/MotionCourse.module.css";
 import styles from "@/components/workshops/Workshops.module.css";
 import {
   WORKSHOP_FAQS,
@@ -228,7 +228,7 @@ export default function WorkshopsMainClient() {
                   <span>Akurdi, Pune · Free · In Person &amp; Online</span>
                 </div>
 
-                <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[42px] lg:text-[48px] xl:text-[54px]">
+                <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[40px] lg:text-[46px] xl:text-[52px]">
                   Free AI Workshops
                   <span className="mt-1 block bg-gradient-to-r from-[#C4B5FD] via-[#A78BFA] to-[#60A5FA] bg-clip-text text-transparent">
                     In Pune.
@@ -996,37 +996,11 @@ export default function WorkshopsMainClient() {
             </div>
           </section>
 
-          {/* Frequently Asked Questions (Exact Single Course Page FAQ Design) */}
-          <section className="bg-[#F8F7FB] py-14 sm:py-16">
-            <div className={`${courseStyles.ml} !bg-transparent`}>
-              <div className={`${courseStyles.wrap} ${courseStyles.narrow}`}>
-                <header className={courseStyles.hd}>
-                  <h2>Frequently Asked Questions</h2>
-                  <p>
-                    Clear answers about fees, prerequisites, location, and
-                    certificates.
-                  </p>
-                </header>
-                <div>
-                  {WORKSHOP_FAQS.map((faq) => (
-                    <details
-                      key={faq.question}
-                      className={`${courseStyles.mod} ${courseStyles.faq} ${courseStyles.glow}`}
-                      name="workshop-faq"
-                    >
-                      <summary>
-                        <h3>{faq.question}</h3>
-                        <i aria-hidden="true" />
-                      </summary>
-                      <div className={courseStyles.mb}>
-                        <p>{faq.answer}</p>
-                      </div>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
+          <FAQSection
+            items={WORKSHOP_FAQS}
+            description="Clear answers about fees, prerequisites, location, and certificates."
+            className="bg-[#F8F7FB]"
+          />
 
           {/* Bottom Enquiry / CTA (Homepage Hero Cosmic Dark Aesthetic) */}
           <section className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] py-14 text-center text-white sm:py-16">

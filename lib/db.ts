@@ -1,0 +1,96 @@
+import "server-only";
+import mysql, { type Pool, type PoolConnection, type ResultSetHeader, type RowDataPacket } from "mysql2/promise";
+
+// MySQL / MariaDB connection (Hostinger). Credentials come from environment
+// variables only (.env.local locally, the hosting panel in production):
+//   DB_HOST (default "localhost"), DB_PORT (default 3306),
+//   DB_NAME, DB_USER, DB_PASSWORD
+//
+// DATETIME columns are stored in UTC. They are read back as plain strings
+// (dateStrings) and converted with toIso() so there is no timezone guessing.
+
+declare global {
+  var __mindlyftPool: Pool | undefined;
+}
+
+function required(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`Missing environment variable ${name}. See .env.example.`);
+  return value;
+}
+
+function createPool(): Pool {
+  return mysql.createPool({
+    host: process.env.DB_HOST || "localhost",
+    port: Number(process.env.DB_PORT) || 3306,
+    database: required("DB_NAME"),
+    user: required("DB_USER"),
+    password: required("DB_PASSWORD"),
+    charset: "utf8mb4",
+    timezone: "Z",
+    dateStrings: true,
+    waitForConnections: true,
+    connectionLimit: Number(process.env.DB_POOL_SIZE) || 5,
+    queueLimit: 50,
+    connectTimeout: 10_000,
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 10_000,
+  });
+}
+
+// One pool per server process (survives hot reloads in development).
+export function db(): Pool {
+  if (!globalThis.__mindlyftPool) globalThis.__mindlyftPool = createPool();
+  return globalThis.__mindlyftPool;
+}
+
+type Param = string | number | boolean | Date | null | Buffer | (string | number)[];
+
+export async function query<T = Record<string, unknown>>(sql: string, params: Param[] = []): Promise<T[]> {
+  const [rows] = await db().query<RowDataPacket[]>(sql, params);
+  return rows as unknown as T[];
+}
+
+export async function queryOne<T = Record<string, unknown>>(sql: string, params: Param[] = []): Promise<T | null> {
+  const rows = await query<T>(sql, params);
+  return rows[0] ?? null;
+}
+
+export async function exec(sql: string, params: Param[] = [], conn?: PoolConnection): Promise<ResultSetHeader> {
+  const [result] = await (conn ?? db()).query<ResultSetHeader>(sql, params);
+  return result;
+}
+
+export async function count(sql: string, params: Param[] = []): Promise<number> {
+  const row = await queryOne<{ n: number | string }>(sql, params);
+  return Number(row?.n ?? 0);
+}
+
+// "2026-11-13 10:05:00" (UTC) -> "2026-11-13T10:05:00.000Z"
+export function toIso(value: string | Date | null | undefined): string | null {
+  if (!value) return null;
+  if (value instanceof Date) return value.toISOString();
+  const d = new Date(value.replace(" ", "T") + "Z");
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+
+// True when the database is simply unreachable / not set up (used to show a
+// friendly message instead of a stack trace).
+export function describeDbError(err: unknown): string {
+  const e = err as { code?: string; message?: string };
+  switch (e?.code) {
+    case "ECONNREFUSED":
+    case "ENOTFOUND":
+    case "ETIMEDOUT":
+    case "EHOSTUNREACH":
+      return "Cannot reach the database. Check DB_HOST (use \"localhost\" when the site runs on Hostinger; remote access must be enabled to connect from elsewhere).";
+    case "ER_ACCESS_DENIED_ERROR":
+      return "The database rejected the configured user or password. Check DB_USER / DB_PASSWORD, confirm the MySQL user is assigned to DB_NAME, and allow connections from this server.";
+    case "ER_BAD_DB_ERROR":
+      return "Database not found (check DB_NAME).";
+    case "ER_NO_SUCH_TABLE":
+      return "Database tables are missing. Run database/mindlyft_admin.sql in phpMyAdmin.";
+    default:
+      return e?.message ?? "Database error.";
+  }
+}

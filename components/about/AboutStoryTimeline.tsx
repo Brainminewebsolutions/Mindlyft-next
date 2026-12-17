@@ -78,7 +78,7 @@ export default function AboutStoryTimeline() {
             </span>
             <h2 className="mt-4 text-[30px] sm:text-[42px] font-extrabold leading-tight tracking-tight text-[#312D63]">
               Why we started &amp;{" "}
-              <span className="font-[family-name:var(--font-lora)] italic font-semibold text-[#534C9F]">
+              <span className="text-[#534C9F]">
                 where we&apos;re headed
               </span>
             </h2>

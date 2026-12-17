@@ -6,9 +6,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowRight, Award, BookOpen, Briefcase, Calendar, Cpu } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import FAQSection from "@/components/FAQSection";
 import CourseHeroBackdrop from "@/components/course/CourseHeroBackdrop";
 import type { CourseProgramData } from "@/content/programsData";
 import styles from "@/components/course/MotionCourse.module.css";
+import { submitLead } from "@/lib/submit-lead";
 
 interface MotionCourseClientProps {
   program: CourseProgramData;
@@ -293,6 +295,8 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [batch, setBatch] = useState("Weekday");
   const [formSent, setFormSent] = useState(false);
+  const [formSubmitting, setFormSubmitting] = useState(false);
+  const [formError, setFormError] = useState("");
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
 
@@ -681,9 +685,25 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
     };
   }, []);
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setFormSent(true);
+    setFormSubmitting(true);
+    setFormError("");
+    const formData = new FormData(e.currentTarget);
+    try {
+      await submitLead({
+        formName: `${program.title} demo enquiry`,
+        name,
+        phone: mobile,
+        email: String(formData.get("Email") ?? ""),
+        message: `Batch: ${String(formData.get("Batch") ?? batch)}\nRole: ${String(formData.get("Role") ?? "")}`,
+      });
+      setFormSent(true);
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.");
+    } finally {
+      setFormSubmitting(false);
+    }
   };
 
   const feeParsed = parseNumericStat(program.feeAmount);
@@ -983,10 +1003,12 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                 </label>
                 <button
                   type="submit"
+                  disabled={formSubmitting}
                   className={`${styles.btn} ${styles.btnSolid} ${styles.full} js-mag`}
                 >
-                  Book My Free Demo
+                  {formSubmitting ? "Sending…" : "Book My Free Demo"}
                 </button>
+                {formError && <p className={`${styles.note} ${styles.full}`} role="alert">{formError}</p>}
                 <p className={`${styles.note} ${styles.full}`} role="status">
                   {formSent
                     ? `Thank you, ${name}! Our admissions mentor will reach out on ${mobile} regarding ${program.title} (${batch}).`
@@ -1548,30 +1570,12 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
 
           {/* FAQ */}
           {hasFaqs && (
-            <section id="faq" data-spy>
-              <div className={`${styles.wrap} ${styles.narrow}`}>
-                <header className={styles.hd}>
-                  <SplitHeading text="Frequently Asked Questions" />
-                </header>
-                <div className="js-stag">
-                  {program.faqs.map((f) => (
-                    <details
-                      key={f.question}
-                      className={`${styles.mod} ${styles.faq} ${styles.glow} js-glow`}
-                      name="faq"
-                    >
-                      <summary>
-                        <h3>{f.question}</h3>
-                        <i aria-hidden="true" />
-                      </summary>
-                      <div className={`${styles.mb} js-mb`}>
-                        <p>{f.answer}</p>
-                      </div>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            </section>
+            <FAQSection
+              id="faq"
+              dataSpy
+              items={program.faqs}
+              style={{ padding: "64px 24px" }}
+            />
           )}
 
           {/* FINAL DARK CTA */}

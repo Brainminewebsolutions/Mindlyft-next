@@ -76,7 +76,7 @@ export default function AboutChairmanAndTeam({
               </span>
               <h2 className="mt-4 text-[30px] sm:text-[42px] font-extrabold leading-tight tracking-tight text-[#F8F7FB]">
                 Guided by Visionaries &amp;{" "}
-                <span className="font-[family-name:var(--font-lora)] italic font-semibold text-sky-200">
+                <span className="text-sky-200">
                   Built for Impact
                 </span>
               </h2>

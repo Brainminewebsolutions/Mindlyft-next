@@ -19,6 +19,7 @@ import {
 import SiteLayout from "@/components/SiteLayout";
 import { INNOVATION_CONTENT } from "@/content/solutionsAndInnovationData";
 import { CONTACT_PAGE_CONTENT } from "@/content/webinarsAndContactData";
+import { submitLead } from "@/lib/submit-lead";
 
 const CAP_ICONS = {
   cloud: Cloud,
@@ -52,6 +53,7 @@ export default function InnovationClient() {
   >({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submissionError, setSubmissionError] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -65,7 +67,7 @@ export default function InnovationClient() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: Partial<Record<keyof InquiryFormState, string>> = {};
     if (!form.name.trim()) nextErrors.name = "Please enter your name.";
@@ -87,11 +89,22 @@ export default function InnovationClient() {
     }
 
     setSubmitting(true);
-    setTimeout(() => {
+    setSubmissionError("");
+    try {
+      await submitLead({
+        formName: "AI & IT solutions enquiry",
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        message: `Subject: ${form.subject}\n${form.message}`,
+      });
       setSubmitting(false);
       setSubmitted(true);
       setForm(INITIAL_INQUIRY);
-    }, 550);
+    } catch (error) {
+      setSubmissionError(error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.");
+      setSubmitting(false);
+    }
   };
 
   const inputClass = (err?: string) =>
@@ -628,6 +641,11 @@ export default function InnovationClient() {
                       )}
                     </button>
 
+                    {submissionError && (
+                      <p className="text-center text-[13px] font-medium text-rose-600" role="alert">
+                        {submissionError}
+                      </p>
+                    )}
                     <p className="text-center text-[13px] text-[#312D63]/60">
                       {CONTACT_PAGE_CONTENT.formSection.footnote}
                     </p>

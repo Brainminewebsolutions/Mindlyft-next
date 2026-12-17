@@ -82,8 +82,8 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/", active: true },
   { label: "Academy", href: "/academy" },
   { label: "Courses", href: "/courses" },
-  { label: "Blogs", href: "/#workshops" },
-  { label: "Resources", href: "/#experience" },
+  { label: "Blogs", href: "/blog" },
+  { label: "Workshops", href: "/ai-workshops" },
   { label: "About Us", href: "/about-us" },
 ];
 

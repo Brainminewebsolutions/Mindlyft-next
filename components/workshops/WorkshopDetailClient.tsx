@@ -296,7 +296,7 @@ export default function WorkshopDetailClient({
                   </span>
                 </div>
 
-                <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[42px] lg:text-[48px] xl:text-[54px]">
+                <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[40px] lg:text-[46px] xl:text-[52px]">
                   {workshop.heroTitleStart}
                   <span className="mt-1 block bg-gradient-to-r from-[#C4B5FD] via-[#A78BFA] to-[#60A5FA] bg-clip-text text-transparent">
                     {workshop.heroTitleHighlight}

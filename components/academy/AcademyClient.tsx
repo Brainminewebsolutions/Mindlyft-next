@@ -20,7 +20,6 @@ import {
   Briefcase,
   Calendar,
   CheckCircle2,
-  ChevronDown,
   Code2,
   Compass,
   GraduationCap,
@@ -34,6 +33,7 @@ import {
   Wrench,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import FAQSection from "@/components/FAQSection";
 import {
   ACADEMY_CHALLENGE,
   ACADEMY_CTA,
@@ -98,7 +98,6 @@ export default function AcademyClient() {
   const [pillarPaused, setPillarPaused] = useState(false);
   const [activeStoryIdx, setActiveStoryIdx] = useState(0);
   const [activeJourneyIdx, setActiveJourneyIdx] = useState(0);
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   // Interactive 3D tilt for bottom CTA orbital robot card
   const ctaCardRef = useRef<HTMLDivElement | null>(null);
@@ -236,11 +235,11 @@ export default function AcademyClient() {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.06 }}
-                  className="mt-6 text-[36px] sm:text-[54px] lg:text-[64px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#F8F7FB]"
+                  className="mt-6 text-[28px] sm:text-[40px] lg:text-[46px] xl:text-[52px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#F8F7FB]"
                 >
                   <span>{ACADEMY_HERO.headlineTop}</span>{" "}
                   <span
-                    className="hero-gradient-text mt-1 block bg-clip-text text-transparent font-[family-name:var(--font-lora)] italic font-semibold"
+                    className="hero-gradient-text mt-1 block bg-clip-text text-transparent"
                     style={{
                       backgroundImage:
                         "linear-gradient(110deg, #A78BFA 0%, #818CF8 28%, #38BDF8 56%, #E0E7FF 80%, #9E86F7 100%)",
@@ -254,7 +253,7 @@ export default function AcademyClient() {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.14 }}
-                  className="mt-6 mx-auto max-w-[680px] text-[16px] sm:text-[18.5px] leading-[1.68] text-[#E7E4F6]/88"
+                  className="mt-4 mx-auto max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-[#E7E4F6]/88 sm:text-[16px] xl:text-[17px]"
                 >
                   {ACADEMY_HERO.description}
                 </motion.p>
@@ -417,7 +416,7 @@ export default function AcademyClient() {
 
                     <h2 className="mt-4 text-[30px] sm:text-[44px] font-extrabold leading-[1.12] tracking-tight text-[#312D63]">
                       {ACADEMY_CHALLENGE.headingTop}{" "}
-                      <span className="font-[family-name:var(--font-lora)] italic font-semibold text-[#534C9F]">
+                      <span className="text-[#534C9F]">
                         {ACADEMY_CHALLENGE.headingHighlight}
                       </span>
                     </h2>
@@ -506,7 +505,7 @@ export default function AcademyClient() {
                   </span>
                   <h2 className="mt-4 text-[30px] sm:text-[42px] font-extrabold leading-tight tracking-tight text-[#312D63]">
                     {ACADEMY_PILLARS_SECTION.headingTop}{" "}
-                    <span className="font-[family-name:var(--font-lora)] italic font-semibold text-[#534C9F]">
+                    <span className="text-[#534C9F]">
                       {ACADEMY_PILLARS_SECTION.headingHighlight}
                     </span>
                   </h2>
@@ -675,7 +674,7 @@ export default function AcademyClient() {
                   </span>
                   <h2 className="mt-4 text-[30px] sm:text-[42px] font-extrabold leading-[1.14] tracking-tight text-[#312D63]">
                     {ACADEMY_DIFFERENCE.headingTop}{" "}
-                    <span className="font-[family-name:var(--font-lora)] italic font-semibold text-[#534C9F]">
+                    <span className="text-[#534C9F]">
                       {ACADEMY_DIFFERENCE.headingHighlight}
                     </span>
                   </h2>
@@ -774,7 +773,7 @@ export default function AcademyClient() {
                   </span>
                   <h2 className="mt-4 text-[30px] sm:text-[42px] font-extrabold leading-tight text-white">
                     {ACADEMY_FIELD_STORIES.headingTop}{" "}
-                    <span className="font-[family-name:var(--font-lora)] italic font-semibold text-sky-300">
+                    <span className="text-sky-300">
                       {ACADEMY_FIELD_STORIES.headingHighlight}
                     </span>
                   </h2>
@@ -882,7 +881,7 @@ export default function AcademyClient() {
                 </span>
                 <h2 className="mt-4 text-[30px] sm:text-[42px] font-extrabold leading-tight tracking-tight text-[#312D63]">
                   {ACADEMY_JOURNEY.headingTop}{" "}
-                  <span className="font-[family-name:var(--font-lora)] italic font-semibold text-[#534C9F]">
+                  <span className="text-[#534C9F]">
                     {ACADEMY_JOURNEY.headingHighlight}
                   </span>
                 </h2>
@@ -1056,7 +1055,7 @@ export default function AcademyClient() {
 
                       <h2 className="mt-5 text-[32px] sm:text-[46px] font-extrabold leading-[1.12] tracking-tight text-white">
                         {ACADEMY_CTA.headingStart}{" "}
-                        <span className="font-[family-name:var(--font-lora)] italic font-semibold text-sky-300">
+                        <span className="text-sky-300">
                           {ACADEMY_CTA.headingHighlight}
                         </span>{" "}
                         {ACADEMY_CTA.headingEnd}
@@ -1086,80 +1085,17 @@ export default function AcademyClient() {
                 </motion.div>
               </div>
 
-              {/* 2-Column Split FAQ */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-4">
-                <div className="lg:col-span-5">
-                  <span className="inline-flex rounded-full border border-[#534C9F]/25 bg-white px-4 py-1 text-[12px] font-bold uppercase tracking-[0.16em] text-[#403A82]">
-                    Frequently Asked Questions
-                  </span>
-                  <h2 className="mt-4 text-[30px] sm:text-[40px] font-extrabold leading-tight tracking-tight text-[#312D63]">
-                    Everything you need to know{" "}
-                    <span className="font-[family-name:var(--font-lora)] italic font-semibold text-[#534C9F]">
-                      before enrolling.
-                    </span>
-                  </h2>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-[#312D63]/75">
-                    Still unsure which track matches your experience? Book a
-                    quick callback with our academic advisors.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => openCounselling("Academy Enrollment FAQ")}
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#312D63] px-6 py-3 text-[14px] font-bold text-white shadow-md transition-colors hover:bg-[#403A82] cursor-pointer"
-                  >
-                    <span>Book Free Counselling</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </div>
-
-                <div className="lg:col-span-7 space-y-4">
-                  {ACADEMY_FAQS.map((faq, idx) => {
-                    const isOpen = openFaqIdx === idx;
-                    return (
-                      <div
-                        key={faq.question}
-                        className={`overflow-hidden rounded-[22px] border bg-white transition-all duration-200 ${
-                          isOpen
-                            ? "border-[#534C9F] shadow-[0_14px_34px_rgba(83,76,159,0.14)]"
-                            : "border-[#E7E4F6] hover:border-[#534C9F]/45"
-                        }`}
-                      >
-                        <button
-                          type="button"
-                          aria-expanded={isOpen}
-                          onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                          className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
-                        >
-                          <h3 className="text-[16px] sm:text-[17.5px] font-bold text-[#312D63]">
-                            {faq.question}
-                          </h3>
-                          <ChevronDown
-                            className={`h-5 w-5 shrink-0 text-[#534C9F] transition-transform duration-300 ${
-                              isOpen ? "rotate-180" : ""
-                            }`}
-                          />
-                        </button>
-
-                        <AnimatePresence initial={false}>
-                          {isOpen && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.24 }}
-                              className="overflow-hidden"
-                            >
-                              <p className="border-t border-[#F1EEF9] px-6 py-4 text-[14.5px] leading-[1.68] text-[#312D63]/80">
-                                {faq.answer}
-                              </p>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              <FAQSection
+                id="faq"
+                className="!py-0"
+                items={ACADEMY_FAQS}
+                description="Still unsure which track matches your experience? Book a quick callback with our academic advisors."
+                action={{
+                  label: "Book Free Counselling",
+                  onClick: () => openCounselling("Academy Enrollment FAQ"),
+                  icon: <ArrowRight className="h-4 w-4" />,
+                }}
+              />
             </div>
           </section>
         </div>

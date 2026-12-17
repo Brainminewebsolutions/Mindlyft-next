@@ -104,6 +104,7 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
       items: [
         "We do not ask you for Personal Information unless it is truly needed — for example, when registering for Content on the Platform — and we do not share it except to comply with applicable law, develop our products and services, or protect our rights.",
         "Personal Identifiable Information: name and email address, submitted voluntarily by you. You may decline to provide this, though it may limit your access to certain services or products on the Platform.",
+        "When you submit a website enquiry or request counselling or course information, we collect the details you provide (such as your name, email, phone number, subject, and message) so our team can respond. The enquiry record may also include the form and page submitted, referring page, browser user agent, and IP address for context and abuse prevention.",
         "Non-Personal Identifiable Information: browser name, language preference, referring site, date and time of requests, operating system, and internet service provider. In the event of an app error, we may also collect Log Data (IP address, device name, OS version, app configuration, time and date of use) through third-party tools.",
         "Cookies: This Service does not use cookies directly, but the app may use third-party code and libraries that use cookies to collect information and improve their services. You may disable cookies in your browser, though some parts of the Platform may not function properly as a result.",
       ],
@@ -116,6 +117,7 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
         "To conduct KYC verification where required by applicable law or SEBI regulations.",
         "To improve the Platform and maintain safety, including preventing, detecting, and investigating fraud, misuse, or threats to our users, network, or rights.",
         "To communicate with you or market our services/products, including responding to inquiries. You may unsubscribe from future communications at any time by writing to us.",
+        "Website enquiries are stored in our access-controlled MindLyft AI admin system so authorized staff can review and respond to them. We use request metadata, including IP addresses, to limit abuse and investigate suspicious submissions.",
         "We may share information with third-party service providers who help facilitate, operate, analyse, or support the Service on our behalf — they are contractually obligated not to use it for any other purpose.",
         "We do not sell, trade, or otherwise exploit your personally identifiable information. We may share aggregated, de-identified demographic data with business partners and trusted affiliates.",
       ],
@@ -169,6 +171,7 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
       title: "Data Retention",
       items: [
         "We retain your information for as long as required to fulfil the purposes described in this Policy, including legal obligations and business compliance.",
+        "Website enquiry records are retained only as long as needed for follow-up, business records, legal obligations, and abuse prevention. Authorized administrators may delete enquiry records from the admin system, subject to those obligations.",
         "We may not be able to delete publicly shared content (such as comments or feedback), but we will anonymize your Personal Information so you can no longer be identified in association with it.",
       ],
     },

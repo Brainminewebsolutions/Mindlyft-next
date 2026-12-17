@@ -250,6 +250,11 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
                   Contact
                 </Link>
               </li>
+              <li>
+                <Link href="/blog" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
+                  AI Insights
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -1,19 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Check,
   CheckCircle2,
   Clock,
   MapPin,
-  Minus,
-  Plus,
   User,
 } from "lucide-react";
 import { FAQ_ITEMS } from "@/content/coursePageData";
+import FAQSection from "@/components/FAQSection";
 
 interface CourseBottomSectionsProps {
   selectedBatch: string;
@@ -26,8 +25,6 @@ export default function CourseBottomSections({
   onReserveBatch,
   onOpenCounselling,
 }: CourseBottomSectionsProps) {
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-
   const scrollToForm = () => {
     const el = document.getElementById("demo-form");
     el?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -382,74 +379,14 @@ export default function CourseBottomSections({
         </div>
       </section>
 
-      {/* Frequently Asked Questions */}
-      <section
-        className="py-16 sm:py-22"
+      <FAQSection
+        id="faq"
+        items={FAQ_ITEMS}
         style={{
           background:
             "radial-gradient(ellipse 75% 65% at 50% 45%, #E7E4F6 0%, #F8F7FB 50%, #FFFFFF 100%)",
         }}
-      >
-        <div className="mx-auto max-w-[1060px] px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#0F172A]">
-            Frequently Asked Questions
-          </h2>
-
-          <div className="mt-10 sm:mt-12 space-y-4">
-            {FAQ_ITEMS.map((faq, idx) => {
-              const isOpen = openFaqIdx === idx;
-              return (
-                <div
-                  key={faq.question}
-                  className={`rounded-[10px] bg-white transition-all duration-200 ${
-                    isOpen
-                      ? "border border-[#6D60E0] shadow-[0_8px_24px_rgba(109,96,224,0.08)]"
-                      : "border border-[#EDF0FA] shadow-[0_6px_18px_rgba(15,23,42,0.04)]"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 sm:px-8 sm:py-6 text-left cursor-pointer"
-                  >
-                    <h3
-                      className={`text-[18px] sm:text-[22px] font-bold leading-snug ${
-                        isOpen ? "text-[#003385]" : "text-[#0F172A]"
-                      }`}
-                    >
-                      {faq.question}
-                    </h3>
-                    <span className="shrink-0 text-[#0F172A]">
-                      {isOpen ? (
-                        <Minus className="h-5 w-5 stroke-[2.2]" />
-                      ) : (
-                        <Plus className="h-5 w-5 stroke-[2.2]" />
-                      )}
-                    </span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.22 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-6 pb-6 sm:px-8 sm:pb-7 text-[15.5px] sm:text-[16px] leading-[1.58] text-[#1E293B]">
-                          {faq.answer}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      />
     </>
   );
 }
