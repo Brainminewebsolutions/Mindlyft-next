@@ -30,21 +30,8 @@ export default function HomeEnquiryPopup() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const workshopsSection = document.getElementById("workshops");
-    if (!workshopsSection) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setIsOpen(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(workshopsSection);
-
-    return () => observer.disconnect();
+    const timer = window.setTimeout(() => setIsOpen(true), 3000);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
