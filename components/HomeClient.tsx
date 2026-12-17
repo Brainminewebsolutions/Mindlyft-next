@@ -52,8 +52,10 @@ export default function HomeClient() {
               "linear-gradient(180deg, #F8F7FB 0%, #EFEBF9 12%, #E7E4F6 36%, #EFEBF9 70%, #E7E4F6 92%, #F8F7FB 100%)",
           }}
         >
-          <CoursesSection onBookCounselling={openCounselling} />
-          <CompaniesSection />
+          <CoursesSection
+            onBookCounselling={openCounselling}
+            belowStickyContent={<CompaniesSection />}
+          />
           <TrainingHubSection />
         </div>
 

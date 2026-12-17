@@ -3,9 +3,9 @@ import AboutClient from "@/components/about/AboutClient";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "About Us | MindLyft AI — AI Education & Solutions in Pune",
+  title: "About Us & Our Journey | MindLyft AI — Pune",
   description:
-    "Discover MindLyft AI's story, vision, mission, IIT Kanpur C3iHub cybersecurity programmes, Kalam Centre partnership, and expert faculty team.",
+    "Discover MindLyft AI's story, journey, impact metrics, vision, mission, IIT Kanpur C3iHub cybersecurity faculty, leadership chaired by Mr. Srijan Pal Singh, and Akurdi Pune campus.",
   path: "/about-us",
   canonical: "/about-us",
 });

@@ -70,13 +70,31 @@ export interface MentorItem {
   image: string;
 }
 
+export interface AcademyDropdownItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  tag: string;
+}
+
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/", active: true },
-  { label: "Academy", href: "/#training-hub" },
+  { label: "Academy", href: "/academy" },
   { label: "Courses", href: "/courses" },
   { label: "Blogs", href: "/#workshops" },
   { label: "Resources", href: "/#experience" },
   { label: "About Us", href: "/about-us" },
+];
+
+export const ACADEMY_DROPDOWN_ITEMS: AcademyDropdownItem[] = [
+  {
+    id: "iit-programs",
+    title: "IIT Programs",
+    subtitle: "C3iHub, IIT Kanpur Joint Cyber Security Certification",
+    href: "/iit-kanpur-cyber-security-course",
+    tag: "IIT Kanpur",
+  },
 ];
 
 export const HERO_SLIDES: HeroSlide[] = [

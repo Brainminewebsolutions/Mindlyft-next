@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { NAV_ITEMS } from "@/content/homepageData";
+import { ACADEMY_DROPDOWN_ITEMS, NAV_ITEMS } from "@/content/homepageData";
 import { COURSE_DROPDOWN_ITEMS } from "@/content/coursesRegistry";
 
 interface NavbarProps {
@@ -24,21 +24,34 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
     label: string;
   } | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [academyOpen, setAcademyOpen] = useState(false);
+  const [mobileAcademyOpen, setMobileAcademyOpen] = useState(false);
   const [coursesOpen, setCoursesOpen] = useState(false);
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
+  const academyDropdownRef = useRef<HTMLDivElement>(null);
+  const academyCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const academyHoverOpenedAtRef = useRef<number>(0);
   const coursesDropdownRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const coursesHoverOpenedAtRef = useRef<number>(0);
 
   const isCourseSubpage = Boolean(
     pathname && pathname.startsWith("/courses/") && pathname !== "/courses"
   );
   const isHomeTop = pathname === "/" && !pastHero;
+  const isContactActive = Boolean(pathname?.startsWith("/contact"));
 
   const routeActiveLabel = pathname?.startsWith("/about-us")
     ? "About Us"
-    : pathname?.startsWith("/courses")
-      ? "Courses"
-      : "Home";
+    : pathname?.startsWith("/academy") ||
+        pathname?.startsWith("/iit-kanpur-cyber-security-course")
+      ? "Academy"
+      : pathname?.startsWith("/courses") ||
+          pathname?.startsWith("/course-categories")
+        ? "Courses"
+        : pathname?.startsWith("/contact")
+          ? "Contact"
+          : "Home";
 
   const activeLabel =
     anchorOverride && anchorOverride.path === pathname
@@ -74,9 +87,18 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
       ) {
         setCoursesOpen(false);
       }
+      if (
+        academyDropdownRef.current &&
+        !academyDropdownRef.current.contains(e.target as Node)
+      ) {
+        setAcademyOpen(false);
+      }
     };
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setCoursesOpen(false);
+      if (e.key === "Escape") {
+        setCoursesOpen(false);
+        setAcademyOpen(false);
+      }
     };
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleEscape);
@@ -84,16 +106,30 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleEscape);
       if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+      if (academyCloseTimerRef.current) clearTimeout(academyCloseTimerRef.current);
     };
   }, []);
 
+  const openAcademyMenu = () => {
+    if (academyCloseTimerRef.current) clearTimeout(academyCloseTimerRef.current);
+    academyHoverOpenedAtRef.current = Date.now();
+    setCoursesOpen(false);
+    setAcademyOpen(true);
+  };
+
+  const scheduleCloseAcademyMenu = () => {
+    academyCloseTimerRef.current = setTimeout(() => setAcademyOpen(false), 180);
+  };
+
   const openCoursesMenu = () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    coursesHoverOpenedAtRef.current = Date.now();
+    setAcademyOpen(false);
     setCoursesOpen(true);
   };
 
   const scheduleCloseCoursesMenu = () => {
-    closeTimerRef.current = setTimeout(() => setCoursesOpen(false), 140);
+    closeTimerRef.current = setTimeout(() => setCoursesOpen(false), 180);
   };
 
   const handleLinkClick = (
@@ -124,11 +160,12 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
     setAnchorOverride(null);
   };
 
-  const shouldHideHeader = hideOnScroll && !mobileOpen && !coursesOpen;
+  const shouldHideHeader =
+    hideOnScroll && !mobileOpen && !coursesOpen && !academyOpen;
 
   return (
     <motion.header
-      initial={{ y: -16, opacity: 0 }}
+      initial={false}
       animate={{
         y: shouldHideHeader ? "-105%" : 0,
         opacity: shouldHideHeader ? 0 : 1,
@@ -174,6 +211,180 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
           {NAV_ITEMS.map((item) => {
             const isActive = activeLabel === item.label;
 
+            if (item.label === "Academy") {
+              return (
+                <div
+                  key={item.label}
+                  ref={academyDropdownRef}
+                  className="relative"
+                  onMouseEnter={openAcademyMenu}
+                  onMouseLeave={scheduleCloseAcademyMenu}
+                >
+                  <div className="relative inline-flex items-center gap-0.5 py-1">
+                    <Link
+                      href="/academy"
+                      onClick={() => {
+                        setAnchorOverride(null);
+                        setAcademyOpen(false);
+                      }}
+                      className={`text-[17px] xl:text-[18.5px] transition-colors ${
+                        isHomeTop
+                          ? isActive
+                            ? "font-semibold text-white"
+                            : "font-normal text-[#E7E4F6]/90 hover:text-white"
+                          : isActive
+                            ? "font-semibold text-[#312D63]"
+                            : "font-normal text-[#312D63]/80 hover:text-[#534C9F]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label="Toggle Academy submenu"
+                      aria-expanded={academyOpen}
+                      aria-haspopup="menu"
+                      onClick={() => {
+                        if (
+                          academyOpen &&
+                          Date.now() - academyHoverOpenedAtRef.current < 400
+                        ) {
+                          return;
+                        }
+                        setAcademyOpen((prev) => !prev);
+                      }}
+                      className={`inline-flex items-center justify-center rounded p-0.5 transition-colors cursor-pointer ${
+                        isHomeTop
+                          ? isActive
+                            ? "text-white"
+                            : "text-[#E7E4F6]/90 hover:text-white"
+                          : isActive
+                            ? "text-[#312D63]"
+                            : "text-[#312D63]/80 hover:text-[#534C9F]"
+                      }`}
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          academyOpen
+                            ? isHomeTop
+                              ? "rotate-180 text-sky-300"
+                              : "rotate-180 text-[#534C9F]"
+                            : ""
+                        }`}
+                      />
+                    </button>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-underline"
+                        className={`absolute bottom-0 left-0 right-0 h-[2px] rounded-full ${
+                          isHomeTop
+                            ? "bg-gradient-to-r from-violet-400 to-sky-400"
+                            : "bg-[#534C9F]"
+                        }`}
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                  </div>
+
+                  <AnimatePresence>
+                    {academyOpen && (
+                      <motion.div
+                        role="menu"
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: "easeOut" }}
+                        className="absolute left-0 top-full pt-3 z-50"
+                      >
+                        <div
+                          className={`w-[330px] rounded-[16px] border p-2 backdrop-blur-xl ${
+                            isHomeTop
+                              ? "border-white/15 bg-[#0A102A]/95 shadow-[0_22px_56px_rgba(3,6,22,0.85)]"
+                              : "border-[#E7E4F6] bg-white shadow-[0_20px_50px_rgba(49,45,99,0.16)]"
+                          }`}
+                        >
+                        <Link
+                          href="/academy"
+                          role="menuitem"
+                          onClick={() => setAcademyOpen(false)}
+                          className={`flex items-center justify-between rounded-[10px] px-3.5 py-2.5 text-[15px] font-bold transition-colors ${
+                            isHomeTop
+                              ? "text-white hover:bg-white/[0.08]"
+                              : pathname === "/academy"
+                                ? "bg-[#E7E4F6]/65 text-[#312D63]"
+                                : "text-[#312D63] hover:bg-[#F8F7FB]"
+                          }`}
+                        >
+                          <span>MindLyft Academy</span>
+                          <span
+                            className={`text-[11.5px] font-medium ${
+                              isHomeTop ? "text-violet-300" : "text-[#534C9F]"
+                            }`}
+                          >
+                            Overview
+                          </span>
+                        </Link>
+
+                        <div
+                          className={`my-1.5 h-[1px] ${
+                            isHomeTop ? "bg-white/10" : "bg-[#E7E4F6]"
+                          }`}
+                        />
+
+                        <div className="space-y-1">
+                          {ACADEMY_DROPDOWN_ITEMS.map((entry) => {
+                            const isEntryActive = pathname === entry.href;
+                            return (
+                              <Link
+                                key={entry.id}
+                                href={entry.href}
+                                role="menuitem"
+                                onClick={() => setAcademyOpen(false)}
+                                className={`block rounded-[10px] px-3.5 py-2.5 transition-colors ${
+                                  isHomeTop
+                                    ? isEntryActive
+                                      ? "bg-white/12 text-sky-300"
+                                      : "text-slate-200 hover:bg-white/[0.08] hover:text-white"
+                                    : isEntryActive
+                                      ? "bg-[#E7E4F6]/65 text-[#403A82]"
+                                      : "text-[#312D63]/90 hover:bg-[#F8F7FB] hover:text-[#534C9F]"
+                                }`}
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-[14px] font-semibold leading-snug">
+                                    {entry.title}
+                                  </span>
+                                  <span
+                                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
+                                      isHomeTop
+                                        ? "bg-white/10 text-sky-200"
+                                        : "bg-[#EFEBF9] text-[#534C9F]"
+                                    }`}
+                                  >
+                                    {entry.tag}
+                                  </span>
+                                </div>
+                                <p
+                                  className={`mt-0.5 text-[11.5px] leading-snug ${
+                                    isHomeTop
+                                      ? "text-slate-400"
+                                      : "text-[#312D63]/65"
+                                  }`}
+                                >
+                                  {entry.subtitle}
+                                </p>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            }
+
             if (item.label === "Courses") {
               return (
                 <div
@@ -187,7 +398,15 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
                     type="button"
                     aria-expanded={coursesOpen}
                     aria-haspopup="menu"
-                    onClick={() => setCoursesOpen((prev) => !prev)}
+                    onClick={() => {
+                      if (
+                        coursesOpen &&
+                        Date.now() - coursesHoverOpenedAtRef.current < 400
+                      ) {
+                        return;
+                      }
+                      setCoursesOpen((prev) => !prev);
+                    }}
                     className={`relative inline-flex items-center gap-1 text-[17px] xl:text-[18.5px] transition-colors py-1 cursor-pointer ${
                       isHomeTop
                         ? isActive
@@ -350,20 +569,18 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
 
         {/* Right Contact Us CTA + Mobile Menu Button */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
+          <Link
+            href="/contact"
+            onClick={() => {
+              setAnchorOverride(null);
               setMobileOpen(false);
-              document.getElementById("contact")?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              });
             }}
             className={`group inline-flex h-[40px] sm:h-[46px] items-center gap-2 sm:gap-3 whitespace-nowrap rounded-[10px] pl-3.5 pr-1.5 sm:pl-5 sm:pr-2 text-[14px] sm:text-[16px] font-medium text-white shadow-sm transition-all duration-200 hover:shadow-md cursor-pointer ${
               isHomeTop
                 ? "bg-white/[0.08] hover:bg-white/[0.16] border border-white/25 hover:border-sky-400/55 backdrop-blur-md"
-                : "bg-[#312D63] hover:bg-[#403A82]"
+                : isContactActive
+                  ? "bg-[#534C9F] ring-2 ring-[#534C9F]/30"
+                  : "bg-[#312D63] hover:bg-[#403A82]"
             }`}
           >
             <span>Contact Us</span>
@@ -376,7 +593,7 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
             >
               <ArrowUpRight className="h-[15px] w-[15px] sm:h-[18px] sm:w-[18px] stroke-[2.2] transition-transform duration-200 group-hover:translate-x-[1.5px] group-hover:-translate-y-[1.5px]" />
             </span>
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -409,6 +626,104 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
           >
             <div className="flex flex-col space-y-1 px-6 py-4">
               {NAV_ITEMS.map((item) => {
+                if (item.label === "Academy") {
+                  return (
+                    <div key={item.label} className="rounded-lg">
+                      <div
+                        className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base transition-colors ${
+                          isHomeTop
+                            ? activeLabel === item.label
+                              ? "bg-white/[0.12] font-semibold text-white"
+                              : "text-slate-200 hover:bg-white/[0.08]"
+                            : activeLabel === item.label
+                              ? "bg-[#E7E4F6] font-semibold text-[#312D63]"
+                              : "text-[#312D63]/85 hover:bg-[#E7E4F6]/50"
+                        }`}
+                      >
+                        <Link
+                          href="/academy"
+                          onClick={() => setMobileOpen(false)}
+                          className="flex-1"
+                        >
+                          Academy
+                        </Link>
+                        <button
+                          type="button"
+                          aria-label="Toggle Academy submenu"
+                          aria-expanded={mobileAcademyOpen}
+                          onClick={() => setMobileAcademyOpen((v) => !v)}
+                          className="p-1"
+                        >
+                          <ChevronDown
+                            className={`h-4 w-4 transition-transform duration-200 ${
+                              mobileAcademyOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                      </div>
+
+                      <AnimatePresence initial={false}>
+                        {mobileAcademyOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="overflow-hidden pl-3"
+                          >
+                            <div
+                              className={`my-1 space-y-1 border-l-2 pl-3 ${
+                                isHomeTop ? "border-white/15" : "border-[#E7E4F6]"
+                              }`}
+                            >
+                              <Link
+                                href="/academy"
+                                onClick={() => setMobileOpen(false)}
+                                className={`block rounded-lg px-3 py-2 text-[14.5px] font-semibold ${
+                                  isHomeTop
+                                    ? "text-white hover:bg-white/[0.08]"
+                                    : pathname === "/academy"
+                                      ? "bg-[#E7E4F6] text-[#312D63]"
+                                      : "text-[#312D63] hover:bg-[#E7E4F6]/50"
+                                }`}
+                              >
+                                MindLyft Academy
+                              </Link>
+                              {ACADEMY_DROPDOWN_ITEMS.map((entry) => (
+                                <Link
+                                  key={entry.id}
+                                  href={entry.href}
+                                  onClick={() => setMobileOpen(false)}
+                                  className={`flex items-center justify-between rounded-lg px-3 py-2 text-[14px] leading-snug ${
+                                    isHomeTop
+                                      ? pathname === entry.href
+                                        ? "bg-white/12 font-medium text-sky-300"
+                                        : "text-slate-200 hover:bg-white/[0.08]"
+                                      : pathname === entry.href
+                                        ? "bg-[#E7E4F6] font-medium text-[#403A82]"
+                                        : "text-[#312D63]/85 hover:bg-[#E7E4F6]/50"
+                                  }`}
+                                >
+                                  <span>{entry.title}</span>
+                                  <span
+                                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                      isHomeTop
+                                        ? "bg-white/10 text-sky-200"
+                                        : "bg-[#EFEBF9] text-[#534C9F]"
+                                    }`}
+                                  >
+                                    {entry.tag}
+                                  </span>
+                                </Link>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
+
                 if (item.label === "Courses") {
                   return (
                     <div key={item.label} className="rounded-lg">
@@ -526,6 +841,22 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
                   </Link>
                 );
               })}
+
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className={`rounded-lg px-3 py-2.5 text-base transition-colors ${
+                  isHomeTop
+                    ? isContactActive
+                      ? "bg-white/[0.12] font-semibold text-white"
+                      : "text-slate-200 hover:bg-white/[0.08]"
+                    : isContactActive
+                      ? "bg-[#E7E4F6] font-semibold text-[#312D63]"
+                      : "text-[#312D63]/85 hover:bg-[#E7E4F6]/50"
+                }`}
+              >
+                Contact
+              </Link>
             </div>
           </motion.div>
         )}

@@ -221,24 +221,34 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/academy" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
+                  Academy
+                </Link>
+              </li>
+              <li>
                 <Link href="/courses" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
                   Courses
                 </Link>
               </li>
               <li>
-                <Link href="/#workshops" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
-                  Blog
+                <Link href="/iit-kanpur-cyber-security-course" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
+                  IIT Programs
                 </Link>
               </li>
               <li>
-                <Link href="/#training-hub" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
-                  Newsletter
+                <Link href="/ai-it-solutions" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
+                  AI &amp; IT Solutions
                 </Link>
               </li>
               <li>
-                <a href="#contact" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
+                <Link href="/innovation" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
+                  Innovation
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
                   Contact
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -250,29 +260,29 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
             </h3>
             <ul className="mt-5 space-y-2.5 text-[18px] text-white/90">
               <li>
-                <a href="#contact" className="hover:text-[#99C0FF] transition-colors">
+                <Link href="/terms" className="hover:text-[#99C0FF] transition-colors">
                   Terms of Service
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#contact" className="hover:text-[#99C0FF] transition-colors">
+                <Link href="/privacy" className="hover:text-[#99C0FF] transition-colors">
                   Privacy Policy
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#contact" className="hover:text-[#99C0FF] transition-colors">
+                <Link href="/terms#refunds" className="hover:text-[#99C0FF] transition-colors">
                   Refund Policy
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#contact" className="hover:text-[#99C0FF] transition-colors">
+                <Link href="/terms#ip" className="hover:text-[#99C0FF] transition-colors">
                   Intellectual Property
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#contact" className="hover:text-[#99C0FF] transition-colors">
+                <Link href="/terms#contact" className="hover:text-[#99C0FF] transition-colors">
                   Legal Contact
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

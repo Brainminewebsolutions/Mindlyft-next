@@ -14,6 +14,7 @@ import { COURSES } from "@/content/homepageData";
 
 interface CoursesSectionProps {
   onBookCounselling: (courseTitle?: string) => void;
+  belowStickyContent?: React.ReactNode;
 }
 
 const CARD_HEIGHT = 366;
@@ -22,14 +23,16 @@ const STEP_STRIDE = CARD_HEIGHT + CARD_GAP;
 const DOT_POSITIONS = [3.3, 19.3, 35.3, 51.4, 67.4, 83.2];
 
 // Stepped plateau keyframes: hold cleanly on each full-size card, then glide smoothly to the next
+// Reach step 06 by 0.76 so smaller laptop viewports complete all 6 cards before sticky unsticks
 const SCROLL_INPUT = [
-  0.0, 0.1, 0.18, 0.28, 0.36, 0.46, 0.54, 0.64, 0.72, 0.82, 0.9, 1.0,
+  0.0, 0.08, 0.15, 0.23, 0.3, 0.38, 0.45, 0.53, 0.6, 0.68, 0.76, 1.0,
 ];
 const SCROLL_STEP_OUTPUT = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5];
-const REST_PROGRESS_AT_STEP = [0.05, 0.23, 0.41, 0.59, 0.77, 0.95];
+const REST_PROGRESS_AT_STEP = [0.04, 0.19, 0.34, 0.49, 0.64, 0.81];
 
 export default function CoursesSection({
   onBookCounselling,
+  belowStickyContent,
 }: CoursesSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [mobilePaused, setMobilePaused] = useState(false);
@@ -88,7 +91,7 @@ export default function CoursesSection({
   );
 
   useMotionValueEvent(smoothStep, "change", (latest) => {
-    // Only sync scroll-driven stepping on md+ where the 460vh sticky runway is active
+    // Only sync scroll-driven stepping on md+ where the sticky runway is active
     if (typeof window === "undefined" || window.innerWidth < 768) return;
     const rounded = Math.min(
       COURSES.length - 1,
@@ -226,9 +229,9 @@ export default function CoursesSection({
         </motion.div>
       </div>
 
-      {/* Sticky Runway starts AT the 01-06 number line (heading scrolls away above) */}
-      <div ref={runwayRef} className="relative mt-4 md:mt-5 md:h-[460vh]">
-        <div className="md:sticky md:top-[74px] md:pt-4 md:pb-6">
+      {/* Sticky Runway starts AT the 01-06 number line and keeps the next section visible below */}
+      <div ref={runwayRef} className="relative mt-4 md:mt-5 md:h-[380vh]">
+        <div className="md:sticky md:top-[74px] md:pt-3 md:pb-2">
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-0 py-1">
             {/* 01 - 06 Interactive Progress Timeline */}
             <div className="relative mx-auto w-full max-w-[1440px]">
@@ -310,7 +313,7 @@ export default function CoursesSection({
             </div>
 
             {/* Full-Size Single-Card Window (366px exact height — ZERO half-cut overhanging card!) */}
-            <div className="mx-auto mt-4 max-w-[964px] px-2 sm:px-4 lg:px-0">
+            <div className="mx-auto mt-3 md:mt-4 max-w-[964px] px-2 sm:px-4 lg:px-0">
               <div className="hidden md:block relative h-[366px] overflow-hidden rounded-[22px] shadow-[0_18px_40px_rgba(49,45,99,0.2)]">
                 <motion.div
                   style={{ y: trackY }}
@@ -331,16 +334,16 @@ export default function CoursesSection({
                       }}
                     >
                       {/* Left Content — Original Card Size & Typography */}
-                      <div className="flex w-[48.5%] flex-col justify-between px-9 py-9 text-white">
+                      <div className="flex w-[48.5%] flex-col justify-between px-6 py-7 lg:px-9 lg:py-9 text-white">
                         <div>
-                          <h3 className="text-[20px] font-bold leading-[1.34] text-white">
+                          <h3 className="text-[19px] lg:text-[20px] font-bold leading-[1.34] text-white">
                             {course.title}
                           </h3>
-                          <p className="mt-3.5 text-[15.5px] leading-[1.46] text-[#E7E4F6]/90">
+                          <p className="mt-3 lg:mt-3.5 text-[14.5px] lg:text-[15.5px] leading-[1.46] text-[#E7E4F6]/90">
                             {course.description}
                           </p>
 
-                          <ul className="mt-5 space-y-2 text-[15px] text-[#F8F7FB]/90">
+                          <ul className="mt-4 lg:mt-5 space-y-2 text-[14px] lg:text-[15px] text-[#F8F7FB]/90">
                             <li className="flex items-center gap-2.5">
                               <Calendar className="h-4 w-4 text-[#E7E4F6]/75 shrink-0" />
                               <span>{course.date}</span>
@@ -377,6 +380,7 @@ export default function CoursesSection({
                           alt={course.imageAlt}
                           fill
                           loading="eager"
+                          draggable={false}
                           className="object-cover object-center transition-transform duration-700 hover:scale-105"
                         />
                       </div>
@@ -415,7 +419,8 @@ export default function CoursesSection({
                       src={COURSES[activeIndex].image}
                       alt={COURSES[activeIndex].imageAlt}
                       fill
-                      className="object-cover"
+                      draggable={false}
+                      className="object-cover pointer-events-none"
                     />
                   </div>
                   <div className="p-6">
@@ -456,6 +461,8 @@ export default function CoursesSection({
               </div>
             </div>
           </div>
+
+          {belowStickyContent}
         </div>
       </div>
     </section>

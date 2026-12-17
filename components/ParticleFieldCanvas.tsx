@@ -38,8 +38,19 @@ const AMBIENT_COLORS = ["#E2E8F0", "#C4B5FD", "#8B5CF6", "#60A5FA", "#38BDF8"];
  * violet-to-azure brain emblem, featuring mouse spotlight excitation,
  * synaptic constellation pulses, and tilted orbital telemetry rings.
  */
-export default function ParticleFieldCanvas() {
+interface ParticleFieldCanvasProps {
+  pulseKey?: number;
+}
+
+export default function ParticleFieldCanvas({
+  pulseKey = 0,
+}: ParticleFieldCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pulseImpulseRef = useRef(0);
+
+  useEffect(() => {
+    pulseImpulseRef.current = 1;
+  }, [pulseKey]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -193,6 +204,9 @@ export default function ParticleFieldCanvas() {
     const draw = (now: number) => {
       const elapsed = prefersReducedMotion ? 0 : (now - startTime) * 0.001;
 
+      pulseImpulseRef.current *= 0.94;
+      const impulse = pulseImpulseRef.current;
+
       pointer.x += (pointer.targetX - pointer.x) * 0.06;
       pointer.y += (pointer.targetY - pointer.y) * 0.06;
 
@@ -201,7 +215,8 @@ export default function ParticleFieldCanvas() {
       const isWide = width >= 1024;
       const cx = width * (isWide ? 0.72 : 0.5) + pointer.x * 18;
       const cy = height * 0.5 + pointer.y * 14;
-      const baseRadius = Math.min(width * 0.38, height * 0.44, 330);
+      const baseRadius =
+        Math.min(width * 0.4, height * 0.48, 370) * (1 + impulse * 0.045);
 
       // Dual-tone cosmic neural core aura (violet left -> cyan right)
       const halo = ctx.createRadialGradient(
