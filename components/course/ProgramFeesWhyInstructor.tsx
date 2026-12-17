@@ -9,6 +9,7 @@ import {
   Clock,
 } from "lucide-react";
 import type { CourseProgramData } from "@/content/programsData";
+import { MENTORS } from "@/content/homepageData";
 import styles from "@/components/course/CourseMotion.module.css";
 import FAQSection from "@/components/FAQSection";
 
@@ -57,6 +58,19 @@ export default function ProgramFeesWhyInstructor({
   const hasPlusGst = program.feeDetails.some((d) =>
     d.value.includes("+ GST")
   );
+  const instructorName = program.instructor?.name ?? "";
+  const instructorPhoto = MENTORS.find(
+    (mentor) =>
+      mentor.name.replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "").toLowerCase() ===
+      instructorName
+        .replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "")
+        .replace(/,?\s*phd$/i, "")
+        .trim()
+        .toLowerCase()
+  )?.image;
+  const feeDetails = program.feeDetails.filter(
+    (row) => !row.label.toLowerCase().includes("instructor")
+  );
 
   return (
     <>
@@ -81,7 +95,7 @@ export default function ProgramFeesWhyInstructor({
               className="lg:col-span-7 rounded-[22px] border border-[#E7EBFF] bg-[#F8FAFF] p-6 sm:p-8 shadow-sm"
             >
               <div className="divide-y divide-[#E2E8F0]">
-                {program.feeDetails.map((row) => (
+                {feeDetails.map((row) => (
                   <div
                     key={row.label}
                     className="grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-4 items-baseline py-4 first:pt-0 last:pb-0 text-left rounded-lg px-2 -mx-2 transition-colors hover:bg-white/80"
@@ -290,11 +304,7 @@ export default function ProgramFeesWhyInstructor({
                       <button
                         type="button"
                         onClick={scrollToForm}
-                        className="rounded-[12px] px-6 py-3 text-[16px] font-semibold text-white shadow-[0_10px_22px_rgba(79,70,229,0.26)] transition hover:brightness-105 cursor-pointer"
-                        style={{
-                          background:
-                            "linear-gradient(90deg, #9855FF 0%, #4E78FF 52%, #006BFF 100%)",
-                        }}
+                        className="cta-gradient rounded-[12px] px-6 py-3 text-[16px] font-semibold shadow-[0_10px_22px_rgba(79,70,229,0.26)] transition hover:brightness-105 cursor-pointer"
                       >
                         {program.primaryCtaLabel}
                       </button>
@@ -317,7 +327,7 @@ export default function ProgramFeesWhyInstructor({
                 <div className="lg:col-span-6 relative pb-5 lg:pb-0 group">
                   <div className="relative h-[280px] sm:h-[360px] w-full overflow-hidden rounded-[20px] shadow-md">
                     <Image
-                      src="/images/course-instructor.jpg"
+                      src={instructorPhoto ?? "/images/course-instructor.jpg"}
                       alt={`${program.instructor.name} teaching at MindLyft AI`}
                       fill
                       loading="eager"
@@ -448,11 +458,7 @@ export default function ProgramFeesWhyInstructor({
                     <button
                       type="button"
                       onClick={() => onReserveBatch(batch.name)}
-                      className="inline-flex items-center gap-2 rounded-[10px] px-5 py-2.5 text-[15.5px] font-medium text-white shadow-sm transition hover:brightness-105 cursor-pointer"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, #3B82F6 0%, #7C5CFA 100%)",
-                      }}
+                      className="cta-gradient inline-flex items-center gap-2 rounded-[10px] px-5 py-2.5 text-[15.5px] font-medium shadow-sm transition hover:brightness-105 cursor-pointer"
                     >
                       <span>Reserve Seat</span>
                       <ArrowRight className="h-4 w-4" />

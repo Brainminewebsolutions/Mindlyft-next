@@ -539,7 +539,7 @@ export default function WorkshopsMainClient() {
                       href="https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20free%20AI%20workshop%20opens."
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center rounded-full bg-[#534C9F] px-7 py-3.5 text-[15px] font-bold text-[#F8F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7E4F6] hover:text-[#312D63]"
+                      className="cta-gradient inline-flex items-center rounded-full px-7 py-3.5 text-[15px] font-bold transition-all duration-200 hover:-translate-y-0.5"
                     >
                       Notify Me On WhatsApp
                     </a>
@@ -548,7 +548,7 @@ export default function WorkshopsMainClient() {
                       onClick={() =>
                         actions.openCounselling("Notify me about next AI workshop")
                       }
-                      className="inline-flex items-center rounded-full bg-[#312D63] px-7 py-3.5 text-[15px] font-bold text-[#F8F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#534C9F]"
+                      className="cta-gradient inline-flex items-center rounded-full px-7 py-3.5 text-[15px] font-bold transition-all duration-200 hover:-translate-y-0.5"
                     >
                       Notify Me By Enquiry
                     </button>

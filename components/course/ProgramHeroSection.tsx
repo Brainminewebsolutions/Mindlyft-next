@@ -102,6 +102,19 @@ export default function ProgramHeroSection({
         ]
       : []),
   ];
+  const visibleHeroMetrics = heroMetrics.filter(
+    (metric) =>
+      metric.value.trim().toLowerCase() !== "english" &&
+      metric.label.trim().toLowerCase() !== "classroom instruction"
+  );
+  const heroMetricColumns =
+    visibleHeroMetrics.length >= 4
+      ? "sm:grid-cols-4"
+      : visibleHeroMetrics.length === 3
+        ? "sm:grid-cols-3"
+        : visibleHeroMetrics.length === 2
+          ? "sm:grid-cols-2"
+          : "sm:grid-cols-1";
 
   const navTabs = useMemo(
     () => [
@@ -204,8 +217,10 @@ export default function ProgramHeroSection({
                 </h1>
 
                 {/* Clean 4-column inline divider metrics */}
-                <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-y-4 sm:gap-y-0 sm:divide-x sm:divide-slate-300/80 border-b border-slate-200/70 pb-5">
-                  {heroMetrics.map((m, idx) => (
+                <div
+                  className={`mt-6 grid grid-cols-2 ${heroMetricColumns} gap-y-4 sm:gap-y-0 sm:divide-x sm:divide-slate-300/80 border-b border-slate-200/70 pb-5`}
+                >
+                  {visibleHeroMetrics.map((m, idx) => (
                     <motion.div
                       key={m.value + m.label}
                       initial={{ opacity: 0, y: 10 }}
@@ -259,11 +274,7 @@ export default function ProgramHeroSection({
                     whileHover={{ y: -2, scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={focusDemoForm}
-                    className="whitespace-nowrap rounded-[12px] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(79,70,229,0.28)] transition-all duration-200 hover:brightness-105 hover:shadow-[0_14px_30px_rgba(83,76,159,0.4)] cursor-pointer"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, #A155FF 0%, #5075FF 55%, #006CFF 100%)",
-                    }}
+                    className="cta-gradient whitespace-nowrap rounded-[12px] px-5 py-3 text-[15px] font-semibold shadow-[0_10px_24px_rgba(79,70,229,0.28)] transition-all duration-200 hover:brightness-105 hover:shadow-[0_14px_30px_rgba(83,76,159,0.4)] cursor-pointer"
                   >
                     {program.primaryCtaLabel}
                   </motion.button>

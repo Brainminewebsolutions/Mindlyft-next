@@ -104,6 +104,16 @@
     transform: rotate(180deg);
   }
 
+  .cta-gradient {
+    background-image: linear-gradient(90deg, #534c9f 0%, #403a82 100%) !important;
+    border-color: transparent !important;
+    color: #f8f7fb !important;
+  }
+
+  .cta-gradient:hover {
+    filter: brightness(1.1);
+  }
+
   .hero-gradient-text {
     background-size: 200% auto;
     animation: hero-gradient-shift 7s ease-in-out infinite;

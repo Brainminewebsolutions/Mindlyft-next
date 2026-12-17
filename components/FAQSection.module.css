@@ -145,7 +145,7 @@
   gap: 10px;
   border: 0;
   border-radius: 999px;
-  background: #534c9f;
+  background: linear-gradient(90deg, #534c9f 0%, #403a82 100%);
   padding: 0 28px;
   color: #ffffff;
   font: 700 15px/1.4 var(--font-poppins), "Poppins", Arial, sans-serif;
@@ -159,7 +159,7 @@
 
 .action:hover {
   translate: 0 -2px;
-  background: #403a82;
+  filter: brightness(1.1);
   box-shadow: 0 12px 24px rgb(83 76 159 / 22%);
 }
 

@@ -149,11 +149,7 @@ export default function AiItSolutionsClient() {
                   <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
                     <Link
                       href="/contact"
-                      className="inline-flex h-[48px] items-center gap-2 rounded-full px-7 text-[14.5px] font-bold text-white shadow-[0_12px_28px_rgba(83,76,159,0.5)] transition-all hover:brightness-110"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
-                      }}
+                      className="cta-gradient inline-flex h-[48px] items-center gap-2 rounded-full px-7 text-[14.5px] font-bold shadow-[0_12px_28px_rgba(83,76,159,0.5)] transition-all hover:brightness-110"
                     >
                       <span>Discuss a Solution</span>
                       <ArrowRight className="h-4 w-4" />

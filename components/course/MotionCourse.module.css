@@ -156,15 +156,15 @@
 }
 
 .btnSolid {
-  background: #534c9f;
-  border-color: #534c9f;
+  background: linear-gradient(90deg, #534c9f 0%, #403a82 100%);
+  border-color: transparent;
   color: #ffffff;
 }
 
 .dark .btnSolid {
-  background: #f8f7fb;
-  border-color: #f8f7fb;
-  color: #312d63;
+  background: linear-gradient(90deg, #534c9f 0%, #403a82 100%);
+  border-color: transparent;
+  color: #ffffff;
 }
 
 .btn::after {
@@ -873,9 +873,9 @@
 }
 
 .price .btnSolid {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #312d63;
+  background: linear-gradient(90deg, #534c9f 0%, #403a82 100%);
+  border-color: transparent;
+  color: #ffffff;
 }
 
 .why {

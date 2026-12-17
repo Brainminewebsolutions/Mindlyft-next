@@ -7,7 +7,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowRight, Award, BookOpen, Briefcase, Calendar, Cpu } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import FAQSection from "@/components/FAQSection";
+import CompaniesSection from "@/components/CompaniesSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import CourseHeroBackdrop from "@/components/course/CourseHeroBackdrop";
+import { MENTORS } from "@/content/homepageData";
 import type { CourseProgramData } from "@/content/programsData";
 import styles from "@/components/course/MotionCourse.module.css";
 import { submitLead } from "@/lib/submit-lead";
@@ -711,8 +714,37 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
     d.value.includes("+ GST")
   );
   const feeDetailCount = program.feeDetails.filter(
-    (d) => d.label.toLowerCase() !== "fees"
+    (d) =>
+      d.label.trim().toLowerCase() !== "fees" &&
+      !d.label.toLowerCase().includes("instructor")
   );
+  const visibleProgramStats = program.stats.filter(
+    (stat) =>
+      !["english", "classroom instruction"].some(
+        (value) =>
+          stat.value.trim().toLowerCase() === value ||
+          stat.label.trim().toLowerCase() === value
+      )
+  );
+  const statsGridColumns =
+    visibleProgramStats.length >= 4
+      ? "lg:grid-cols-4"
+      : visibleProgramStats.length === 3
+        ? "lg:grid-cols-3"
+        : visibleProgramStats.length === 2
+          ? "lg:grid-cols-2"
+          : "lg:grid-cols-1";
+  const instructorPhoto = program.instructor
+    ? MENTORS.find(
+        (mentor) =>
+          mentor.name.replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "").toLowerCase() ===
+          program.instructor!.name
+            .replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "")
+            .replace(/,?\s*phd$/i, "")
+            .trim()
+            .toLowerCase()
+      )?.image
+    : undefined;
 
   const toolsRow1 = techItems.slice(0, Math.ceil(techItems.length / 2));
   const toolsRow2 = techItems.slice(Math.ceil(techItems.length / 2));
@@ -778,7 +810,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                   <div className="js-hero-btns mt-8 flex flex-wrap lg:flex-nowrap items-center gap-2.5">
                     <a
                       href="#enquire"
-                      className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-[14px] font-bold text-[#121033] shadow-[0_14px_34px_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7E4F6]"
+                      className="cta-gradient inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[14px] font-bold shadow-[0_14px_34px_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5"
                     >
                       <Calendar className="h-4 w-4 text-[#534C9F]" />
                       {program.primaryCtaLabel}
@@ -894,8 +926,10 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
               </div>
 
               {/* 4 Animated Counter Stats */}
-              <div className="js-stats mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4">
-                {program.stats.map((st) => {
+              <div
+                className={`js-stats mt-7 grid grid-cols-2 gap-4 ${statsGridColumns}`}
+              >
+                {visibleProgramStats.map((st) => {
                   const hasGst = /\+\s*GST/i.test(st.value);
                   const baseValue = hasGst
                     ? st.value.replace(/\s*\+\s*GST/i, "").trim()
@@ -1058,15 +1092,13 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                 </div>
               </div>
 
-              <div className={`${styles.wrap} ${styles.split23}`}>
-                <div className={styles.stick}>
-                  <header className={styles.hd}>
-                    <SplitHeading
-                      text={`${program.outcomesHeading ?? "What You Will Be Able To"} ${program.outcomesHighlight ?? "Build And Deploy."}`}
-                    />
-                    {program.outcomesSubtext && <p>{program.outcomesSubtext}</p>}
-                  </header>
-                </div>
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading
+                    text={`${program.outcomesHeading ?? "What You Will Be Able To"} ${program.outcomesHighlight ?? "Build And Deploy."}`}
+                  />
+                  {program.outcomesSubtext && <p>{program.outcomesSubtext}</p>}
+                </header>
                 <ul className={`${styles.outs} js-stag js-outs`}>
                   {program.outcomes!.map((item) => (
                     <li
@@ -1171,6 +1203,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                       {program.syllabusModules!.map((m, idx) => (
                         <details
                           key={m.id}
+                          name="course-syllabus"
                           className={`${styles.mod} ${styles.glow} js-glow js-mod-item`}
                           open={idx === 0}
                         >
@@ -1412,7 +1445,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                 >
                   <div className="relative h-[220px] w-[220px] shrink-0 overflow-hidden rounded-[22px] border-2 border-[#E7E4F6] shadow-md mx-auto">
                     <Image
-                      src="/images/course-instructor.jpg"
+                      src={instructorPhoto ?? "/images/course-instructor.jpg"}
                       alt={program.instructor!.name}
                       fill
                       loading="eager"
@@ -1568,6 +1601,9 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
             </div>
           </section>
 
+          <TestimonialsSection />
+          <CompaniesSection />
+
           {/* FAQ */}
           {hasFaqs && (
             <FAQSection
@@ -1581,7 +1617,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           {/* FINAL DARK CTA */}
           <section
             data-spy-as={hasFaqs ? "faq" : "fees"}
-            className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] !py-14 text-white sm:!py-16"
+            className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] !py-10 text-white sm:!py-12"
           >
             <CourseHeroBackdrop />
 
@@ -1594,7 +1630,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
               className="pointer-events-none absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-sky-500/15 blur-[110px]"
             />
 
-            <div className="relative z-10 mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
+            <div className="relative z-10 mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-8 lg:grid-cols-[1.08fr_0.92fr]">
               <div>
                 <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[12.5px] font-bold uppercase tracking-[0.12em] text-sky-300">
                   <span className="h-2 w-2 rounded-full bg-sky-400" />
@@ -1614,10 +1650,10 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                   book a free live demo.
                 </p>
 
-                <div className="mt-8 flex flex-wrap lg:flex-nowrap items-center gap-2.5">
+                <div className="mt-6 flex flex-wrap lg:flex-nowrap items-center gap-2.5">
                   <a
                     href="#enquire"
-                    className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-[14px] font-bold text-[#121033] shadow-[0_14px_34px_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7E4F6]"
+                    className="cta-gradient inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[14px] font-bold shadow-[0_14px_34px_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <Calendar className="h-4 w-4 text-[#534C9F]" />
                     Book A Free Demo

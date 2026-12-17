@@ -107,8 +107,11 @@ export default function ProgramCurriculumAndTech({
   const groupOne = modules.slice(0, splitIdx);
   const groupTwo = modules.slice(splitIdx);
 
-  const [openOne, setOpenOne] = useState<string | null>(groupOne[0]?.id ?? null);
-  const [openTwo, setOpenTwo] = useState<string | null>(groupTwo[0]?.id ?? null);
+  const [openModuleId, setOpenModuleId] = useState<string | null>(
+    modules[0]?.id ?? null
+  );
+  const toggleModule = (id: string) =>
+    setOpenModuleId((current) => (current === id ? null : id));
 
   if (modules.length === 0 && techStack.length === 0) {
     return null;
@@ -172,10 +175,8 @@ export default function ProgramCurriculumAndTech({
               >
                 <SyllabusAccordionGroup
                   modules={groupOne}
-                  openId={openOne}
-                  onToggle={(id) =>
-                    setOpenOne((prev) => (prev === id ? null : id))
-                  }
+                  openId={openModuleId}
+                  onToggle={toggleModule}
                 />
               </motion.div>
             </div>
@@ -192,10 +193,8 @@ export default function ProgramCurriculumAndTech({
                 >
                   <SyllabusAccordionGroup
                     modules={groupTwo}
-                    openId={openTwo}
-                    onToggle={(id) =>
-                      setOpenTwo((prev) => (prev === id ? null : id))
-                    }
+                    openId={openModuleId}
+                    onToggle={toggleModule}
                   />
                 </motion.div>
 

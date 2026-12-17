@@ -291,7 +291,7 @@ export default function HeroSection({
               <button
                 type="button"
                 onClick={onBookCounselling}
-                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-7 py-3.5 sm:px-8 sm:py-4 text-[15px] sm:text-[16px] font-semibold text-[#080C24] shadow-[0_14px_34px_rgba(6,10,30,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50 active:translate-y-0 cursor-pointer"
+                className="cta-gradient group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-7 py-3.5 sm:px-8 sm:py-4 text-[15px] sm:text-[16px] font-semibold shadow-[0_14px_34px_rgba(6,10,30,0.45)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               >
                 <Calendar className="h-[18px] w-[18px] stroke-[2.2] text-[#4F46E5] transition-transform duration-300 group-hover:scale-110" />
                 <span>Book a Free Counselling</span>

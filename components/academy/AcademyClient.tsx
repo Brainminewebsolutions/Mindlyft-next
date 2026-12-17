@@ -267,11 +267,7 @@ export default function AcademyClient() {
                   <motion.div whileHover={{ y: -2, scale: 1.02 }} whileTap={{ scale: 0.97 }}>
                     <Link
                       href={ACADEMY_HERO.primaryCta.href}
-                      className="inline-flex h-[50px] items-center justify-center gap-2 rounded-full px-8 text-[15px] font-semibold text-white shadow-[0_14px_34px_rgba(83,76,159,0.5)] transition-all hover:brightness-110"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
-                      }}
+                      className="cta-gradient inline-flex h-[50px] items-center justify-center gap-2 rounded-full px-8 text-[15px] font-semibold shadow-[0_14px_34px_rgba(83,76,159,0.5)] transition-all hover:brightness-110"
                     >
                       <span>{ACADEMY_HERO.primaryCta.label}</span>
                       <ArrowRight className="h-4 w-4" />
@@ -291,7 +287,7 @@ export default function AcademyClient() {
                   <button
                     type="button"
                     onClick={() => openCounselling("MindLyft AI Academy")}
-                    className="inline-flex h-[50px] items-center gap-1.5 rounded-full border border-sky-300/25 bg-sky-400/10 px-5 text-[14px] font-semibold text-sky-200 hover:bg-sky-400/20 hover:text-white transition-colors cursor-pointer"
+                    className="cta-gradient inline-flex h-[50px] items-center gap-1.5 rounded-full px-5 text-[14px] font-semibold transition-colors cursor-pointer"
                   >
                     <span>Quick Callback</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -1068,7 +1064,7 @@ export default function AcademyClient() {
                       <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
                         <Link
                           href={ACADEMY_CTA.ctaHref}
-                          className="inline-flex h-[50px] items-center justify-center gap-2 rounded-full bg-white px-7 text-[15px] font-bold text-[#312D63] shadow-lg transition-all hover:bg-[#E7E4F6] hover:-translate-y-0.5"
+                          className="cta-gradient inline-flex h-[50px] items-center justify-center gap-2 rounded-full px-7 text-[15px] font-bold shadow-lg transition-all hover:-translate-y-0.5"
                         >
                           <span>{ACADEMY_CTA.ctaLabel}</span>
                           <ArrowRight className="h-4 w-4" />

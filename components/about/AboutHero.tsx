@@ -202,11 +202,7 @@ export default function AboutHero({ onBookCounselling }: AboutHeroProps) {
               <button
                 type="button"
                 onClick={onBookCounselling}
-                className="group inline-flex h-[44px] sm:h-[46px] items-center justify-center gap-2 rounded-full px-5 sm:px-6 text-[13.5px] sm:text-[14px] font-semibold text-white shadow-[0_14px_32px_rgba(83,76,159,0.42)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 cursor-pointer"
-                style={{
-                  background:
-                    "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
-                }}
+                className="cta-gradient group inline-flex h-[44px] sm:h-[46px] items-center justify-center gap-2 rounded-full px-5 sm:px-6 text-[13.5px] sm:text-[14px] font-semibold shadow-[0_14px_32px_rgba(83,76,159,0.42)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 cursor-pointer"
               >
                 <Calendar className="h-4 w-4 text-sky-200 transition-transform duration-300 group-hover:scale-110" />
                 <span>Book a Free Counselling</span>

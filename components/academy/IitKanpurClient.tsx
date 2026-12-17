@@ -275,11 +275,7 @@ export default function IitKanpurClient() {
                   <div className="mt-7 flex flex-wrap items-center gap-3.5 sm:gap-4">
                     <Link
                       href={IIT_HERO.ctaHref}
-                      className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold text-white shadow-[0_12px_28px_rgba(83,76,159,0.5)] transition-all hover:brightness-110 hover:-translate-y-0.5"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
-                      }}
+                      className="cta-gradient inline-flex h-[48px] items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold shadow-[0_12px_28px_rgba(83,76,159,0.5)] transition-all hover:-translate-y-0.5"
                     >
                       <CalendarCheck className="h-4 w-4 text-sky-200" />
                       <span>{IIT_HERO.ctaLabel}</span>
@@ -1192,7 +1188,7 @@ export default function IitKanpurClient() {
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Link
                     href={IIT_COUNSELLING_CTA.ctaHref}
-                    className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-white px-6 text-[14.5px] font-bold text-[#312D63] shadow-lg transition-all hover:bg-[#E7E4F6]"
+                    className="cta-gradient inline-flex h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[14.5px] font-bold shadow-lg transition-all"
                   >
                     <CalendarCheck className="h-4 w-4 text-[#534C9F]" />
                     <span>{IIT_COUNSELLING_CTA.ctaLabel}</span>

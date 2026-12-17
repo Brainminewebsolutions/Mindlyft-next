@@ -301,8 +301,8 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: "Generative and Agentic AI",
     description:
       "An introduction to generative AI tools and techniques, focusing on productivity, creativity, and practical workplace applications.",
-    dateTime: "2026-11-20 6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    dateTime: "16 Jan 2027, 6:00 PM",
+    instructor: "Dr. Pallavi Bangare · AI, ML & Security",
     image: "/images/workshop-1.jpg",
   },
   {
@@ -310,8 +310,8 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: "Data Analytics with AI",
     description:
       "Discover how AI-assisted SQL, automated dashboards, and predictive storytelling turn complex business datasets into clear executive decisions.",
-    dateTime: "2026-11-22 6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    dateTime: "16 Jan 2027, 6:00 PM",
+    instructor: "Dipak Ghule · Data Analytics & BI",
     image: "/images/workshop-2.jpg",
   },
   {
@@ -319,8 +319,8 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: "Python Using AI",
     description:
       "Learn Python programming essentials accelerated by AI coding workflows, automation scripts, and real-world API integrations.",
-    dateTime: "2026-11-24 6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    dateTime: "16 Jan 2027, 6:00 PM",
+    instructor: "Mahesh Panhale · AI Systems & Engineering",
     image: "/images/workshop-3.jpg",
   },
   {
@@ -328,8 +328,8 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: "Data Science with Machine Learning",
     description:
       "Build, train, and evaluate end-to-end supervised and unsupervised machine learning models using live industry case studies.",
-    dateTime: "2026-11-26 6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    dateTime: "16 Jan 2027, 6:00 PM",
+    instructor: "Dr. Pallavi Bangare · AI & Machine Learning",
     image: "/images/workshop-4.jpg",
   },
   {
@@ -337,8 +337,8 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: "Prompt Engineering",
     description:
       "Master structured prompting, chain-of-thought reasoning, and reusable prompt templates for reliable enterprise LLM outputs.",
-    dateTime: "2026-11-28 6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    dateTime: "16 Jan 2027, 6:00 PM",
+    instructor: "Vishal Dahibhate · Applied AI & Automation",
     image: "/images/workshop-5.jpg",
   },
   {
@@ -346,8 +346,8 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: "Data Science Career Accelerator",
     description:
       "Prepare your AI portfolio, system design case studies, and technical interview strategy with hiring leaders in Pune.",
-    dateTime: "2026-11-30 6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    dateTime: "16 Jan 2027, 6:00 PM",
+    instructor: "Dipak Ghule · Data Analytics & BI",
     image: "/images/workshop-6.jpg",
   },
   {
@@ -355,8 +355,8 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: "Smart AI Systems using LLM + RAG",
     description:
       "Architect retrieval-augmented generation pipelines with vector databases, hybrid search, and grounded enterprise citations.",
-    dateTime: "2026-12-02 6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    dateTime: "16 Jan 2027, 6:00 PM",
+    instructor: "Mahesh Panhale · AI Systems & Engineering",
     image: "/images/workshop-7.jpg",
   },
   {
@@ -364,8 +364,8 @@ export const WORKSHOPS: WorkshopItem[] = [
     title: "Next-Gen AI: Neural Networks & Applications",
     description:
       "Explore modern deep neural network architectures, vision-language models, and real-time edge inference applications.",
-    dateTime: "2026-12-04 6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    dateTime: "16 Jan 2027, 6:00 PM",
+    instructor: "Dr. Pallavi Bangare · AI & Machine Learning",
     image: "/images/workshop-8.jpg",
   },
 ];
@@ -373,68 +373,23 @@ export const WORKSHOPS: WorkshopItem[] = [
 export const LAB_SLIDES: LabSlide[] = [
   {
     id: "exp-1",
-    title: "MindLyft AI Campus & Learning Space",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM.jpg",
+    title: "MindLyft AI Classroom",
+    image: "/images/IMG_3550.JPG.webp",
   },
   {
     id: "exp-2",
-    title: "Kalam Lab — Collaborative AI Engineering",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (2).jpg",
+    title: "Kalam Lab",
+    image: "/images/IMG_3560.JPG.webp",
   },
   {
     id: "exp-3",
-    title: "Interactive Classroom Session",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (3).jpg",
+    title: "MindLyft AI Reception",
+    image: "/images/IMG_3594.JPG.webp",
   },
   {
     id: "exp-4",
-    title: "Hands-On AI Workshop",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (4).jpg",
-  },
-  {
-    id: "exp-5",
-    title: "Live Mentor Guidance",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (5).jpg",
-  },
-  {
-    id: "exp-6",
-    title: "In-Person Technical Training",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (6).jpg",
-  },
-  {
-    id: "exp-7",
-    title: "Collaborative Student Team Lab",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (7).jpg",
-  },
-  {
-    id: "exp-8",
-    title: "Immersive AI & VR Innovation",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (8).jpg",
-  },
-  {
-    id: "exp-9",
-    title: "Applied Technology Lab",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (9).jpg",
-  },
-  {
-    id: "exp-10",
-    title: "Simulation & Hands-On Practice",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (10).jpg",
-  },
-  {
-    id: "exp-11",
-    title: "MindLyft AI Seminar & Discussion",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (11).jpg",
-  },
-  {
-    id: "exp-12",
-    title: "Cybersecurity War Room & Training",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (12).jpg",
-  },
-  {
-    id: "exp-13",
-    title: "Akurdi Center Cohort Session",
-    image: "/images/WhatsApp Image 2026-12-14 at 3.17.09 PM (13).jpg",
+    title: "MindLyft AI Campus",
+    image: "/images/IMG_3541.JPG.jpeg",
   },
 ];
 

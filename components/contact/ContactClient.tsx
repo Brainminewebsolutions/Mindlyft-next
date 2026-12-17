@@ -767,11 +767,7 @@ export default function ContactClient() {
                         <button
                           type="submit"
                           disabled={submitting}
-                          className="flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-[16px] font-bold text-white shadow-[0_12px_28px_rgba(83,76,159,0.34)] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
-                          style={{
-                            background:
-                              "linear-gradient(90deg, #534C9F 0%, #403A82 60%, #312D63 100%)",
-                          }}
+                          className="cta-gradient flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-[16px] font-bold shadow-[0_12px_28px_rgba(83,76,159,0.34)] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
                         >
                           {submitting ? (
                             <>

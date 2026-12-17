@@ -207,6 +207,9 @@ export default function TrainingHubSection() {
             </motion.div>
           ))}
         </div>
+        <p className="mt-4 text-center text-[18px] font-extrabold tracking-[0.12em] text-[#534C9F] sm:text-[22px]">
+          MindLyft AI
+        </p>
       </div>
     </section>
   );

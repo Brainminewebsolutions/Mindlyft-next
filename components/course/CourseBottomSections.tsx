@@ -54,11 +54,7 @@ export default function CourseBottomSections({
                   <button
                     type="button"
                     onClick={scrollToForm}
-                    className="rounded-[12px] px-6 py-3.5 text-[18px] font-semibold text-white shadow-[0_10px_22px_rgba(83,76,159,0.28)] transition hover:brightness-105 cursor-pointer"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
-                    }}
+                    className="cta-gradient rounded-[12px] px-6 py-3.5 text-[18px] font-semibold shadow-[0_10px_22px_rgba(83,76,159,0.28)] transition hover:brightness-105 cursor-pointer"
                   >
                     Enroll Now
                   </button>
@@ -83,7 +79,7 @@ export default function CourseBottomSections({
               <div className="lg:col-span-6 relative pb-5 lg:pb-0">
                 <div className="relative h-[270px] sm:h-[340px] w-full overflow-hidden rounded-[20px] shadow-md">
                   <Image
-                    src="/images/course-instructor.jpg"
+                    src="/images/Pallavi Bangare.jpeg"
                     alt="Dr. Pallavi Bangare PhD teaching AI and Python"
                     fill
                     loading="eager"
@@ -346,11 +342,7 @@ export default function CourseBottomSections({
                 <button
                   type="button"
                   onClick={scrollToForm}
-                  className="sm:col-span-4 flex min-h-[255px] flex-col justify-between rounded-[16px] p-6 text-left text-white shadow-[0_12px_28px_rgba(49,45,99,0.25)] transition hover:brightness-105 cursor-pointer"
-                  style={{
-                    background:
-                      "linear-gradient(155deg, #534C9F 0%, #403A82 55%, #312D63 100%)",
-                  }}
+                  className="cta-gradient sm:col-span-4 flex min-h-[255px] flex-col justify-between rounded-[16px] p-6 text-left text-white shadow-[0_12px_28px_rgba(49,45,99,0.25)] transition hover:brightness-105 cursor-pointer"
                 >
                   <div className="text-[24px] sm:text-[26px] font-bold leading-[1.2]">
                     Book a free Demo

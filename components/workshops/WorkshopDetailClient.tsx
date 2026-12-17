@@ -19,11 +19,11 @@ import {
   MapPin,
   Sparkles,
   Tag,
-  User,
   Wifi,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import WorkshopNetworkCanvas from "@/components/workshops/WorkshopNetworkCanvas";
+import { MENTORS } from "@/content/homepageData";
 import styles from "@/components/workshops/Workshops.module.css";
 import {
   WORKSHOPS_LIST,
@@ -228,7 +228,7 @@ export default function WorkshopDetailClient({
 
   const dateParts = workshop.date.split(" ");
   const ticketDay = dateParts[0] ?? "28";
-  const ticketMonthYear = dateParts.slice(1).join(" ").toUpperCase() || "MAR 2026";
+  const ticketMonthYear = dateParts.slice(1).join(" ").toUpperCase() || "JAN 2027";
 
   const marqueeRow1 = [...workshop.marqueeItems, ...workshop.marqueeItems];
   const marqueeRow2 = [
@@ -239,6 +239,13 @@ export default function WorkshopDetailClient({
   const relatedWorkshops = workshop.relatedSlugs
     .map((slug) => WORKSHOPS_LIST.find((w) => w.slug === slug))
     .filter((w): w is NonNullable<typeof w> => Boolean(w));
+  const instructorPhoto = MENTORS.find(
+    (mentor) =>
+      mentor.name.replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "").toLowerCase() ===
+      workshop.instructor
+        .replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "")
+        .toLowerCase()
+  )?.image;
 
   return (
     <SiteLayout>
@@ -280,22 +287,6 @@ export default function WorkshopDetailClient({
                   Back To Workshops
                 </Link>
 
-                <div className="mb-3.5 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[12.5px] font-medium text-slate-200 backdrop-blur-md">
-                    <span className="h-2 w-2 rounded-full bg-sky-400" />
-                    Completed · {workshop.date}
-                  </span>
-                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[12.5px] font-medium text-slate-200">
-                    {workshop.fee}
-                  </span>
-                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[12.5px] font-medium text-slate-200">
-                    {workshop.mode}
-                  </span>
-                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[12.5px] font-medium text-slate-200">
-                    {workshop.durationHours} hrs
-                  </span>
-                </div>
-
                 <h1 className="text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[40px] lg:text-[46px] xl:text-[52px]">
                   {workshop.heroTitleStart}
                   <span className="mt-1 block bg-gradient-to-r from-[#C4B5FD] via-[#A78BFA] to-[#60A5FA] bg-clip-text text-transparent">
@@ -312,7 +303,7 @@ export default function WorkshopDetailClient({
                     href={workshop.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15.5px] font-bold text-[#121033] shadow-[0_14px_34px_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E7E4F6]"
+                    className="cta-gradient inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[15.5px] font-bold shadow-[0_14px_34px_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <Calendar className="h-4 w-4 text-[#534C9F]" />
                     Ask About The Next Date
@@ -326,21 +317,6 @@ export default function WorkshopDetailClient({
                   </a>
                 </div>
 
-                <div className="mt-8 flex items-center gap-4">
-                  <span
-                    className={`grid h-[54px] w-[54px] shrink-0 place-items-center rounded-full text-[17px] font-extrabold text-[#121033] ${styles.avatarRing}`}
-                  >
-                    {workshop.instructorInitials}
-                  </span>
-                  <div>
-                    <strong className="block text-[18px] font-extrabold text-white">
-                      {workshop.instructor}
-                    </strong>
-                    <span className="text-[14px] text-slate-300">
-                      Instructor · MindLyft AI
-                    </span>
-                  </div>
-                </div>
               </div>
 
               {/* Clean Full-Color Glassmorphic 3D Tilt Card + Floating Prompt Terminal */}
@@ -363,7 +339,7 @@ export default function WorkshopDetailClient({
                     <div className="absolute inset-0 bg-gradient-to-t from-[#09081B]/90 via-[#09081B]/20 to-transparent" />
                     <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#09081B]/70 px-3.5 py-1 text-[11.5px] font-bold tracking-wider text-white backdrop-blur-md">
                       <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-                      {workshop.category} · {workshop.mode.toUpperCase()}
+                      {workshop.category}
                     </span>
                   </div>
 
@@ -446,14 +422,14 @@ export default function WorkshopDetailClient({
             </div>
           </section>
 
-          {/* 4-Card Stats Strip */}
+          {/* Workshop Stats Strip */}
           <div className="mx-auto max-w-[1180px] px-6 pt-4 pb-6">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.55 }}
-              className="grid grid-cols-2 gap-4 lg:grid-cols-4"
+              className="grid grid-cols-1 gap-4 sm:grid-cols-3"
             >
               {[
                 {
@@ -461,16 +437,8 @@ export default function WorkshopDetailClient({
                   label: "Hours, hands-on",
                 },
                 {
-                  val: (
-                    <>
-                      ₹<AnimatedStatNumber target={0} />
-                    </>
-                  ),
-                  label: "Fee. Free session",
-                },
-                {
-                  val: <AnimatedStatNumber target={1} />,
-                  label: "Expert instructor",
+                  val: <AnimatedStatNumber target={15} />,
+                  label: "Expert instructors",
                 },
                 { val: "Pune", label: "Akurdi campus" },
               ].map((stat) => (
@@ -525,7 +493,7 @@ export default function WorkshopDetailClient({
 
                 <div className="p-8 sm:p-10">
                   <span className="inline-block rounded-full bg-[#E7E4F6] px-3.5 py-1 text-[12px] font-extrabold tracking-[0.06em] text-[#312D63]">
-                    SESSION COMPLETED
+                    UPCOMING SESSION
                   </span>
                   <h3 className="mt-3 mb-3 text-[32px] font-extrabold leading-tight sm:text-[46px]">
                     {workshop.title}
@@ -571,9 +539,6 @@ export default function WorkshopDetailClient({
                         "repeating-linear-gradient(90deg,#E7E4F6 0 2px,transparent 2px 5px,#E7E4F6 5px 6px,transparent 6px 10px,#E7E4F6 10px 13px,transparent 13px 16px)",
                     }}
                   />
-                  <div className="font-mono text-[12px] opacity-75">
-                    By {workshop.instructor}
-                  </div>
                 </div>
               </motion.div>
 
@@ -667,11 +632,6 @@ export default function WorkshopDetailClient({
                 </div>
 
                 {[
-                  {
-                    icon: User,
-                    label: "Instructor",
-                    value: workshop.instructor,
-                  },
                   { icon: Tag, label: "Category", value: workshop.category },
                 ].map((tile) => {
                   const Icon = tile.icon;
@@ -818,11 +778,22 @@ export default function WorkshopDetailClient({
                 Your instructor
               </p>
               <div className="grid grid-cols-1 items-center gap-8 rounded-[34px] bg-[#E7E4F6] p-8 sm:p-11 md:grid-cols-[auto_1fr]">
-                <span
-                  className={`grid h-[140px] w-[140px] shrink-0 place-items-center rounded-full text-[46px] font-extrabold text-[#312D63] sm:h-[170px] sm:w-[170px] sm:text-[54px] ${styles.avatarRing}`}
-                >
-                  {workshop.instructorInitials}
-                </span>
+                <div className="relative h-[140px] w-[140px] shrink-0 overflow-hidden rounded-full border-4 border-white shadow-lg sm:h-[170px] sm:w-[170px]">
+                  {instructorPhoto ? (
+                    <Image
+                      src={instructorPhoto}
+                      alt={workshop.instructor}
+                      fill
+                      className="object-cover object-top"
+                    />
+                  ) : (
+                    <span
+                      className={`grid h-full w-full place-items-center text-[46px] font-extrabold text-[#312D63] sm:text-[54px] ${styles.avatarRing}`}
+                    >
+                      {workshop.instructorInitials}
+                    </span>
+                  )}
+                </div>
                 <div>
                   <h3 className="mb-3 text-[28px] font-extrabold leading-tight sm:text-[42px]">
                     {workshop.instructor}
@@ -837,7 +808,7 @@ export default function WorkshopDetailClient({
                         "Smart AI Systems using LLM + RAG Workshop"
                       )
                     }
-                    className="inline-flex items-center gap-2 rounded-full bg-[#312D63] px-7 py-3.5 text-[15px] font-bold text-[#F8F7FB] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#534C9F]"
+                    className="cta-gradient inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-bold transition-all duration-200 hover:-translate-y-0.5"
                   >
                     Ask About Next Session
                     <ArrowRight className="h-4 w-4" />
@@ -963,13 +934,13 @@ export default function WorkshopDetailClient({
             }`}
           >
             <span className="hidden text-[14.5px] font-semibold sm:inline">
-              {workshop.title} · Completed
+              {workshop.title} - Upcoming session
             </span>
             <a
               href={workshop.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-[#534C9F] px-5 py-2 text-[14px] font-bold text-white transition hover:bg-[#E7E4F6] hover:text-[#312D63]"
+              className="cta-gradient rounded-full px-5 py-2 text-[14px] font-bold transition"
             >
               Ask About Next Date
             </a>

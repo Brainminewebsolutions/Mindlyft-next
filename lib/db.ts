@@ -1,10 +1,9 @@
 import "server-only";
 import mysql, { type Pool, type PoolConnection, type ResultSetHeader, type RowDataPacket } from "mysql2/promise";
 
-// MySQL / MariaDB connection (Hostinger). Credentials come from environment
-// variables only (.env.local locally, the hosting panel in production):
-//   DB_HOST (default "localhost"), DB_PORT (default 3306),
-//   DB_NAME, DB_USER, DB_PASSWORD
+// MySQL / MariaDB credentials come from environment variables only.
+// Hostinger may provide DATABASE_URL; otherwise use DB_HOST, DB_PORT,
+// DB_NAME, DB_USER, and DB_PASSWORD.
 //
 // DATETIME columns are stored in UTC. They are read back as plain strings
 // (dateStrings) and converted with toIso() so there is no timezone guessing.
@@ -20,14 +19,10 @@ function required(name: string): string {
 }
 
 function createPool(): Pool {
-  return mysql.createPool({
-    host: process.env.DB_HOST || "localhost",
-    port: Number(process.env.DB_PORT) || 3306,
-    database: required("DB_NAME"),
-    user: required("DB_USER"),
-    password: required("DB_PASSWORD"),
+  const databaseUrl = process.env.DATABASE_URL;
+  const poolOptions = {
     charset: "utf8mb4",
-    timezone: "Z",
+    timezone: "Z" as const,
     dateStrings: true,
     waitForConnections: true,
     connectionLimit: Number(process.env.DB_POOL_SIZE) || 5,
@@ -35,6 +30,32 @@ function createPool(): Pool {
     connectTimeout: 10_000,
     enableKeepAlive: true,
     keepAliveInitialDelay: 10_000,
+  };
+
+  if (databaseUrl) {
+    const url = new URL(databaseUrl);
+    const database = decodeURIComponent(url.pathname.replace(/^\/+/, ""));
+    if (!["mysql:", "mariadb:"].includes(url.protocol) || !url.hostname || !url.username || !database) {
+      throw new Error("DATABASE_URL must be a MySQL URL containing a host, username, and database name.");
+    }
+
+    return mysql.createPool({
+      ...poolOptions,
+      host: url.hostname,
+      port: Number(url.port) || 3306,
+      database,
+      user: decodeURIComponent(url.username),
+      password: decodeURIComponent(url.password),
+    });
+  }
+
+  return mysql.createPool({
+    ...poolOptions,
+    host: process.env.DB_HOST || "localhost",
+    port: Number(process.env.DB_PORT) || 3306,
+    database: required("DB_NAME"),
+    user: required("DB_USER"),
+    password: required("DB_PASSWORD"),
   });
 }
 

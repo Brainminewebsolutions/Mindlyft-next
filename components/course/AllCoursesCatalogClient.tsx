@@ -479,11 +479,7 @@ export default function AllCoursesCatalogClient() {
 
                       <Link
                         href={`/courses/${course.slug}`}
-                        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[12px] px-5 py-3 text-[15px] font-semibold text-white shadow-sm transition hover:brightness-105"
-                        style={{
-                          background:
-                            "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
-                        }}
+                        className="cta-gradient mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[12px] px-5 py-3 text-[15px] font-semibold shadow-sm transition hover:brightness-105"
                       >
                         <span>View Course</span>
                         <ArrowRight className="h-4 w-4" />

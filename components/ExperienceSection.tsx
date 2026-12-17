@@ -291,6 +291,10 @@ export default function ExperienceSection() {
                   {!isCenter && (
                     <div className="absolute inset-0 bg-[#171436]/45 transition-opacity hover:bg-[#171436]/25" />
                   )}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09081B]/80 via-transparent to-transparent" />
+                  <span className="pointer-events-none absolute bottom-4 left-4 rounded-full border border-white/25 bg-[#09081B]/65 px-3.5 py-1.5 text-[12px] font-bold text-white backdrop-blur-sm sm:bottom-5 sm:left-5 sm:text-[14px]">
+                    {slide.title}
+                  </span>
                 </motion.div>
               );
             })}

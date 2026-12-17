@@ -6,6 +6,7 @@ import {
   motion,
   useInView,
   useMotionValueEvent,
+  useSpring,
   useScroll,
   useTransform,
 } from "framer-motion";
@@ -75,10 +76,15 @@ export default function CoursesSection({
     { clamp: true }
   );
 
-  const trackY = useTransform(smoothStep, (val) => -val * STEP_STRIDE);
+  const animatedStep = useSpring(smoothStep, {
+    stiffness: 150,
+    damping: 30,
+    mass: 0.6,
+  });
+  const trackY = useTransform(animatedStep, (val) => -val * STEP_STRIDE);
 
   const progressWidth = useTransform(
-    smoothStep,
+    animatedStep,
     [0, 1, 2, 3, 4, 5],
     [
       `${DOT_POSITIONS[1]}%`,
@@ -90,7 +96,7 @@ export default function CoursesSection({
     ]
   );
 
-  useMotionValueEvent(smoothStep, "change", (latest) => {
+  useMotionValueEvent(animatedStep, "change", (latest) => {
     // Only sync scroll-driven stepping on md+ where the sticky runway is active
     if (typeof window === "undefined" || window.innerWidth < 768) return;
     const rounded = Math.min(
@@ -197,11 +203,7 @@ export default function CoursesSection({
               whileHover={{ y: -2, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => onBookCounselling()}
-              className="h-[48px] min-w-[192px] rounded-[8px] px-6 text-[14px] font-semibold text-white shadow-[0_10px_24px_rgba(83,76,159,0.28)] transition-all hover:brightness-110 cursor-pointer"
-              style={{
-                background:
-                  "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
-              }}
+              className="cta-gradient h-[48px] min-w-[192px] rounded-[8px] px-6 text-[14px] font-semibold shadow-[0_10px_24px_rgba(83,76,159,0.28)] transition-all hover:brightness-110 cursor-pointer"
             >
               Book Free Counselling
             </motion.button>
@@ -366,7 +368,7 @@ export default function CoursesSection({
                               e.stopPropagation();
                               onBookCounselling(course.title);
                             }}
-                            className="inline-flex h-[34px] items-center justify-center rounded-[6px] border border-[#E7E4F6]/45 bg-[#534C9F]/40 px-4 text-[10.5px] font-medium text-white transition-colors hover:bg-[#534C9F] cursor-pointer"
+                            className="cta-gradient inline-flex h-[34px] items-center justify-center rounded-[6px] border border-[#E7E4F6]/45 px-4 text-[10.5px] font-medium transition-colors cursor-pointer"
                           >
                             Book a Free Counselling
                           </button>
@@ -452,7 +454,7 @@ export default function CoursesSection({
                       onClick={() =>
                         onBookCounselling(COURSES[activeIndex].title)
                       }
-                      className="mt-5 rounded-[6px] border border-[#E7E4F6]/45 bg-[#534C9F]/45 px-4 py-2 text-xs font-medium text-white hover:bg-[#534C9F]"
+                      className="cta-gradient mt-5 rounded-[6px] border border-[#E7E4F6]/45 px-4 py-2 text-xs font-medium"
                     >
                       Book a Free Counselling
                     </button>
