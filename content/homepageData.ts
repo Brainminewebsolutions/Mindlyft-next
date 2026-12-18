@@ -85,6 +85,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Blogs", href: "/blog" },
   { label: "Workshops", href: "/ai-workshops" },
   { label: "About Us", href: "/about-us" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const ACADEMY_DROPDOWN_ITEMS: AcademyDropdownItem[] = [

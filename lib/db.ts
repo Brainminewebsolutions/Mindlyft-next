@@ -49,13 +49,20 @@ function createPool(): Pool {
     });
   }
 
+  const password = process.env.DB_PASSWORD;
+  if (password === undefined) {
+    throw new Error(
+      "Missing environment variable DB_PASSWORD. Set it to an empty value if your local MySQL account has no password."
+    );
+  }
+
   return mysql.createPool({
     ...poolOptions,
     host: process.env.DB_HOST || "localhost",
     port: Number(process.env.DB_PORT) || 3306,
     database: required("DB_NAME"),
     user: required("DB_USER"),
-    password: required("DB_PASSWORD"),
+    password,
   });
 }
 

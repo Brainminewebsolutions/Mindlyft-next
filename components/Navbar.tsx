@@ -31,9 +31,10 @@ const WORKSHOP_DROPDOWN_ITEMS = WORKSHOP_DROPDOWN_SLUGS.map((slug) => {
 
 interface NavbarProps {
   onOpenSignIn?: () => void;
+  accountMenu?: React.ReactNode;
 }
 
-export default function Navbar({ onOpenSignIn }: NavbarProps) {
+export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
   void onOpenSignIn;
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -64,9 +65,10 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
     pathname && pathname.startsWith("/courses/") && pathname !== "/courses"
   );
   const isHomeTop = pathname === "/" && !pastHero;
-  const isContactActive = Boolean(pathname?.startsWith("/contact"));
 
-  const routeActiveLabel = pathname?.startsWith("/blog")
+  const routeActiveLabel = pathname?.startsWith("/student")
+    ? ""
+    : pathname?.startsWith("/blog")
     ? "Blogs"
     : pathname?.startsWith("/about-us")
     ? "About Us"
@@ -865,33 +867,33 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right Contact Us CTA + Mobile Menu Button */}
+        {/* Right account action + Mobile Menu Button */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            href="/contact"
-            onClick={() => {
-              setAnchorOverride(null);
-              setMobileOpen(false);
-            }}
-            className={`group hidden min-[360px]:inline-flex h-[40px] sm:h-[46px] items-center gap-2 sm:gap-3 whitespace-nowrap rounded-[10px] pl-3.5 pr-1.5 sm:pl-5 sm:pr-2 text-[14px] sm:text-[16px] font-medium text-white shadow-sm transition-all duration-200 hover:shadow-md cursor-pointer ${
-              isHomeTop
-                ? "bg-white/[0.08] hover:bg-white/[0.16] border border-white/25 hover:border-sky-400/55 backdrop-blur-md"
-                : isContactActive
-                  ? "bg-[#534C9F] ring-2 ring-[#534C9F]/30"
-                  : "bg-[#312D63] hover:bg-[#403A82]"
-            }`}
-          >
-            <span>Contact Us</span>
-            <span
-              className={`flex h-[28px] w-[28px] sm:h-[32px] sm:w-[32px] shrink-0 items-center justify-center rounded-full transition-transform duration-200 group-hover:scale-105 ${
+          {accountMenu ?? (
+            <Link
+              href="/login"
+              onClick={() => {
+                setAnchorOverride(null);
+                setMobileOpen(false);
+              }}
+              className={`group hidden min-[360px]:inline-flex h-[40px] sm:h-[46px] items-center gap-2 sm:gap-3 whitespace-nowrap rounded-[10px] pl-3.5 pr-1.5 sm:pl-5 sm:pr-2 text-[14px] sm:text-[16px] font-medium text-white shadow-sm transition-all duration-200 hover:shadow-md cursor-pointer ${
                 isHomeTop
-                  ? "bg-white text-[#080C24]"
-                  : "bg-[#F8F7FB] text-[#312D63]"
+                  ? "bg-white/[0.08] hover:bg-white/[0.16] border border-white/25 hover:border-sky-400/55 backdrop-blur-md"
+                  : "bg-[#312D63] hover:bg-[#403A82]"
               }`}
             >
-              <ArrowUpRight className="h-[15px] w-[15px] sm:h-[18px] sm:w-[18px] stroke-[2.2] transition-transform duration-200 group-hover:translate-x-[1.5px] group-hover:-translate-y-[1.5px]" />
-            </span>
-          </Link>
+              <span>Sign In</span>
+              <span
+                className={`flex h-[28px] w-[28px] sm:h-[32px] sm:w-[32px] shrink-0 items-center justify-center rounded-full transition-transform duration-200 group-hover:scale-105 ${
+                  isHomeTop
+                    ? "bg-white text-[#080C24]"
+                    : "bg-[#F8F7FB] text-[#312D63]"
+                }`}
+              >
+                <ArrowUpRight className="h-[15px] w-[15px] sm:h-[18px] sm:w-[18px] stroke-[2.2] transition-transform duration-200 group-hover:translate-x-[1.5px] group-hover:-translate-y-[1.5px]" />
+              </span>
+            </Link>
+          )}
 
           <button
             type="button"
@@ -1141,19 +1143,15 @@ export default function Navbar({ onOpenSignIn }: NavbarProps) {
               })}
 
               <Link
-                href="/contact"
+                href={accountMenu ? "/student/courses" : "/login"}
                 onClick={() => setMobileOpen(false)}
                 className={`rounded-lg px-3 py-2.5 text-base transition-colors ${
                   isHomeTop
-                    ? isContactActive
-                      ? "bg-white/[0.12] font-semibold text-white"
-                      : "text-slate-200 hover:bg-white/[0.08]"
-                    : isContactActive
-                      ? "bg-[#E7E4F6] font-semibold text-[#312D63]"
-                      : "text-[#312D63]/85 hover:bg-[#E7E4F6]/50"
+                    ? "text-slate-200 hover:bg-white/[0.08]"
+                    : "text-[#312D63]/85 hover:bg-[#E7E4F6]/50"
                 }`}
               >
-                Contact
+                {accountMenu ? "My learning dashboard" : "Sign In"}
               </Link>
             </div>
           </motion.div>
