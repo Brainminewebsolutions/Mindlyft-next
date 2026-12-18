@@ -102,7 +102,7 @@ function ActionModalBody({
         "",
         "Campus: 2nd Floor, ABC Tiara, opposite Akurdi Railway Station Road,",
         "Pradhikaran, Nigdi, Pimpri-Chinchwad, Maharashtra 411035",
-        "Contact: info@mindlyftai.com | +91 9975670303",
+        "Contact: info@mindlyftai.com | +91 9960820303",
       ].join("\n");
       const blob = new Blob([syllabusText], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -207,7 +207,7 @@ function ActionModalBody({
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+91 99756 70303"
+                  placeholder="+91 99608 20303"
                   className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#003385] focus:ring-2 focus:ring-blue-100"
                 />
               </div>

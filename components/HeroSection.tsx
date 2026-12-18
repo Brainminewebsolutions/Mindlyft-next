@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import ParticleFieldCanvas from "@/components/ParticleFieldCanvas";
 import PartnerLogos from "@/components/PartnerLogos";
+import HeroBulletList from "@/components/HeroBulletList";
 import { HERO_SLIDES } from "@/content/homepageData";
 
 interface HeroSectionProps {
@@ -44,12 +45,6 @@ const SLIDE_META = [
     tag: "KALAM LAB",
     subBadge: "LLM & Agentic Pipelines",
     coord: "LAB 02 · PRODUCTION AI",
-  },
-  {
-    shortLabel: "War Room",
-    tag: "WAR ROOM",
-    subBadge: "Enterprise Hiring Benchmarks",
-    coord: "LAB 03 · CYBER DEFENSE",
   },
 ];
 
@@ -247,7 +242,7 @@ export default function HeroSection({
                   </span>
                 </h1>
 
-                <motion.p
+                <motion.div
                   initial={{ y: 12, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: -8, opacity: 0 }}
@@ -256,10 +251,13 @@ export default function HeroSection({
                     delay: 0.08,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="mt-3.5 sm:mt-4 max-w-[590px] mx-auto lg:mx-0 text-[15px] sm:text-[16.5px] xl:text-[18px] leading-[1.58] text-slate-300/95 font-normal"
+                  className="mx-auto max-w-[590px] lg:mx-0"
                 >
-                  {current.description}
-                </motion.p>
+                  <HeroBulletList
+                    className="mt-3.5 text-[15px] font-normal leading-[1.58] text-slate-300/95 sm:mt-4 sm:text-[16.5px] xl:text-[18px]"
+                    items={current.description}
+                  />
+                </motion.div>
               </motion.div>
             </AnimatePresence>
 
@@ -285,7 +283,10 @@ export default function HeroSection({
               </button>
             </div>
 
-            <PartnerLogos className="mt-5 justify-center sm:mt-6 lg:justify-start" />
+            <PartnerLogos
+              dark
+              className="mt-5 justify-center sm:mt-6 lg:justify-start"
+            />
           </motion.div>
 
           {/* Right Column: Full-Scale Architectural Curtain-Wipe Showcase Deck */}

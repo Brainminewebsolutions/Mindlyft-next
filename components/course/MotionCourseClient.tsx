@@ -10,6 +10,7 @@ import FAQSection from "@/components/FAQSection";
 import CompaniesSection from "@/components/CompaniesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import PartnerLogos from "@/components/PartnerLogos";
+import HeroBulletList from "@/components/HeroBulletList";
 import CourseHeroBackdrop from "@/components/course/CourseHeroBackdrop";
 import { MENTORS } from "@/content/homepageData";
 import type { CourseProgramData } from "@/content/programsData";
@@ -804,9 +805,10 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     )}
                   </h1>
 
-                  <p className="js-hero-lead mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-slate-300/95 sm:text-[16px] xl:text-[17px]">
-                    {program.description}
-                  </p>
+                  <HeroBulletList
+                    className="js-hero-lead mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-slate-300/95 sm:text-[16px] xl:text-[17px]"
+                    items={program.description}
+                  />
 
                   <div className="js-hero-btns mt-8 flex flex-wrap lg:flex-nowrap items-center gap-2.5">
                     <a
@@ -837,7 +839,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     )}
                   </div>
 
-                  <PartnerLogos className="mt-7 justify-start" />
+                  <PartnerLogos dark className="mt-7 justify-start" />
                 </div>
 
                 {/* Dark Glass Curriculum Constellation Stage */}
@@ -1634,10 +1636,10 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     Book A Free Demo
                   </a>
                   <a
-                    href="tel:+919975670303"
+                    href="tel:+919960820303"
                     className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/20 bg-white/5 px-5 py-3 text-[14px] font-bold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/15"
                   >
-                    +91 99756 70303
+                    +91 99608 20303
                   </a>
                   <a
                     href="mailto:info@mindlyftai.com"

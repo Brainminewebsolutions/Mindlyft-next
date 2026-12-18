@@ -6,6 +6,7 @@ import { ArrowDown, Check, CheckCircle2, ChevronDown } from "lucide-react";
 import { COURSE_HERO, HERO_STAT_STRIP } from "@/content/coursePageData";
 import { submitLead } from "@/lib/submit-lead";
 import PartnerLogos from "@/components/PartnerLogos";
+import HeroBulletList from "@/components/HeroBulletList";
 
 interface CourseHeroSectionProps {
   selectedBatch: string;
@@ -93,9 +94,10 @@ export default function CourseHeroSection({
                   {headline}
                 </h1>
 
-                <p className="mt-4 max-w-[590px] text-[15px] sm:text-[16px] leading-[1.6] text-[#111827]">
-                  {description}
-                </p>
+                <HeroBulletList
+                  className="mt-4 max-w-[590px] text-[15px] leading-[1.6] text-[#111827] sm:text-[16px]"
+                  items={description}
+                />
 
                 {/* Optional partner marks */}
                 {showPills && (

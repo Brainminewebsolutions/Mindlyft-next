@@ -258,13 +258,21 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
           className="relative flex shrink-0 items-center"
         >
           <Image
-            src={isHomeTop ? "/images/logo-footer.png" : "/images/logo-header.png"}
-            alt="MindLyft AI"
-            width={178}
-            height={46}
+            src="/images/mindlyft-emblem.png"
+            alt=""
+            aria-hidden="true"
+            width={44}
+            height={44}
             loading="eager"
-            className="h-[34px] sm:h-[44px] w-auto object-contain"
+            className="h-[34px] w-[34px] object-contain sm:h-[44px] sm:w-[44px]"
           />
+          <span
+            className={`ml-2 font-[family-name:var(--font-lora)] text-[21px] font-semibold tracking-[-0.03em] sm:text-[24px] ${
+              isHomeTop ? "text-white" : "text-[#312D63]"
+            }`}
+          >
+            MindLyftAI
+          </span>
         </Link>
 
         {/* Desktop Nav Links */}
@@ -611,20 +619,8 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
                   onMouseEnter={openCoursesMenu}
                   onMouseLeave={scheduleCloseCoursesMenu}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={coursesOpen}
-                    aria-haspopup="menu"
-                    onClick={() => {
-                      if (
-                        coursesOpen &&
-                        Date.now() - coursesHoverOpenedAtRef.current < 400
-                      ) {
-                        return;
-                      }
-                      setCoursesOpen((prev) => !prev);
-                    }}
-                    className={`relative inline-flex items-center gap-1 text-[17px] xl:text-[18.5px] transition-colors py-1 cursor-pointer ${
+                  <div
+                    className={`relative inline-flex items-center gap-1 text-[17px] xl:text-[18.5px] transition-colors py-1 ${
                       isHomeTop
                         ? isActive
                           ? "font-semibold text-white"
@@ -634,28 +630,43 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
                           : "font-normal text-[#312D63]/80 hover:text-[#534C9F]"
                     }`}
                   >
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-200 ${
-                        coursesOpen
-                          ? isHomeTop
-                            ? "rotate-180 text-sky-300"
-                            : "rotate-180 text-[#534C9F]"
-                          : ""
-                      }`}
-                    />
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-active-underline"
-                        className={`absolute bottom-0 left-0 right-0 h-[2px] rounded-full ${
-                          isHomeTop
-                            ? "bg-gradient-to-r from-violet-400 to-sky-400"
-                            : "bg-[#534C9F]"
+                    <Link
+                      href="/courses"
+                      onClick={() => setCoursesOpen(false)}
+                      className="relative py-1"
+                    >
+                      {item.label}
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-active-underline"
+                          className={`absolute bottom-0 left-0 right-0 h-[2px] rounded-full ${
+                            isHomeTop
+                              ? "bg-gradient-to-r from-violet-400 to-sky-400"
+                              : "bg-[#534C9F]"
+                          }`}
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label="Toggle Courses submenu"
+                      aria-expanded={coursesOpen}
+                      aria-haspopup="menu"
+                      onClick={() => setCoursesOpen((prev) => !prev)}
+                      className="inline-flex cursor-pointer items-center py-1"
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          coursesOpen
+                            ? isHomeTop
+                              ? "rotate-180 text-sky-300"
+                              : "rotate-180 text-[#534C9F]"
+                            : ""
                         }`}
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
-                    )}
-                  </button>
+                    </button>
+                  </div>
 
                   <AnimatePresence>
                     {coursesOpen && (
@@ -1026,12 +1037,11 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
 
                 if (item.label === "Courses") {
                   return (
-                    <div key={item.label} className="rounded-lg">
-                      <button
-                        type="button"
-                        onClick={() => setMobileCoursesOpen((v) => !v)}
-                        aria-expanded={mobileCoursesOpen}
-                        className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base transition-colors ${
+                    <div key={item.label} className="flex items-center rounded-lg">
+                      <Link
+                        href="/courses"
+                        onClick={() => setMobileOpen(false)}
+                        className={`flex-1 rounded-lg px-3 py-2.5 text-base transition-colors ${
                           isHomeTop
                             ? activeLabel === item.label
                               ? "bg-white/[0.12] font-semibold text-white"
@@ -1042,6 +1052,16 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
                         }`}
                       >
                         <span>Courses</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setMobileCoursesOpen((v) => !v)}
+                        aria-label="Toggle Courses submenu"
+                        aria-expanded={mobileCoursesOpen}
+                        className={`rounded-lg px-3 py-2.5 text-base transition-colors ${
+                          isHomeTop ? "text-slate-200" : "text-[#312D63]/85"
+                        }`}
+                      >
                         <ChevronDown
                           className={`h-4 w-4 transition-transform duration-200 ${
                             mobileCoursesOpen ? "rotate-180" : ""

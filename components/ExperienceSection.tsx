@@ -199,7 +199,7 @@ export default function ExperienceSection() {
         >
           <h2 className="text-[30px] sm:text-[39.5px] font-bold tracking-tight">
             <span className="text-[#F8F7FB]">Experience </span>
-            <span className="text-[#E7E4F6]">The MindLyft</span>
+            <span className="text-[#E7E4F6]">MindLyft AI</span>
           </h2>
           <p className="mt-2.5 text-[15.5px] sm:text-[18.7px] text-[#E7E4F6]/90">
             Experience the Kalam Lab, Cybersecurity War Room &amp; Center

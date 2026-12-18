@@ -139,7 +139,7 @@ const IIT_STUDENT_REVIEWS: StudentReviewItem[] = [
     name: "Sanket Khabiya",
     role: "Business Owner · MindLyft AI",
     quote:
-      "Mindlyft AI is a great place for anyone looking to explore and upskill in the field of Artificial Intelligence. The facility is well-organized, the environment is professional, and the team is knowledgeable and supportive.",
+      "MindLyft AI is a great place for anyone looking to explore and upskill in the field of Artificial Intelligence. The facility is well-organized, the environment is professional, and the team is knowledgeable and supportive.",
   },
   {
     initials: "ME",

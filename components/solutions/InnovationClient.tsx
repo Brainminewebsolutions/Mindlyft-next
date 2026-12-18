@@ -17,6 +17,7 @@ import {
   Zap,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import HeroBulletList from "@/components/HeroBulletList";
 import { INNOVATION_CONTENT } from "@/content/solutionsAndInnovationData";
 import { CONTACT_PAGE_CONTENT } from "@/content/webinarsAndContactData";
 import { submitLead } from "@/lib/submit-lead";
@@ -166,9 +167,10 @@ export default function InnovationClient() {
                     </span>
                   </h1>
 
-                  <p className="mt-4 mx-auto lg:mx-0 max-w-[560px] text-[16px] sm:text-[18.5px] leading-[1.65] text-[#E7E4F6]/88">
-                    {INNOVATION_CONTENT.hero.subtitle}
-                  </p>
+                  <HeroBulletList
+                    className="mt-4 mx-auto max-w-[560px] text-[16px] leading-[1.65] text-[#E7E4F6]/88 sm:text-[18.5px] lg:mx-0"
+                    items={INNOVATION_CONTENT.hero.subtitle}
+                  />
 
                   <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
                     <Link

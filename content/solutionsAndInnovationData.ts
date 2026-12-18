@@ -11,7 +11,7 @@ export const AI_IT_SOLUTIONS_CONTENT = {
   hero: {
     badge: "AI & IT Solutions",
     headlineStart: "Discover how",
-    headlineHighlight: "Mindlyft AI's",
+    headlineHighlight: "MindLyft AI's",
     headlineEnd: "services and solutions.",
     subtitle:
       "We help organisations transform digital challenges into measurable business outcomes.",
@@ -203,21 +203,21 @@ export const INNOVATION_CONTENT = {
     items: [
       {
         quote:
-          "Mindlyft AI transformed how we approach our digital challenges. Their solutions delivered measurable outcomes within weeks.",
+          "MindLyft AI transformed how we approach our digital challenges. Their solutions delivered measurable outcomes within weeks.",
         name: "Sarah Johnson",
         role: "CTO",
         company: "TechCorp Global",
       },
       {
         quote:
-          "The innovation and expertise the Mindlyft AI team brings is unmatched. We saw a 40% improvement in operational efficiency.",
+          "The innovation and expertise the MindLyft AI team brings is unmatched. We saw a 40% improvement in operational efficiency.",
         name: "Rajiv Mehta",
         role: "Head of Operations",
         company: "Nexgen Solutions",
       },
       {
         quote:
-          "Working with Mindlyft AI felt like having a world-class tech partner embedded within our team. Truly exceptional.",
+          "Working with MindLyft AI felt like having a world-class tech partner embedded within our team. Truly exceptional.",
         name: "Emily Clarke",
         role: "CEO",
         company: "FutureScale Inc.",

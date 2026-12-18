@@ -19,7 +19,7 @@ export const TERMS_PAGE_CONTENT: LegalPageContent = {
   title: "Terms & Conditions",
   subtitle:
     "Last updated: June 2026 · Please read these terms carefully before using our services.",
-  copyright: "© 2026 MindlyftAI. All rights reserved.",
+  copyright: "© 2026 MindLyft AI. All rights reserved.",
   crossLinkLabel: "Read Privacy Policy",
   crossLinkHref: "/privacy",
   sections: [
@@ -27,7 +27,7 @@ export const TERMS_PAGE_CONTENT: LegalPageContent = {
       id: "acceptance",
       title: "Acceptance of Terms",
       items: [
-        "By accessing or using the MindlyftAI platform, website, or any of our services, you agree to be bound by these Terms & Conditions. If you do not agree to these terms, please do not use our services.",
+        "By accessing or using the MindLyft AI platform, website, or any of our services, you agree to be bound by these Terms & Conditions. If you do not agree to these terms, please do not use our services.",
         "We reserve the right to update these terms at any time. Continued use of our platform after changes constitutes acceptance of the revised terms.",
       ],
     },
@@ -36,16 +36,16 @@ export const TERMS_PAGE_CONTENT: LegalPageContent = {
       title: "Use of Services",
       items: [
         "You must be at least 18 years of age to use our services, or have the consent of a parent or legal guardian.",
-        "You agree to use MindlyftAI services only for lawful purposes and in a manner that does not infringe the rights of others.",
+        "You agree to use MindLyft AI services only for lawful purposes and in a manner that does not infringe the rights of others.",
         "You are responsible for maintaining the confidentiality of your account credentials and for all activity under your account.",
-        "Sharing, reselling, or distributing course content without explicit written permission from MindlyftAI is strictly prohibited.",
+        "Sharing, reselling, or distributing course content without explicit written permission from MindLyft AI is strictly prohibited.",
       ],
     },
     {
       id: "ip",
       title: "Intellectual Property",
       items: [
-        "All content on the MindlyftAI platform — including courses, videos, text, graphics, and software — is the intellectual property of MindlyftAI or its content partners.",
+        "All content on the MindLyft AI platform — including courses, videos, text, graphics, and software — is the intellectual property of MindLyft AI or its content partners.",
         "You may not copy, reproduce, distribute, or create derivative works from our content without prior written consent.",
         "Course materials purchased are licensed for personal, non-commercial use only.",
       ],
@@ -63,9 +63,9 @@ export const TERMS_PAGE_CONTENT: LegalPageContent = {
       id: "liability",
       title: "Limitation of Liability",
       items: [
-        "MindlyftAI provides its platform and content 'as is' without warranties of any kind, express or implied.",
+        "MindLyft AI provides its platform and content 'as is' without warranties of any kind, express or implied.",
         "We are not liable for any indirect, incidental, or consequential damages arising from your use of our services.",
-        "MindlyftAI does not guarantee job placement, salary outcomes, or specific learning results from any course or program.",
+        "MindLyft AI does not guarantee job placement, salary outcomes, or specific learning results from any course or program.",
       ],
     },
     {
@@ -84,7 +84,7 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
   title: "Privacy Policy",
   subtitle:
     "Last updated: June 2026 · Learn how we collect, use, and protect your information.",
-  copyright: "© 2026 MindlyftAI. All rights reserved.",
+  copyright: "© 2026 MindLyft AI. All rights reserved.",
   crossLinkLabel: "Read Terms & Conditions",
   crossLinkHref: "/terms",
   sections: [
@@ -92,7 +92,7 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
       id: "overview",
       title: "Overview",
       items: [
-        'This Privacy Policy governs how MindlyftAI ("We") collects, uses, maintains, and discloses information of users ("Learners", "You") of the mindlyftai.graphy.com platform.',
+        'This Privacy Policy governs how MindLyft AI ("We") collects, uses, maintains, and discloses information of users ("Learners", "You") of the mindlyftai.graphy.com platform.',
         "By accessing the Platform, providing your Personal Information, or otherwise signalling your agreement when presented, you consent to the collection, use, and disclosure of information as described in this Policy and our Terms of Use.",
         '"Personal Information" means information that identifies a Learner — such as name, identification number, email address, age, date of birth, gender, location, photograph, and/or phone number — provided at registration or any time thereafter.',
         '"Sensitive Personal Information" includes passwords and financial data, health data, official identifiers (such as biometric data, Aadhaar, social security number, driver\'s licence, or passport), information about sexual life or identity, race, ethnicity, political or religious belief, and other data classified as sensitive under applicable Data Protection Laws (India\'s IT Rules 2011, the DPDP Act 2023, GDPR, and CCPA).',

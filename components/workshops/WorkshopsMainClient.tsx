@@ -21,6 +21,7 @@ import {
   Wifi,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import HeroBulletList from "@/components/HeroBulletList";
 import FAQSection from "@/components/FAQSection";
 import MentorsSection from "@/components/MentorsSection";
 import PartnerLogos from "@/components/PartnerLogos";
@@ -81,6 +82,10 @@ function AnimatedCounter({ target }: { target: number }) {
 
 const FACULTY_PHOTOS: Record<string, string> = {
   "Dr. Pallavi Bangare": "/images/Pallavi Bangare.jpeg",
+  "Mr. Dipak Ghule": "/images/Dipak Ghule.jpeg",
+  "Dipak Ghule": "/images/Dipak Ghule.jpeg",
+  "Mahesh Panhale": "/images/Mahesh Panhale.jpeg",
+  "Vishal Dahibhate": "/images/Vishal Dahibhate.jpeg",
 };
 
 export default function WorkshopsMainClient() {
@@ -235,12 +240,10 @@ export default function WorkshopsMainClient() {
                   </span>
                 </h1>
 
-                <p className="mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-slate-300/95 sm:text-[16px] xl:text-[17px]">
-                  Every few weeks we open our Akurdi classroom for a hands-on AI
-                  workshop. Two to three hours, taught in person by the faculty
-                  who run our full programmes, with a laptop open in front of
-                  you rather than slides playing at you.
-                </p>
+                <HeroBulletList
+                  className="mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-slate-300/95 sm:text-[16px] xl:text-[17px]"
+                  items="Every few weeks we open our Akurdi classroom for a hands-on AI workshop. Two to three hours, taught in person by the faculty who run our full programmes, with a laptop open in front of you rather than slides playing at you."
+                />
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <a
@@ -259,7 +262,7 @@ export default function WorkshopsMainClient() {
                   </a>
                 </div>
 
-                <PartnerLogos className="mt-7 justify-start" />
+                <PartnerLogos dark className="mt-7 justify-start" />
               </div>
 
               {/* Clean Full-Color Glassmorphic 3D Tilt Showcase */}
@@ -375,7 +378,11 @@ export default function WorkshopsMainClient() {
             >
               {[
                 {
-                  value: <AnimatedCounter target={WORKSHOPS_LIST.length} />,
+                  value: (
+                    <>
+                      <AnimatedCounter target={15} />+
+                    </>
+                  ),
                   label: "Past workshops",
                 },
                 {
@@ -519,7 +526,7 @@ export default function WorkshopsMainClient() {
                   </p>
                   <div className="flex flex-wrap items-center gap-3.5">
                     <a
-                      href="https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20free%20AI%20workshop%20opens."
+                      href="https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20free%20AI%20workshop%20opens."
                       target="_blank"
                       rel="noopener noreferrer"
                       className="cta-gradient inline-flex items-center rounded-full px-7 py-3.5 text-[15px] font-bold transition-all duration-200 hover:-translate-y-0.5"
@@ -1048,7 +1055,7 @@ export default function WorkshopsMainClient() {
               Free AI workshops · Next date soon
             </span>
             <a
-              href="https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20free%20AI%20workshop%20opens."
+              href="https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20free%20AI%20workshop%20opens."
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full bg-[#534C9F] px-5 py-2 text-[14px] font-bold text-white transition hover:bg-[#E7E4F6] hover:text-[#312D63]"

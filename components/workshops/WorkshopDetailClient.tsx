@@ -24,6 +24,7 @@ import {
 import SiteLayout from "@/components/SiteLayout";
 import FAQSection from "@/components/FAQSection";
 import PartnerLogos from "@/components/PartnerLogos";
+import HeroBulletList from "@/components/HeroBulletList";
 import WorkshopNetworkCanvas from "@/components/workshops/WorkshopNetworkCanvas";
 import { MENTORS } from "@/content/homepageData";
 import styles from "@/components/workshops/Workshops.module.css";
@@ -297,9 +298,10 @@ export default function WorkshopDetailClient({
                   </span>
                 </h1>
 
-                <p className="mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-slate-300/95 sm:text-[16px] xl:text-[17px]">
-                  {workshop.description}
-                </p>
+                <HeroBulletList
+                  className="mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-slate-300/95 sm:text-[16px] xl:text-[17px]"
+                  items={workshop.description}
+                />
 
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <a
@@ -320,7 +322,7 @@ export default function WorkshopDetailClient({
                   </a>
                 </div>
 
-                <PartnerLogos className="mt-6 justify-start" />
+                <PartnerLogos dark className="mt-6 justify-start" />
               </div>
 
               {/* Clean Full-Color Glassmorphic 3D Tilt Card + Floating Prompt Terminal */}

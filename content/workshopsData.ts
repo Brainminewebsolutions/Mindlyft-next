@@ -257,7 +257,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     venueMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=MindLyft+AI+Campus+Akurdi+Pune",
     whatsappHref:
-      "https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Prompt%20Engineering%20workshop%20is.",
+      "https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Prompt%20Engineering%20workshop%20is.",
     terminalTitle: "LIVE PROMPT STRUCTURE",
     terminalLines: [
       { label: "Role", text: "Senior marketing analyst." },
@@ -346,7 +346,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     venueAddress: "Interactive live cohort hosted by MindLyft AI faculty.",
     venueMapsUrl: "https://www.mindlyftai.com/ai-workshops",
     whatsappHref:
-      "https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Generative%20and%20Agentic%20AI%20workshop%20is.",
+      "https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Generative%20and%20Agentic%20AI%20workshop%20is.",
     terminalTitle: "AGENT WORKFLOW TRACE",
     terminalLines: [
       { label: "Goal", text: "Research & draft weekly brief." },
@@ -435,7 +435,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     venueAddress: "Interactive live analytics session hosted by MindLyft AI.",
     venueMapsUrl: "https://www.mindlyftai.com/ai-workshops",
     whatsappHref:
-      "https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Data%20Analytics%20with%20AI%20workshop%20is.",
+      "https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Data%20Analytics%20with%20AI%20workshop%20is.",
     terminalTitle: "AI ANALYTICS PIPELINE",
     terminalLines: [
       { label: "Data", text: "orders_q3.csv (42,800 rows)" },
@@ -525,7 +525,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     venueMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=MindLyft+AI+Campus+Akurdi+Pune",
     whatsappHref:
-      "https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Python%20Using%20AI%20workshop%20is.",
+      "https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Python%20Using%20AI%20workshop%20is.",
     terminalTitle: "PYTHON + LLM SCRIPT",
     terminalLines: [
       { label: "Import", text: "from openai import OpenAI" },
@@ -615,7 +615,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     venueMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=MindLyft+AI+Campus+Akurdi+Pune",
     whatsappHref:
-      "https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Data%20Science%20with%20ML%20workshop%20is.",
+      "https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Data%20Science%20with%20ML%20workshop%20is.",
     terminalTitle: "ML TRAINING PIPELINE",
     terminalLines: [
       { label: "Split", text: "train_test_split(X, y, 0.2)" },
@@ -705,7 +705,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     venueMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=MindLyft+AI+Campus+Akurdi+Pune",
     whatsappHref:
-      "https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Data%20Science%20Career%20Accelerator%20workshop%20is.",
+      "https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Data%20Science%20Career%20Accelerator%20workshop%20is.",
     terminalTitle: "PORTFOLIO READINESS",
     terminalLines: [
       { label: "Skill", text: "SQL + Python + ML verified" },
@@ -795,7 +795,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     venueMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=MindLyft+AI+Campus+Akurdi+Pune",
     whatsappHref:
-      "https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20LLM%20RAG%20workshop%20is.",
+      "https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20LLM%20RAG%20workshop%20is.",
     terminalTitle: "RAG RETRIEVAL PIPELINE",
     terminalLines: [
       { label: "Index", text: "1,240 chunks -> FAISS store" },
@@ -885,7 +885,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     venueMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=MindLyft+AI+Campus+Akurdi+Pune",
     whatsappHref:
-      "https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Neural%20Networks%20workshop%20is.",
+      "https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Neural%20Networks%20workshop%20is.",
     terminalTitle: "NEURAL NET TRAINING",
     terminalLines: [
       { label: "Arch", text: "Linear(784,256) -> ReLU -> Out" },
@@ -975,7 +975,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     venueMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=MindLyft+AI+Campus+Akurdi+Pune",
     whatsappHref:
-      "https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Power%20BI%20and%20Tableau%20workshop%20is.",
+      "https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20Power%20BI%20and%20Tableau%20workshop%20is.",
     terminalTitle: "BI DASHBOARD SPEC",
     terminalLines: [
       { label: "Model", text: "Star schema · 4 fact/dim tables" },
@@ -1065,7 +1065,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     venueMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=MindLyft+AI+Campus+Akurdi+Pune",
     whatsappHref:
-      "https://wa.me/919975670303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20AI%20for%20Everyone%20workshop%20is.",
+      "https://wa.me/919960820303?text=Hi%2C%20please%20let%20me%20know%20when%20the%20next%20AI%20for%20Everyone%20workshop%20is.",
     terminalTitle: "EVERYDAY AI WORKFLOW",
     terminalLines: [
       { label: "Task", text: "Draft client proposal outline" },

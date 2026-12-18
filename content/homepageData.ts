@@ -117,15 +117,6 @@ export const HERO_SLIDES: HeroSlide[] = [
     image: "/images/course-1.jpg",
     imageAlt: "Neural AI architecture & enterprise intelligence systems",
   },
-  {
-    id: "cyber-war-room",
-    headlineTop: "Hands-on mentorship.",
-    headlineBottom: "Real industry readiness.",
-    description:
-      "From foundational Python and Analytics to Cybersecurity War Room simulations, every cohort is designed around real hiring benchmarks.",
-    image: "/images/lab-2.jpg",
-    imageAlt: "Learners collaborating on analytics and AI projects at MindLyft campus",
-  },
 ];
 
 export const COURSES: CourseItem[] = [
@@ -134,7 +125,7 @@ export const COURSES: CourseItem[] = [
     title: "Agentic AI, LLM & Generative AI Systems Program",
     description:
       "Explore how Generative AI and Agentic AI work, with practical applications for productivity, creativity, and everyday tasks.",
-    date: "20 November 2026",
+    date: "16 Jan 2027",
     time: "6:00 PM",
     instructor: "Dr. Pallavi Bangare",
     image: "/images/course-1.jpg",
@@ -145,7 +136,7 @@ export const COURSES: CourseItem[] = [
     title: "Advanced AI & ML Certification Program",
     description:
       "Master deep learning architectures, model deployment, and end-to-end MLOps pipelines with production-grade datasets and real mentor reviews.",
-    date: "20 November 2026",
+    date: "16 Jan 2027",
     time: "6:00 PM",
     instructor: "Dr. Pallavi Bangare",
     image: "/images/course-2.jpg",
@@ -156,9 +147,9 @@ export const COURSES: CourseItem[] = [
     title: "AI Assisted Software Development & Automation",
     description:
       "Accelerate full-stack software engineering with AI copilots, automated test generation, CI/CD workflows, and intelligent system orchestration.",
-    date: "20 November 2026",
+    date: "16 Jan 2027",
     time: "6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    instructor: "Mahesh Panhale",
     image: "/images/course-4.jpg",
     imageAlt: "AI assistant robot collaborating on laptop workflows",
   },
@@ -167,9 +158,9 @@ export const COURSES: CourseItem[] = [
     title: "Professional Prompt Engineering & AI Communication",
     description:
       "Design structured prompts, retrieval workflows, and multi-step reasoning frameworks for enterprise AI assistants and content automation.",
-    date: "20 November 2026",
+    date: "16 Jan 2027",
     time: "6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    instructor: "Vishal Dahibhate",
     image: "/images/course-3.jpg",
     imageAlt: "Human and AI robot strategizing over chess board",
   },
@@ -178,9 +169,9 @@ export const COURSES: CourseItem[] = [
     title: "AI Powered Data Analytics & Business Intelligence",
     description:
       "Transform raw enterprise data into executive dashboards, predictive insights, and automated KPI storytelling using SQL, Power BI, and AI.",
-    date: "20 November 2026",
+    date: "16 Jan 2027",
     time: "6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    instructor: "Mr. Dipak Ghule",
     image: "/images/course-5.jpg",
     imageAlt: "Data specialist presenting holographic analytics charts",
   },
@@ -189,9 +180,9 @@ export const COURSES: CourseItem[] = [
     title: "Python for AI & Intelligent Automation",
     description:
       "Build rock-solid programming foundations in Python, data structures, APIs, and workflow automation tailored for modern AI engineering.",
-    date: "20 November 2026",
+    date: "16 Jan 2027",
     time: "6:00 PM",
-    instructor: "Dr. Pallavi Bangare",
+    instructor: "Mahesh Panhale",
     image: "/images/course-6.jpg",
     imageAlt: "Glowing Python emblem on futuristic AI grid",
   },
@@ -375,7 +366,7 @@ export const LAB_SLIDES: LabSlide[] = [
   {
     id: "exp-1",
     title: "MindLyft AI Classroom",
-    image: "/images/IMG_3550.JPG.webp",
+    image: "/images/classroom.jpg",
   },
   {
     id: "exp-2",

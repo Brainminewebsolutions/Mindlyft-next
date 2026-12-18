@@ -4,7 +4,7 @@ export const CONTACT_PAGE_CONTENT = {
     heading: "Contact Us",
     subtitle: "Have questions about admissions or courses? We're here to help.",
     image: "/images/contact-office.jpg",
-    imageAlt: "MindlyftAI Office",
+    imageAlt: "MindLyft AI Office",
   },
   infoSection: {
     badge: "Find Us",
@@ -20,8 +20,8 @@ export const CONTACT_PAGE_CONTENT = {
       {
         id: "phone",
         title: "Phone Number",
-        detail: "+91 9975670303",
-        href: "tel:+919975670303",
+        detail: "+91 9960820303",
+        href: "tel:+919960820303",
       },
       {
         id: "email",

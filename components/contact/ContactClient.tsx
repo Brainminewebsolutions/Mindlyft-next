@@ -25,6 +25,7 @@ import {
   TrainFront,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import HeroBulletList from "@/components/HeroBulletList";
 import { CONTACT_PAGE_CONTENT } from "@/content/webinarsAndContactData";
 import { submitLead } from "@/lib/submit-lead";
 
@@ -243,14 +244,17 @@ export default function ContactClient() {
                     </span>
                   </motion.h1>
 
-                  <motion.p
+                  <motion.div
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.12 }}
-                    className="mt-4 mx-auto lg:mx-0 max-w-[580px] text-[16px] sm:text-[18.5px] leading-[1.65] text-[#E7E4F6]/88"
+                    className="mx-auto max-w-[580px] lg:mx-0"
                   >
-                    {CONTACT_PAGE_CONTENT.hero.subtitle}
-                  </motion.p>
+                    <HeroBulletList
+                      className="mt-4 text-[16px] leading-[1.65] text-[#E7E4F6]/88 sm:text-[18.5px]"
+                      items={CONTACT_PAGE_CONTENT.hero.subtitle}
+                    />
+                  </motion.div>
 
                   <motion.div
                     initial={{ opacity: 0, y: 12 }}
@@ -259,11 +263,11 @@ export default function ContactClient() {
                     className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3"
                   >
                     <a
-                      href="tel:+919975670303"
+                      href="tel:+919960820303"
                       className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-5 py-2.5 text-[13.5px] font-semibold text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-sky-300/60 hover:bg-white/[0.14]"
                     >
                       <Phone className="h-3.5 w-3.5 text-sky-300" />
-                      <span>+91 9975670303</span>
+                      <span>+91 9960820303</span>
                     </a>
                     <a
                       href="mailto:info@mindlyftai.com"
@@ -291,16 +295,13 @@ export default function ContactClient() {
                         </span>
                         Admissions &amp; Support Desk
                       </span>
-                      <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-white/90">
-                        24h Reply
-                      </span>
                     </div>
 
                     <div className="mt-5 space-y-3">
                       {[
                         {
                           label: "Call Admissions",
-                          value: "+91 9975670303",
+                          value: "+91 9960820303",
                           icon: Phone,
                         },
                         {

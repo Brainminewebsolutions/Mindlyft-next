@@ -153,17 +153,21 @@ export default function StudentAuthPage({ mode }: { mode: AuthMode }) {
         <div className="relative z-10 flex items-center justify-between gap-3">
           <Link
             href="/"
-            aria-label="MindLyft AI home"
+            aria-label="MindLyftAI home"
             className="inline-flex items-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
           >
             <Image
-              src="/images/logo-footer.png"
-              alt="MindLyft AI"
-              width={213}
-              height={71}
-              priority
-              className="h-10 w-auto object-contain object-left sm:h-12"
+              src="/images/mindlyft-emblem.png"
+              alt=""
+              aria-hidden="true"
+              width={48}
+              height={48}
+              loading="eager"
+              className="h-10 w-10 object-contain sm:h-12 sm:w-12"
             />
+            <span className="ml-2 font-[family-name:var(--font-lora)] text-[21px] font-semibold tracking-[-0.03em] text-white sm:text-[24px]">
+              MindLyftAI
+            </span>
           </Link>
           <Link
             href="/"
@@ -207,7 +211,7 @@ export default function StudentAuthPage({ mode }: { mode: AuthMode }) {
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-300/80 sm:mb-3 sm:text-[11px]">
               Learning with trusted collaborators
             </p>
-            <PartnerLogos className="gap-2 sm:gap-3" />
+            <PartnerLogos dark className="gap-2 sm:gap-3" />
           </div>
         </div>
 

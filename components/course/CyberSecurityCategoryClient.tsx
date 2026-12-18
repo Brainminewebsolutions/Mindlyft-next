@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Award, Clock, Globe, Monitor, User } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import HeroBulletList from "@/components/HeroBulletList";
 
 const CYBER_PROGRAMS = [
   {
@@ -149,12 +150,10 @@ export default function CyberSecurityCategoryClient() {
                     Future-Proof Your Career with AI-Powered Cybersecurity
                   </h1>
 
-                  <p className="mt-4 text-[15.5px] sm:text-[17px] leading-[1.6] text-[#111827]">
-                    Build industry-ready skills in Cybersecurity, Artificial
-                    Intelligence, Cloud Security, Threat Intelligence, Digital
-                    Forensics, and Security Operations through a comprehensive
-                    hybrid learning experience designed for the digital age.
-                  </p>
+                  <HeroBulletList
+                    className="mt-4 text-[15.5px] leading-[1.6] text-[#111827] sm:text-[17px]"
+                    items="Build industry-ready skills in Cybersecurity, Artificial Intelligence, Cloud Security, Threat Intelligence, Digital Forensics, and Security Operations through a comprehensive hybrid learning experience designed for the digital age."
+                  />
 
                   <div className="mt-7 flex flex-wrap items-center gap-4">
                     <a

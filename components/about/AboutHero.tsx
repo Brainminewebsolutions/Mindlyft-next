@@ -20,6 +20,7 @@ import {
   Play,
 } from "lucide-react";
 import { ABOUT_HERO } from "@/content/aboutData";
+import HeroBulletList from "@/components/HeroBulletList";
 
 interface AboutHeroProps {
   onBookCounselling: () => void;
@@ -54,7 +55,7 @@ const CAMPUS_FRAMES = [
   {
     id: "vr",
     src: "/images/about/campus-vr.jpg",
-    alt: "Founder Pooja Ahire and faculty testing immersive XR technology at MindLyft",
+    alt: "Founder Pooja Ahire and faculty testing immersive XR technology at MindLyft AI",
     tag: "03 · XR & Mentorship",
     caption: "In-Person Faculty & Spatial AI Sessions",
     coords: "STUDIO 03 · SPATIAL AI",
@@ -180,22 +181,10 @@ export default function AboutHero({ onBookCounselling }: AboutHeroProps) {
               </span>
             </h1>
 
-            <p className="mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-sky-100/92 sm:text-[16px] xl:text-[17px]">
-              {ABOUT_HERO.subtitle}
-            </p>
-
-            {/* Clean Architectural Rule & Manifesto Copy */}
-            <div className="relative mt-4 pl-4 sm:pl-5 max-w-[650px]">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-1 bottom-1 w-[2px] rounded-full bg-gradient-to-b from-sky-300 via-[#534C9F] to-violet-400/35"
-              />
-              <div className="space-y-2 text-[13.5px] sm:text-[14px] xl:text-[14.8px] leading-[1.58] text-[#E7E4F6]/88">
-                {ABOUT_HERO.paragraphs.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
+            <HeroBulletList
+              className="mt-4 max-w-[650px] text-[13.5px] font-normal leading-[1.58] text-[#E7E4F6]/88 sm:text-[14px] xl:text-[14.8px]"
+              items={[ABOUT_HERO.subtitle, ...ABOUT_HERO.paragraphs]}
+            />
 
             {/* Executive Editorial CTAs */}
             <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">

@@ -86,7 +86,7 @@ export const IIT_COLLABORATION = {
   eyebrow: "The Collaboration",
   heading: "Why the IIT Kanpur collaboration matters",
   subtitle:
-    "By bringing together Mindlyft AI's industry-facing learning platform and IIT Kanpur C3iHub's research depth in cybersecurity, this partnership bridges academic excellence and industry-ready skills.",
+    "By bringing together MindLyft AI's industry-facing learning platform and IIT Kanpur C3iHub's research depth in cybersecurity, this partnership bridges academic excellence and industry-ready skills.",
   cards: [
     {
       title: "The certificate is jointly issued",
@@ -115,7 +115,7 @@ export const IIT_ECOSYSTEM = {
   headingTop: "Learn From an Ecosystem",
   headingHighlight: "Built for Innovation",
   subtitle:
-    "Mindlyft AI collaborates with C3iHub IIT Kanpur to create high-impact learning experiences that combine academic excellence, industry relevance, and practical skill development.",
+    "MindLyft AI collaborates with C3iHub IIT Kanpur to create high-impact learning experiences that combine academic excellence, industry relevance, and practical skill development.",
   cards: [
     {
       title: "Academic Excellence Meets Industry Relevance",
@@ -395,7 +395,7 @@ export const IIT_OUTCOMES = {
       value: "4.9★",
       title: "Average program rating from learners",
       description:
-        "Consistently the highest-rated programs at MindlyftAI — learners cite mentor quality, curriculum depth, and career impact as top reasons.",
+        "Consistently the highest-rated programs at MindLyft AI — learners cite mentor quality, curriculum depth, and career impact as top reasons.",
     },
   ] as IitOutcomeMetric[],
 };

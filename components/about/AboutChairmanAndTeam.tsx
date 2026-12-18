@@ -128,52 +128,6 @@ export default function AboutChairmanAndTeam({
                   </video>
                 </div>
               </div>
-
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 pt-5 border-t border-white/12">
-                <motion.div
-                  whileHover={{ x: 4 }}
-                  className="flex items-center gap-3.5 rounded-[16px] border border-white/10 bg-white/[0.04] p-3.5 transition-colors hover:border-sky-300/40 hover:bg-white/[0.08]"
-                >
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-sky-300/40">
-                    <Image
-                      src={LEADERSHIP_SPOTLIGHT.chairman.image}
-                      alt={LEADERSHIP_SPOTLIGHT.chairman.name}
-                      fill
-                      className="object-cover object-top"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[13.5px] font-bold text-white truncate">
-                      {LEADERSHIP_SPOTLIGHT.chairman.name}
-                    </div>
-                    <div className="text-[11.5px] text-sky-200 truncate">
-                      {LEADERSHIP_SPOTLIGHT.chairman.role} · Kalam Centre
-                    </div>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  whileHover={{ x: 4 }}
-                  className="flex items-center gap-3.5 rounded-[16px] border border-white/10 bg-white/[0.04] p-3.5 transition-colors hover:border-violet-300/40 hover:bg-white/[0.08]"
-                >
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-violet-300/40">
-                    <Image
-                      src={LEADERSHIP_SPOTLIGHT.founderMessage.image}
-                      alt={LEADERSHIP_SPOTLIGHT.founderMessage.name}
-                      fill
-                      className="object-cover object-top"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[13.5px] font-bold text-white truncate">
-                      {LEADERSHIP_SPOTLIGHT.founderMessage.name}
-                    </div>
-                    <div className="text-[11.5px] text-violet-200 truncate">
-                      {LEADERSHIP_SPOTLIGHT.founderMessage.role} · MindLyft AI
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
             </div>
 
             {/* Right Column (7 Cols): Contrasting Dual Executive Cards */}
@@ -578,7 +532,7 @@ export default function AboutChairmanAndTeam({
                     <div className="flex items-center gap-3 transition-transform duration-200 hover:translate-x-1">
                       <Phone className="h-4 w-4 shrink-0 text-[#534C9F]" />
                       <a
-                        href="tel:+919975670303"
+                        href="tel:+919960820303"
                         className="font-medium hover:text-[#534C9F]"
                       >
                         {CAMPUS_VISIT.phone}

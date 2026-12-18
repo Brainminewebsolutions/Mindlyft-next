@@ -10,7 +10,7 @@ interface FooterProps {
   onOpenSignIn?: () => void;
 }
 
-const WORDMARK_CHARS = Array.from("MindLyft AI");
+const WORDMARK_CHARS = Array.from("MindLyftAI");
 
 function AnimatedFooterWordmark() {
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -69,8 +69,8 @@ function AnimatedFooterWordmark() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        aria-label="MindLyft AI"
-        className="relative z-10 inline-flex items-baseline justify-center font-[family-name:var(--font-lora)] text-[52px] sm:text-[88px] lg:text-[112px] font-normal leading-[1.08] tracking-[-0.01em] select-none"
+        aria-label="MindLyftAI"
+        className="relative z-10 inline-flex max-w-full items-baseline justify-center whitespace-nowrap font-[family-name:var(--font-lora)] text-[clamp(1.75rem,7.8vw,7rem)] font-normal leading-[1.08] tracking-[-0.035em] select-none"
       >
         {WORDMARK_CHARS.map((char, idx) => {
           if (char === " ") {
@@ -136,19 +136,23 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
           "linear-gradient(180deg, #161333 0%, #24204E 52%, #312D63 100%)",
       }}
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-[60px] pt-12 sm:pt-14 pb-8">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-[60px] pt-12 sm:pt-14 pb-12 sm:pb-16">
         {/* 4-Column Top Grid */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Logo + Address + Socials */}
           <div className="lg:col-span-4">
-            <div className="relative w-[213px] h-[68px]">
+            <div className="flex h-[68px] items-center gap-2">
               <Image
-                src="/images/logo-footer.png"
-                alt="MindLyft AI"
-                width={213}
-                height={71}
-                className="h-full w-auto object-contain object-left"
+                src="/images/mindlyft-emblem.png"
+                alt=""
+                aria-hidden="true"
+                width={58}
+                height={58}
+                className="h-[54px] w-[54px] object-contain"
               />
+              <span className="font-[family-name:var(--font-lora)] text-[29px] font-semibold tracking-[-0.03em] text-white">
+                MindLyftAI
+              </span>
             </div>
 
             <address className="mt-6 max-w-[325px] not-italic text-[15.5px] leading-[1.55] text-white/90">
@@ -160,8 +164,10 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
             <div className="mt-6 flex items-center gap-5 text-white">
               {/* Facebook */}
               <a
-                href="#contact"
+                href="https://www.facebook.com/mindlyftaiofficial"
                 aria-label="Facebook"
+                target="_blank"
+                rel="noreferrer"
                 className="transition-transform hover:scale-110 hover:text-[#99C0FF]"
               >
                 <svg className="h-6 w-6 fill-current" viewBox="0 0 24 24">
@@ -170,8 +176,10 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
               </a>
               {/* X */}
               <a
-                href="#contact"
+                href="https://x.com/MindlyftAI"
                 aria-label="X"
+                target="_blank"
+                rel="noreferrer"
                 className="transition-transform hover:scale-110 hover:text-[#99C0FF]"
               >
                 <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24">
@@ -180,8 +188,10 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
               </a>
               {/* Instagram */}
               <a
-                href="#contact"
+                href="https://www.instagram.com/mindlyft_ai_official"
                 aria-label="Instagram"
+                target="_blank"
+                rel="noreferrer"
                 className="transition-transform hover:scale-110 hover:text-[#99C0FF]"
               >
                 <svg
@@ -198,8 +208,10 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
               </a>
               {/* LinkedIn */}
               <a
-                href="#contact"
+                href="https://www.linkedin.com/company/mindlyftai"
                 aria-label="LinkedIn"
+                target="_blank"
+                rel="noreferrer"
                 className="transition-transform hover:scale-110 hover:text-[#99C0FF]"
               >
                 <svg className="h-6 w-6 fill-current" viewBox="0 0 24 24">
@@ -306,11 +318,11 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
                 <span>info@mindlyftai.com</span>
               </a>
               <a
-                href="tel:+919975670303"
+                href="tel:+919960820303"
                 className="flex items-center gap-3 hover:text-[#99C0FF] transition-colors"
               >
                 <Phone className="h-5 w-5 shrink-0 text-white/85" />
-                <span>+91 9975670303</span>
+                <span>+91 9960820303</span>
               </a>
               <p className="pt-2 text-[15.5px] leading-[1.48] text-white/85 max-w-[270px]">
                 Empowering careers through AI-powered education and cutting-edge

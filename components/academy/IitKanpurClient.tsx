@@ -37,6 +37,7 @@ import {
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import FAQSection from "@/components/FAQSection";
+import HeroBulletList from "@/components/HeroBulletList";
 import {
   IIT_BUILT_FOR,
   IIT_COLLABORATION,
@@ -262,15 +263,10 @@ export default function IitKanpurClient() {
                     </span>
                   </h1>
 
-                  <p className="mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-sky-200 sm:text-[16px] xl:text-[17px]">
-                    {IIT_HERO.leadStatement}
-                  </p>
-
-                  <div className="mt-5 space-y-3 rounded-[20px] border border-white/12 bg-white/[0.05] p-5 text-[14.5px] sm:text-[15.5px] leading-[1.68] text-[#E7E4F6]/88 backdrop-blur-md">
-                    {IIT_HERO.paragraphs.map((p) => (
-                      <p key={p}>{p}</p>
-                    ))}
-                  </div>
+                  <HeroBulletList
+                    className="mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-sky-200 sm:text-[15.5px] xl:text-[16px]"
+                    items={[IIT_HERO.leadStatement, ...IIT_HERO.paragraphs]}
+                  />
 
                   <div className="mt-7 flex flex-wrap items-center gap-3.5 sm:gap-4">
                     <Link
@@ -338,7 +334,7 @@ export default function IitKanpurClient() {
                             />
                           </div>
                           <span className="mt-2 text-[13px] font-extrabold text-[#312D63]">
-                            MindLyft AI
+                            MindLyftAI
                           </span>
                         </div>
 
@@ -1197,7 +1193,6 @@ export default function IitKanpurClient() {
               </motion.div>
               <FAQSection
                 id="faq"
-                className="!py-0"
                 items={IIT_FAQS}
               />
             </div>

@@ -22,6 +22,7 @@ import {
   Workflow,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import HeroBulletList from "@/components/HeroBulletList";
 import { AI_IT_SOLUTIONS_CONTENT } from "@/content/solutionsAndInnovationData";
 
 const SERVICE_ICONS = [
@@ -126,9 +127,10 @@ export default function AiItSolutionsClient() {
                     {AI_IT_SOLUTIONS_CONTENT.hero.headlineEnd}
                   </h1>
 
-                  <p className="mt-4 mx-auto lg:mx-0 max-w-[560px] text-[16px] sm:text-[18px] leading-[1.65] text-[#E7E4F6]/88">
-                    {AI_IT_SOLUTIONS_CONTENT.hero.subtitle}
-                  </p>
+                  <HeroBulletList
+                    className="mt-4 mx-auto max-w-[560px] text-[16px] leading-[1.65] text-[#E7E4F6]/88 sm:text-[18px] lg:mx-0"
+                    items={AI_IT_SOLUTIONS_CONTENT.hero.subtitle}
+                  />
 
                   {/* Quick Service Jump Pills */}
                   <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">

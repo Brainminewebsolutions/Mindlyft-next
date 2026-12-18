@@ -209,7 +209,7 @@ export default function CoursesSection({
             </motion.button>
 
             <motion.a
-              href="https://wa.me/919975670303"
+              href="https://wa.me/919960820303"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ y: -2, scale: 1.02 }}

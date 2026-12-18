@@ -161,7 +161,7 @@ export const JOURNEY_SPOTLIGHTS: JourneySpotlight[] = [
     subQuote:
       "Workshops, seminars, and hands-on campus sessions built for builders.",
     image: "/images/about/journey-events.jpg",
-    imageAlt: "MindlyftAI Events",
+    imageAlt: "MindLyft AI Events",
     ctaLabel: "View All Events & Workshops",
     ctaHref: "/#workshops",
     metrics: [
@@ -178,7 +178,7 @@ export const JOURNEY_SPOTLIGHTS: JourneySpotlight[] = [
     description:
       "Real numbers, real stories — see how MindLyft AI has transformed careers and communities across India.",
     subQuote:
-      "Every number represents a life changed, a career launched, and a future built with AI. Join 25,000+ learners transforming their careers with AI.",
+      "25,000+ learners transforming their careers and building a future with AI.",
     image: "/images/about/journey-impact.jpg",
     imageAlt: "Our Impact",
     ctaLabel: "Explore Courses",
@@ -290,7 +290,7 @@ export const PARTNERS_DATA = {
     {
       name: "Kalam Centre",
       subtitle: "Dr. A.P.J. Abdul Kalam Centre",
-      image: "/images/about/partner-kalam.png",
+      image: "/images/kalamcenter%20logo.png",
     },
   ] as PartnerCard[],
   collaborationsEyebrow: "Our Members Work With",
@@ -335,8 +335,8 @@ export const PARTNERS_DATA = {
       height: 126,
     },
     {
-      name: "C-DAC",
-      image: "/images/about/collabs/cdac.png",
+      name: "C-DAC ACTS",
+      image: "/images/cdaclogo.jpeg",
       width: 169,
       height: 157,
     },
@@ -347,7 +347,7 @@ export const PARTNERS_DATA = {
       height: 160,
     },
     {
-      name: "Government of Haryana",
+      name: "Government of Telangana",
       image: "/images/about/collabs/govt-of-haryana.png",
       width: 147,
       height: 140,
@@ -461,9 +461,9 @@ export const PARTNERS_DATA = {
     "Ministry of Culture, Government of India",
     "ISRO",
     "Advantage India Mission",
-    "Government of Haryana",
+    "Government of Telangana",
     "U.S. Space & Rocket Center",
-    "CDAC",
+    "C-DAC",
   ],
 };
 
@@ -516,7 +516,7 @@ const CORE_TEAM_MEMBERS: TeamMember[] = [
     name: "Ms. Pooja Ahire",
     role: "Founder & MD | Vice President at Kalam Center",
     image: "/images/about/founder-pooja.jpg",
-    bio: "Pooja Ahire is the Founder and Managing Director of Mindlyft AI, focused on making Artificial Intelligence accessible to all through practical, student-centered education. With a Political Science background, she promotes curiosity-driven learning. She also serves as Vice President at Kalam Centre, youth empowerment and innovation initiatives.",
+    bio: "Pooja Ahire is the Founder and Managing Director of MindLyft AI, focused on making Artificial Intelligence accessible to all through practical, student-centered education. With a Political Science background, she promotes curiosity-driven learning. She also serves as Vice President at Kalam Centre, youth empowerment and innovation initiatives.",
     badge: "Founder & Co-Founder",
     category: "Founder & Co-Founder",
   },
@@ -533,8 +533,8 @@ const CORE_TEAM_MEMBERS: TeamMember[] = [
     role: "Director",
     image: "/images/about/founder-aanchal.jpg",
     bio: "CA Aanchal Agawane is a Director and AI strategist who turns tech innovation into measurable business growth. With a foundation as a Chartered Accountant, she brings a disciplined, ROI-focused lens to AI adoption for global enterprises. Over the last decade, Aanchal has trained 10,000+ professionals across 12 countries including teams at Fortune 100 companies to help them move forward with AI.",
-    badge: "Founder & Co-Founder",
-    category: "Founder & Co-Founder",
+    badge: "Director",
+    category: "Board of Directors",
   },
   {
     name: "Dr. Tushar Kute",
@@ -728,7 +728,7 @@ export const CAMPUS_VISIT = {
   address:
     "2nd Floor, ABC Tiara, opposite Akurdi Railway Station Road, Pradhikaran, Nigdi, Pimpri-Chinchwad, Maharashtra 411035",
   email: "info@mindlyftai.com",
-  phone: "+91 9975670303",
+  phone: "+91 9960820303",
   ctaLabel: "Book a free counselling session",
   mapSrc:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7560.673552288859!2d73.76281667344641!3d18.648877565245808!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9a508295d79%3A0x290a04edf96f1893!2sABC%20Tiara!5e0!3m2!1sen!2sin!4v1780921043729!5m2!1sen!2sin",

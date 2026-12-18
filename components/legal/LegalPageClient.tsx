@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Scale, ShieldCheck } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
+import HeroBulletList from "@/components/HeroBulletList";
 import { LegalPageContent } from "@/content/legalData";
 
 interface LegalPageClientProps {
@@ -55,9 +56,10 @@ export default function LegalPageClient({ content }: LegalPageClientProps) {
                   {content.title}
                 </h1>
 
-                <p className="mt-3 text-[15.5px] sm:text-[17.5px] leading-[1.6] text-[#E7E4F6]/85">
-                  {content.subtitle}
-                </p>
+                <HeroBulletList
+                  className="mt-3 text-[15.5px] leading-[1.6] text-[#E7E4F6]/85 sm:text-[17.5px]"
+                  items={content.subtitle}
+                />
 
                 {/* Quick Clause Jump Pills */}
                 <div className="mt-6 flex flex-wrap gap-2">

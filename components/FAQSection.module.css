@@ -1,24 +1,24 @@
 .section {
-  padding: 64px 24px;
+  padding: 72px 24px;
   scroll-margin-top: 110px;
   color: #312d63;
   font-family: var(--font-poppins), "Poppins", Arial, sans-serif;
 }
 
 .container {
-  max-width: 1232px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
 .header {
   margin: 0 auto;
-  max-width: 900px;
+  max-width: 760px;
   text-align: center;
 }
 
 .title {
   margin: 0;
-  font-size: clamp(36px, 4vw, 60px);
+  font-size: clamp(32px, 3.6vw, 48px);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -27,15 +27,15 @@
 
 .rule {
   display: block;
-  width: 135px;
-  height: 7px;
-  margin: 24px auto 0;
+  width: 104px;
+  height: 5px;
+  margin: 20px auto 0;
   border-radius: 999px;
   background: linear-gradient(90deg, #534c9f 0%, #a9a2ea 100%);
 }
 
 .description {
-  margin: 20px auto 0;
+  margin: 22px auto 0;
   max-width: 720px;
   font-size: 16px;
   font-weight: 400;
@@ -45,14 +45,14 @@
 
 .list {
   display: grid;
-  gap: 22px;
-  margin-top: 60px;
+  gap: 14px;
+  margin-top: 46px;
 }
 
 .item {
   overflow: hidden;
   border: 1px solid #e7e4f6;
-  border-radius: 28px;
+  border-radius: 20px;
   background: linear-gradient(100deg, #ffffff 68%, #e7e4f6 100%);
   transition:
     border-color 180ms ease,
@@ -72,11 +72,11 @@
 
 .summary {
   display: flex;
-  min-height: 122px;
+  min-height: 78px;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 28px 34px;
+  padding: 20px 24px;
   cursor: pointer;
   list-style: none;
 }
@@ -92,7 +92,7 @@
 .question {
   margin: 0;
   flex: 1;
-  font-size: clamp(18px, 1.65vw, 24px);
+  font-size: clamp(17px, 1.45vw, 20px);
   font-weight: 400;
   line-height: 1.45;
   color: #312d63;
@@ -120,8 +120,8 @@
 }
 
 .answer {
-  padding: 0 34px 28px;
-  font-size: 16px;
+  padding: 0 24px 22px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 1.65;
   color: #403a82;
@@ -182,7 +182,7 @@
 
 @media (max-width: 640px) {
   .section {
-    padding: 48px 20px;
+    padding: 56px 18px;
   }
 
   .title {
@@ -202,7 +202,7 @@
 
   .list {
     gap: 14px;
-    margin-top: 36px;
+    margin-top: 32px;
   }
 
   .item {
@@ -210,9 +210,9 @@
   }
 
   .summary {
-    min-height: 82px;
-    gap: 16px;
-    padding: 20px;
+    min-height: 72px;
+    gap: 12px;
+    padding: 18px;
   }
 
   .question {
@@ -220,7 +220,7 @@
   }
 
   .answer {
-    padding: 0 20px 20px;
+    padding: 0 18px 18px;
     font-size: 15px;
   }
 }

@@ -20,7 +20,7 @@ export default function TrainingHubSection() {
           className="text-center"
         >
           <h2 className="text-[30px] sm:text-[39.5px] font-extrabold tracking-tight text-[#312D63]">
-            Mindlyft is Industry Training Hub
+            MindLyft AI is an Industry Training Hub
           </h2>
           <p className="mt-2.5 text-[20px] sm:text-[24.9px] font-medium text-[#403A82]">
             Why Choose MindLyft AI for AI Training in Pune?

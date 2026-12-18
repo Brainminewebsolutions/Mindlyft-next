@@ -219,7 +219,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What is the total fee? Is EMI available?",
     answer:
-      "We offer a single clear program fee covering 120 hours of instruction, projects, career support, and Jumbo Pass access, with flexible EMI options. Book a free demo or call +91 9975670303 for current cohort scholarship & EMI details.",
+      "We offer a single clear program fee covering 120 hours of instruction, projects, career support, and Jumbo Pass access, with flexible EMI options. Book a free demo or call +91 9960820303 for current cohort scholarship & EMI details.",
   },
   {
     question: "What will I be able to build at the end?",

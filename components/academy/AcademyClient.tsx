@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import FAQSection from "@/components/FAQSection";
+import HeroBulletList from "@/components/HeroBulletList";
 import {
   ACADEMY_CHALLENGE,
   ACADEMY_CTA,
@@ -249,14 +250,17 @@ export default function AcademyClient() {
                   </span>
                 </motion.h1>
 
-                <motion.p
+                <motion.div
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.14 }}
-                  className="mt-4 mx-auto max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-[#E7E4F6]/88 sm:text-[16px] xl:text-[17px]"
+                  className="mx-auto max-w-[590px]"
                 >
-                  {ACADEMY_HERO.description}
-                </motion.p>
+                  <HeroBulletList
+                    className="mt-4 text-[14.5px] font-normal leading-[1.6] text-[#E7E4F6]/88 sm:text-[16px] xl:text-[17px]"
+                    items={ACADEMY_HERO.description}
+                  />
+                </motion.div>
 
                 <motion.div
                   initial={{ opacity: 0, y: 14 }}
@@ -1083,7 +1087,6 @@ export default function AcademyClient() {
 
               <FAQSection
                 id="faq"
-                className="!py-0"
                 items={ACADEMY_FAQS}
                 description="Still unsure which track matches your experience? Book a quick callback with our academic advisors."
                 action={{
