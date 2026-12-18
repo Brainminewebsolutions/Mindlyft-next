@@ -287,11 +287,6 @@ export const PARTNERS_DATA = {
       subtitle: "Science, AI & Future Skills Innovation",
       image: "/images/about/partner-homi.png",
     },
-    {
-      name: "Kalam Centre",
-      subtitle: "Dr. A.P.J. Abdul Kalam Centre",
-      image: "/images/kalamcenter%20logo.png",
-    },
   ] as PartnerCard[],
   collaborationsEyebrow: "Our Members Work With",
   collaborationsHeading: "Strategic Collaborations Driving AI Innovation",

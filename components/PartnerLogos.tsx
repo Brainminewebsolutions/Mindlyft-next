@@ -2,7 +2,6 @@ import Image from "next/image";
 
 const PARTNERS = [
   { src: "/images/cdaclogo.jpeg", name: "C-DAC ACTS" },
-  { src: "/images/kalamcenter%20logo.png", name: "Kalam Centre" },
   { src: "/images/c3ihub.png", name: "C3iHub, IIT Kanpur" },
 ];
 
