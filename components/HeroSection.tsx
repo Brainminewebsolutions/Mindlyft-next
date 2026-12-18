@@ -285,7 +285,7 @@ export default function HeroSection({
 
             <PartnerLogos
               dark
-              className="mt-5 justify-center sm:mt-6 lg:justify-start"
+              className="mt-6 pb-3 justify-center sm:mt-7 lg:justify-start"
             />
           </motion.div>
 

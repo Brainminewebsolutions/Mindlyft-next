@@ -8,24 +8,30 @@ const PARTNERS = [
 export default function PartnerLogos({
   className = "",
   dark = false,
+  centered = false,
 }: {
   className?: string;
   dark?: boolean;
+  centered?: boolean;
 }) {
   return (
     <div
-      className={`flex w-full flex-col items-center sm:w-fit sm:items-start ${className}`}
+      className={`flex w-full flex-col items-center !pb-2 ${
+        centered ? "mx-auto sm:items-center" : "sm:w-fit sm:items-start"
+      } ${className}`}
     >
       <p
-        className={`mb-2 text-center text-[11px] font-semibold leading-tight sm:text-left sm:text-xs ${
-          dark ? "text-white/85" : "text-[#312D63]/80"
-        }`}
+        className={`!mb-3.5 text-center text-[11.5px] font-semibold leading-tight sm:text-xs ${
+          centered ? "text-center" : "sm:text-left"
+        } ${dark ? "text-white/85" : "text-[#312D63]/80"}`}
       >
         Courses offered at MindLyft AI by
       </p>
       <div
         aria-label="Institutional partners"
-        className="flex w-full flex-nowrap items-stretch justify-center gap-2 sm:w-fit sm:justify-start sm:gap-3"
+        className={`flex w-full flex-nowrap items-stretch justify-center gap-2.5 sm:w-fit sm:gap-3.5 ${
+          centered ? "justify-center" : "sm:justify-start"
+        }`}
       >
         {PARTNERS.map((partner) => (
           <div

@@ -230,10 +230,6 @@ export default function WorkshopDetailClient({
     layerCount < 1 ? 0 : layerCount < 3 ? 1 : layerCount < 5 ? 2 : 3;
   const ringOffset = 314.16 - (314.16 * promptPct) / 100;
 
-  const dateParts = workshop.date.split(" ");
-  const ticketDay = dateParts[0] ?? "28";
-  const ticketMonthYear = dateParts.slice(1).join(" ").toUpperCase() || "JAN 2027";
-
   const marqueeRow1 = [...workshop.marqueeItems, ...workshop.marqueeItems];
   const marqueeRow2 = [
     ...workshop.marqueeSubItems,
@@ -268,7 +264,7 @@ export default function WorkshopDetailClient({
             ref={heroRef}
             onMouseMove={handleHeroMouseMove}
             onMouseLeave={handleHeroMouseLeave}
-            className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] pt-7 pb-10 text-white sm:pt-9 sm:pb-12"
+            className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] pt-12 pb-14 text-white sm:pt-16 sm:pb-16"
           >
             <WorkshopNetworkCanvas />
 
@@ -322,7 +318,7 @@ export default function WorkshopDetailClient({
                   </a>
                 </div>
 
-                <PartnerLogos dark className="mt-6 justify-start" />
+                <PartnerLogos dark className="mt-8 pb-1 justify-start" />
               </div>
 
               {/* Clean Full-Color Glassmorphic 3D Tilt Card + Floating Prompt Terminal */}
@@ -527,15 +523,15 @@ export default function WorkshopDetailClient({
 
                 <div className="flex flex-col justify-between gap-5 border-t-[3px] border-dashed border-[#E7E4F6]/40 p-8 text-center lg:border-l-[3px] lg:border-t-0">
                   <div>
-                    <div className="text-[56px] font-extrabold leading-[0.9]">
-                      {ticketDay}
-                      <small className="mt-1 block text-[19px] tracking-[0.2em] text-[#E7E4F6]">
-                        {ticketMonthYear}
+                    <div className="text-[52px] font-extrabold leading-[0.95]">
+                      {workshop.durationHours}h
+                      <small className="mt-1 block text-[17px] tracking-[0.2em] text-[#E7E4F6]">
+                        HANDS-ON
                       </small>
                     </div>
                   </div>
-                  <div className="font-mono text-[15px]">
-                    {workshop.time} · {workshop.durationHours} HRS
+                  <div className="font-mono text-[14px] uppercase tracking-wider">
+                    {workshop.mode} · {workshop.fee}
                   </div>
                   <div
                     aria-hidden="true"
@@ -551,8 +547,12 @@ export default function WorkshopDetailClient({
               {/* Bento Grid with Icons & Animated Akurdi Campus Map */}
               <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
                 {[
-                  { icon: Calendar, label: "Date", value: workshop.date },
-                  { icon: Clock, label: "Time", value: workshop.time },
+                  {
+                    icon: Clock,
+                    label: "Duration",
+                    value: `${workshop.durationHours} hrs`,
+                  },
+                  { icon: Sparkles, label: "Fee", value: workshop.fee },
                   { icon: MapPin, label: "Mode", value: workshop.mode },
                   { icon: Globe, label: "Language", value: workshop.language },
                 ].map((tile) => {
@@ -866,7 +866,7 @@ export default function WorkshopDetailClient({
                         {w.title}
                       </h3>
                       <p className="flex-1 text-[14.5px] text-[#403A82]">
-                        {w.description} {w.date} · {w.instructor}.
+                        {w.description} {w.instructor}.
                       </p>
                       <span className="mt-4 inline-flex items-center gap-1 font-extrabold text-[#534C9F] transition-transform duration-200 group-hover:translate-x-1.5">
                         View Details <ArrowRight className="h-4 w-4" />

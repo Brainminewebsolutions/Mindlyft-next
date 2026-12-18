@@ -10,7 +10,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { Calendar, Clock, User } from "lucide-react";
+import { User } from "lucide-react";
 import { COURSES } from "@/content/homepageData";
 
 interface CoursesSectionProps {
@@ -336,7 +336,7 @@ export default function CoursesSection({
                       }}
                     >
                       {/* Left Content — Original Card Size & Typography */}
-                      <div className="flex w-[48.5%] flex-col justify-between px-6 py-7 lg:px-9 lg:py-9 text-white">
+                      <div className="flex w-[48.5%] flex-col justify-center gap-5 px-6 py-7 lg:px-9 lg:py-9 text-white">
                         <div>
                           <h3 className="text-[19px] lg:text-[20px] font-bold leading-[1.34] text-white">
                             {course.title}
@@ -346,14 +346,6 @@ export default function CoursesSection({
                           </p>
 
                           <ul className="mt-4 lg:mt-5 space-y-2 text-[14px] lg:text-[15px] text-[#F8F7FB]/90">
-                            <li className="flex items-center gap-2.5">
-                              <Calendar className="h-4 w-4 text-[#E7E4F6]/75 shrink-0" />
-                              <span>{course.date}</span>
-                            </li>
-                            <li className="flex items-center gap-2.5">
-                              <Clock className="h-4 w-4 text-[#E7E4F6]/75 shrink-0" />
-                              <span>{course.time}</span>
-                            </li>
                             <li className="flex items-center gap-2.5">
                               <User className="h-4 w-4 text-[#E7E4F6]/75 shrink-0" />
                               <span>{course.instructor}</span>
@@ -436,14 +428,6 @@ export default function CoursesSection({
                       {COURSES[activeIndex].description}
                     </p>
                     <div className="mt-4 space-y-1.5 text-sm text-[#F8F7FB]/90">
-                      <div className="flex items-center gap-2">
-                        <Calendar className="h-4 w-4 text-[#E7E4F6]/75" />
-                        <span>{COURSES[activeIndex].date}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Clock className="h-4 w-4 text-[#E7E4F6]/75" />
-                        <span>{COURSES[activeIndex].time}</span>
-                      </div>
                       <div className="flex items-center gap-2">
                         <User className="h-4 w-4 text-[#E7E4F6]/75" />
                         <span>{COURSES[activeIndex].instructor}</span>

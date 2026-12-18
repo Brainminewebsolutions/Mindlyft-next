@@ -87,9 +87,6 @@ export default function WorkshopsSection() {
                           <p className="line-clamp-4 text-[12.3px] leading-[1.48] text-white/90 sm:line-clamp-none">
                             {item.description}
                           </p>
-                          <p className="mt-2.5 text-[12.3px] font-medium text-white/95">
-                            {item.dateTime}
-                          </p>
                         </div>
 
                         <span className="max-w-full whitespace-normal break-words rounded-full bg-white px-4 py-1.5 text-[12px] font-semibold leading-snug text-black shadow-sm sm:max-w-[48%] sm:text-center sm:text-[13px]">
@@ -144,9 +141,6 @@ export default function WorkshopsSection() {
                         {item.description}
                       </p>
                       <div className="mt-3 flex flex-col items-start gap-2">
-                        <span className="text-xs text-white/85">
-                          {item.dateTime}
-                        </span>
                         <span className="max-w-full whitespace-normal break-words rounded-full bg-white px-3 py-1 text-xs font-semibold leading-snug text-black">
                           {instructorName(item.instructor)}
                         </span>

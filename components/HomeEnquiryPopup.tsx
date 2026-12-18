@@ -7,7 +7,6 @@ import {
   ArrowRight,
   CheckCircle2,
   GraduationCap,
-  ShieldCheck,
   X,
 } from "lucide-react";
 import PartnerLogos from "@/components/PartnerLogos";
@@ -238,11 +237,7 @@ export default function HomeEnquiryPopup() {
                   </form>
 
                   <div className="home-enquiry-dialog__partners mt-5 border-t border-[#E7E4F6] pt-4">
-                    <div className="mb-1 flex items-center justify-center gap-2 text-xs font-semibold text-[#625F86]">
-                      <ShieldCheck className="h-4 w-4 text-[#534C9F]" />
-                      Institutional collaborators
-                    </div>
-                    <PartnerLogos className="mt-2 gap-2" />
+                    <PartnerLogos centered className="mt-1" />
                   </div>
                 </>
               )}

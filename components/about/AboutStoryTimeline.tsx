@@ -292,22 +292,6 @@ export default function AboutStoryTimeline() {
                       </p>
                     )}
 
-                    <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      {item.metrics.map((m) => (
-                        <div
-                          key={m.label}
-                          className="rounded-[12px] border border-[#534C9F]/15 bg-[#F8F7FB] px-3 py-2.5 text-center transition-colors duration-200 group-hover:border-[#534C9F]/30"
-                        >
-                          <div className="text-[18px] sm:text-[19px] font-extrabold text-[#312D63]">
-                            {m.value}
-                          </div>
-                          <div className="mt-0.5 text-[11px] font-medium text-[#403A82]/85">
-                            {m.label}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
                     <div className="mt-6">
                       <Link
                         href={item.ctaHref}

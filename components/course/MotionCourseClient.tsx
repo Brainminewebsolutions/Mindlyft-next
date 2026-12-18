@@ -773,7 +773,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           {/* HERO SECTION */}
           <section
             id="top"
-            className="js-hero relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] !pt-8 !pb-10 text-white sm:!pt-10 sm:!pb-12"
+            className="js-hero relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] !pt-16 !pb-16 text-white sm:!pt-20 sm:!pb-20"
           >
             <CourseHeroBackdrop />
 
@@ -805,10 +805,12 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     )}
                   </h1>
 
-                  <HeroBulletList
-                    className="js-hero-lead mt-4 max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-slate-300/95 sm:text-[16px] xl:text-[17px]"
-                    items={program.description}
-                  />
+                  <div className="js-hero-lead !mt-5">
+                    <HeroBulletList
+                      className="max-w-[590px] text-[14.5px] font-normal leading-[1.6] text-slate-300/95 sm:text-[16px] xl:text-[17px]"
+                      items={program.description}
+                    />
+                  </div>
 
                   <div className="js-hero-btns mt-8 flex flex-wrap lg:flex-nowrap items-center gap-2.5">
                     <a
@@ -839,7 +841,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     )}
                   </div>
 
-                  <PartnerLogos dark className="mt-7 justify-start" />
+                  <PartnerLogos dark className="mt-8 pb-1 justify-start" />
                 </div>
 
                 {/* Dark Glass Curriculum Constellation Stage */}

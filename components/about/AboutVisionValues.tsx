@@ -161,22 +161,6 @@ export default function AboutVisionValues() {
                   {VISION_MISSION.vision.description}
                 </p>
               </div>
-
-              <div className="relative z-10 mt-7 grid grid-cols-3 gap-3 pt-5 border-t border-white/15">
-                {VISION_MISSION.enterpriseStats.map((st) => (
-                  <div
-                    key={st.label}
-                    className="rounded-[14px] border border-white/15 bg-white/[0.08] px-3 py-3.5 text-center backdrop-blur-sm transition-colors duration-200 hover:border-sky-300/45 hover:bg-white/[0.13]"
-                  >
-                    <div className="text-[22px] sm:text-[28px] font-extrabold leading-none text-white">
-                      {st.value}
-                    </div>
-                    <div className="mt-1.5 text-[11.5px] sm:text-[12px] font-medium text-[#E7E4F6]/90">
-                      {st.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
             </motion.div>
 
             {/* Mission Execution 2x2 Grid */}

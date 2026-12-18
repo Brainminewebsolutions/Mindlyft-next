@@ -65,7 +65,7 @@ export type TeamCategoryKey =
   | "All"
   | "Founder & Co-Founder"
   | "Advisors"
-  | "Board of Directors"
+  | "Directors"
   | "Experts"
   | "Upskill Faculty";
 
@@ -501,7 +501,7 @@ export const TEAM_CATEGORIES: TeamCategoryKey[] = [
   "All",
   "Founder & Co-Founder",
   "Advisors",
-  "Board of Directors",
+  "Directors",
   "Experts",
   "Upskill Faculty",
 ];
@@ -512,7 +512,6 @@ const CORE_TEAM_MEMBERS: TeamMember[] = [
     role: "Founder & MD | Vice President at Kalam Center",
     image: "/images/about/founder-pooja.jpg",
     bio: "Pooja Ahire is the Founder and Managing Director of MindLyft AI, focused on making Artificial Intelligence accessible to all through practical, student-centered education. With a Political Science background, she promotes curiosity-driven learning. She also serves as Vice President at Kalam Centre, youth empowerment and innovation initiatives.",
-    badge: "Founder & Co-Founder",
     category: "Founder & Co-Founder",
   },
   {
@@ -520,7 +519,6 @@ const CORE_TEAM_MEMBERS: TeamMember[] = [
     role: "Co-Founder & Director | Director at Dnyandeep Academy",
     image: "/images/about/founder-mahesh.jpg",
     bio: "Adv. Mahesh R. Shinde is an educator, author, and mentor with academic qualifications in Agriculture, Economics, and Law from SPPU, Pune. He has authored 12+ widely referenced books for UPSC and MPSC aspirants and actively guides students preparing for Civil Services examinations. As Founder & Director of Dnyandeep Academy, Pune, he has built a strong presence in the education sector.",
-    badge: "Founder & Co-Founder",
     category: "Founder & Co-Founder",
   },
   {
@@ -529,7 +527,7 @@ const CORE_TEAM_MEMBERS: TeamMember[] = [
     image: "/images/about/founder-aanchal.jpg",
     bio: "CA Aanchal Agawane is a Director and AI strategist who turns tech innovation into measurable business growth. With a foundation as a Chartered Accountant, she brings a disciplined, ROI-focused lens to AI adoption for global enterprises. Over the last decade, Aanchal has trained 10,000+ professionals across 12 countries including teams at Fortune 100 companies to help them move forward with AI.",
     badge: "Director",
-    category: "Board of Directors",
+    category: "Directors",
   },
   {
     name: "Dr. Tushar Kute",
@@ -560,23 +558,23 @@ const CORE_TEAM_MEMBERS: TeamMember[] = [
     role: "Software Engineer | SGI",
     image: "/images/about/board-shubham.jpg",
     bio: "Shubham Jadhav is a software Engineer with 5 years of experience in AI, Advanced Software Systems and Intelligent System Designs. He has successfully led and contributed to multiple high-impact projects focused on automation and machine learning projects, developing scalable and enable intelligent digital transformation.",
-    badge: "Board of Directors",
-    category: "Board of Directors",
+    badge: "Directors",
+    category: "Directors",
   },
   {
     name: "Ms. Rutuja Botre",
     role: "MS Petroleum Engineering | Texas A & M | USA",
     image: "/images/about/board-rutuja.jpg",
     bio: "Rutuja Botre is a Petroleum Engineer with an M.S. in Petroleum Engineering from Texas A&M University,USA. She has two years of experience as a Production Engineer in the oil industry, specializing in reservoir engineering, production optimization, and data-driven analysis. Her work includes applying neural networks to oil production forecasting.",
-    badge: "Board of Directors",
-    category: "Board of Directors",
+    badge: "Directors",
+    category: "Directors",
   },
   {
     name: "Ms. Ashwini Andhale",
     role: "Instrumental Engineer COEP | XLRI, Management",
     image: "/images/about/board-ashwini.jpg",
-    badge: "Board of Directors",
-    category: "Board of Directors",
+    badge: "Directors",
+    category: "Directors",
   },
   {
     name: "Mrs. Ishika",
@@ -634,9 +632,7 @@ export const TEAM_BY_CATEGORY: Record<TeamCategoryKey, TeamMember[]> = {
     (m) => m.category === "Founder & Co-Founder"
   ),
   Advisors: CORE_TEAM_MEMBERS.filter((m) => m.category === "Advisors"),
-  "Board of Directors": CORE_TEAM_MEMBERS.filter(
-    (m) => m.category === "Board of Directors"
-  ),
+  Directors: CORE_TEAM_MEMBERS.filter((m) => m.category === "Directors"),
   Experts: CORE_TEAM_MEMBERS.filter((m) => m.category === "Experts"),
   "Upskill Faculty": CORE_TEAM_MEMBERS.filter(
     (m) => m.category === "Upskill Faculty"

@@ -213,7 +213,7 @@ export default function WorkshopsMainClient() {
             ref={heroRef}
             onMouseMove={handleHeroMouseMove}
             onMouseLeave={handleHeroMouseLeave}
-            className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] pt-8 pb-10 text-white sm:pt-10 sm:pb-12"
+            className="relative overflow-hidden bg-gradient-to-br from-[#09081B] via-[#121033] to-[#1B174A] pt-12 pb-14 text-white sm:pt-16 sm:pb-16"
           >
             <WorkshopNetworkCanvas />
 
@@ -262,7 +262,7 @@ export default function WorkshopsMainClient() {
                   </a>
                 </div>
 
-                <PartnerLogos dark className="mt-7 justify-start" />
+                <PartnerLogos dark className="mt-8 pb-1 justify-start" />
               </div>
 
               {/* Clean Full-Color Glassmorphic 3D Tilt Showcase */}
@@ -380,7 +380,7 @@ export default function WorkshopsMainClient() {
                 {
                   value: (
                     <>
-                      <AnimatedCounter target={15} />+
+                      <AnimatedCounter target={50} />+
                     </>
                   ),
                   label: "Past workshops",
@@ -846,10 +846,6 @@ export default function WorkshopsMainClient() {
 
                           <div className="mt-5 border-t border-[#E7E4F6] pt-4 text-[13.5px] text-[#403A82]">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                              <span className="inline-flex items-center gap-1.5">
-                                <Calendar className="h-3.5 w-3.5 text-[#534C9F]" />
-                                {w.date}
-                              </span>
                               <span className="inline-flex items-center gap-1.5">
                                 <Clock className="h-3.5 w-3.5 text-[#534C9F]" />
                                 {w.duration}

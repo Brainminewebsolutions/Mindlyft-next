@@ -3,7 +3,6 @@
 import React from "react";
 import SiteLayout from "@/components/SiteLayout";
 import AboutHero from "@/components/about/AboutHero";
-import AboutMetricsSection from "@/components/about/AboutMetricsSection";
 import AboutStoryTimeline from "@/components/about/AboutStoryTimeline";
 import AboutVisionValues from "@/components/about/AboutVisionValues";
 import AboutExpertisePartners from "@/components/about/AboutExpertisePartners";
@@ -17,7 +16,6 @@ export default function AboutClient() {
           <AboutHero
             onBookCounselling={() => openCounselling("About MindLyft AI")}
           />
-          <AboutMetricsSection />
           <AboutStoryTimeline />
           <AboutVisionValues />
           <AboutExpertisePartners />

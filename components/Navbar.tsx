@@ -271,7 +271,7 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
               isHomeTop ? "text-white" : "text-[#312D63]"
             }`}
           >
-            MindLyftAI
+            MindLyft AI
           </span>
         </Link>
 

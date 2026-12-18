@@ -375,7 +375,7 @@ export default function AboutHero({ onBookCounselling }: AboutHeroProps) {
 
           <button
             type="button"
-            onClick={() => jumpTo("impact-metrics")}
+            onClick={() => jumpTo("our-story")}
             className="group hidden md:inline-flex items-center gap-2.5 text-[13px] font-medium text-[#E7E4F6]/85 transition-colors hover:text-white cursor-pointer"
           >
             <span>Scroll to explore our journey</span>

@@ -153,7 +153,7 @@ export default function StudentAuthPage({ mode }: { mode: AuthMode }) {
         <div className="relative z-10 flex items-center justify-between gap-3">
           <Link
             href="/"
-            aria-label="MindLyftAI home"
+            aria-label="MindLyft AI home"
             className="inline-flex items-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
           >
             <Image
@@ -166,7 +166,7 @@ export default function StudentAuthPage({ mode }: { mode: AuthMode }) {
               className="h-10 w-10 object-contain sm:h-12 sm:w-12"
             />
             <span className="ml-2 font-[family-name:var(--font-lora)] text-[21px] font-semibold tracking-[-0.03em] text-white sm:text-[24px]">
-              MindLyftAI
+              MindLyft AI
             </span>
           </Link>
           <Link
