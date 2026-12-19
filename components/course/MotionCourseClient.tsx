@@ -334,16 +334,16 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
     () => [
       ...(hasOutcomes ? [{ id: "outcomes", label: "Outcomes" }] : []),
       ...(brochure ? [{ id: "program-highlights", label: "Program" }] : []),
-      ...(brochure ? [{ id: "placement", label: "Placement" }] : []),
       ...(hasSyllabus && brochure ? [{ id: "curriculum", label: "Curriculum" }] : []),
       ...(hasSyllabus ? [{ id: "syllabus", label: "Syllabus" }] : []),
       ...(hasTools ? [{ id: "tools", label: "Tools" }] : []),
-      { id: "fees", label: "Fees" },
       ...(brochure ? [{ id: "methodology", label: "Methodology" }] : []),
-      ...(brochure ? [{ id: "batches", label: "Batch" }] : []),
-      ...(hasCareers ? [{ id: "careers", label: "Careers" }] : []),
-      ...(hasWhy ? [{ id: "why", label: "Why Us" }] : []),
       ...(hasInstructor ? [{ id: "instructor", label: "Instructor" }] : []),
+      ...(brochure ? [{ id: "placement", label: "Placement" }] : []),
+      ...(hasWhy ? [{ id: "why", label: "Why Us" }] : []),
+      { id: "fees", label: "Fees" },
+      ...(brochure ? [{ id: "batches", label: "Batch" }] : []),
+      { id: "enquire", label: "Enquire" },
       ...(hasFaqs ? [{ id: "faq", label: "FAQ" }] : []),
     ],
     [
@@ -351,7 +351,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
       hasOutcomes,
       hasSyllabus,
       hasTools,
-      hasCareers,
       hasWhy,
       hasInstructor,
       hasFaqs,
@@ -980,109 +979,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
             </div>
           </section>
 
-          {/* BOOK FREE DEMO & ENQUIRE */}
-          <section className={styles.soft} id="enquire">
-            <div className={`${styles.wrap} ${styles.two}`}>
-              <header className={styles.hd}>
-                <SplitHeading
-                  text={
-                    brochure
-                      ? "Enquire About This Program"
-                      : "Book A Free Demo & Enquire"
-                  }
-                />
-                <p>
-                  {brochure
-                    ? "Share your details and our team will contact you about the upcoming batch."
-                    : "Tell us a little about yourself and the batch you prefer."}
-                </p>
-              </header>
-              <form
-                onSubmit={handleFormSubmit}
-                className={`${styles.card} ${styles.glow} ${styles.form} js-glow js-form-card`}
-              >
-                <label>
-                  Full Name
-                  <input
-                    name="Name"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    autoComplete="name"
-                    placeholder="Enter your full name"
-                  />
-                </label>
-                <label>
-                  Mobile (WhatsApp)
-                  <input
-                    name="Mobile"
-                    type="tel"
-                    required
-                    value={mobile}
-                    onChange={(e) => setMobile(e.target.value)}
-                    autoComplete="tel"
-                    placeholder="Enter your mobile number"
-                  />
-                </label>
-                <label>
-                  Email
-                  <input
-                    name="Email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    placeholder="Enter your email address"
-                  />
-                </label>
-                <label>
-                  I Am A…
-                  <select name="Role">
-                    {(brochure?.targetAudience ?? [
-                      "Final-year student / Fresher",
-                      "Working developer",
-                      "Career switcher",
-                      "Business / Non-Tech professional",
-                    ]).map((audience) => (
-                      <option key={audience}>{audience}</option>
-                    ))}
-                  </select>
-                </label>
-                <label className={styles.full}>
-                  {brochure ? "Upcoming Batch Schedule" : "Preferred Batch"}
-                  {brochure ? (
-                    <input name="Batch" value={selectedBatch} readOnly />
-                  ) : (
-                    <select
-                      name="Batch"
-                      value={batch}
-                      onChange={(e) => setBatch(e.target.value)}
-                    >
-                      <option value="Weekday">Weekday</option>
-                      <option value="Weekend">Weekend</option>
-                    </select>
-                  )}
-                </label>
-                <button
-                  type="submit"
-                  disabled={formSubmitting}
-                  className={`${styles.btn} ${styles.btnSolid} ${styles.full} js-mag`}
-                >
-                  {formSubmitting
-                    ? "Sending…"
-                    : brochure
-                      ? "Send Enquiry"
-                      : "Book My Free Demo"}
-                </button>
-                {formError && <p className={`${styles.note} ${styles.full}`} role="alert">{formError}</p>}
-                <p className={`${styles.note} ${styles.full}`} role="status">
-                  {formSent
-                    ? `Thank you, ${name}! Our admissions mentor will reach out on ${mobile} regarding ${program.title} (${selectedBatch}).`
-                    : ""}
-                </p>
-              </form>
-            </div>
-          </section>
-
           {/* FLOATING STICKY SCROLL-SPY PILL TABS */}
           <nav className={`${styles.tabs} js-tabs`} aria-label="Page sections">
             <div className={`${styles.tabsIn} js-tabs-in`}>
@@ -1094,92 +990,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
               ))}
             </div>
           </nav>
-
-          {brochure && (
-            <>
-              <section id="program-highlights" data-spy>
-                <div className={styles.wrap}>
-                  <header className={styles.hd}>
-                    <SplitHeading text="Program Highlights & Target Audience" />
-                    <p>
-                      A practical program for learners at different stages of
-                      their AI journey.
-                    </p>
-                  </header>
-                  <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 items-stretch gap-6 max-w-[1080px] mx-auto js-stag">
-                    <article className={`${styles.card} ${styles.glow} js-glow !p-7 sm:!p-8 flex flex-col`}>
-                      <h3 className="mb-5 pb-3 border-b border-[#EAE7F8] text-xl font-bold text-[#312D63]">
-                        Program Highlights
-                      </h3>
-                      <ul
-                        className={`grid grid-cols-1 ${
-                          brochure.highlights.length > 6 ? "sm:grid-cols-2 gap-x-5" : ""
-                        } gap-y-3.5`}
-                      >
-                        {brochure.highlights.map((highlight) => (
-                          <li
-                            key={highlight}
-                            className="flex items-start gap-2.5 text-[15px] leading-relaxed"
-                          >
-                            <span
-                              aria-hidden="true"
-                              className="mt-[8px] h-2 w-2 shrink-0 rounded-full bg-[#534C9F]"
-                            />
-                            <span>{highlight}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
-                    <article className={`${styles.card} ${styles.glow} js-glow !p-7 sm:!p-8 flex flex-col`}>
-                      <h3 className="mb-5 pb-3 border-b border-[#EAE7F8] text-xl font-bold text-[#312D63]">
-                        Who This Is For
-                      </h3>
-                      <ul className="flex flex-wrap gap-3">
-                        {brochure.targetAudience.map((audience) => (
-                          <li
-                            key={audience}
-                            className="rounded-full border border-[#D6D2F0] bg-[#F8F7FB] px-4 py-2 text-sm font-semibold text-[#312D63]"
-                          >
-                            {audience}
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
-                  </div>
-                </div>
-              </section>
-
-              <section className={styles.soft} id="placement" data-spy>
-                <div className={styles.wrap}>
-                  <header className={styles.hd}>
-                    <SplitHeading text="Placement Support" />
-                  </header>
-                  <div className={`${styles.g2} js-stag`}>
-                    <article className={`${styles.card} ${styles.glow} js-glow`}>
-                      <h3 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
-                        Placement Assistance
-                      </h3>
-                      <p className="mt-3 text-lg font-semibold">
-                        {brochure.placementSupport.assistance}
-                      </p>
-                    </article>
-                    <article className={`${styles.card} ${styles.glow} js-glow`}>
-                      <h3 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
-                        Placement Commitment
-                      </h3>
-                      <p className="mt-3 text-lg font-semibold">
-                        {brochure.placementSupport.commitment}
-                      </p>
-                    </article>
-                  </div>
-                  <div className="mt-6 rounded-xl border border-[#D6D2F0] border-l-4 border-l-[#534C9F] bg-white px-5 py-4 text-[14.5px] leading-relaxed shadow-[0_8px_24px_rgba(49,45,99,0.05)]">
-                    <strong className="text-[#312D63]">Note:</strong>{" "}
-                    {brochure.placementSupport.note}
-                  </div>
-                </div>
-              </section>
-            </>
-          )}
 
           {/* OUTCOMES */}
           {hasOutcomes && (
@@ -1274,6 +1084,61 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                 </div>
               </div>
             </section>
+          )}
+
+          {brochure && (
+            <section id="program-highlights" data-spy>
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Program Highlights & Target Audience" />
+                  <p>
+                    A practical program for learners at different stages of
+                    their AI journey.
+                  </p>
+                </header>
+                <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 items-stretch gap-6 max-w-[1080px] mx-auto js-stag">
+                  <article className={`${styles.card} ${styles.glow} js-glow !p-7 sm:!p-8 flex flex-col`}>
+                    <h3 className="mb-5 pb-3 border-b border-[#EAE7F8] text-xl font-bold text-[#312D63]">
+                      Program Highlights
+                    </h3>
+                    <ul
+                      className={`grid grid-cols-1 ${
+                        brochure.highlights.length > 6 ? "sm:grid-cols-2 gap-x-5" : ""
+                      } gap-y-3.5`}
+                    >
+                      {brochure.highlights.map((highlight) => (
+                        <li
+                          key={highlight}
+                          className="flex items-start gap-2.5 text-[15px] leading-relaxed"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-[8px] h-2 w-2 shrink-0 rounded-full bg-[#534C9F]"
+                          />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                  <article className={`${styles.card} ${styles.glow} js-glow !p-7 sm:!p-8 flex flex-col`}>
+                    <h3 className="mb-5 pb-3 border-b border-[#EAE7F8] text-xl font-bold text-[#312D63]">
+                      Who This Is For
+                    </h3>
+                    <ul className="flex flex-wrap gap-3">
+                      {brochure.targetAudience.map((audience) => (
+                        <li
+                          key={audience}
+                          className="rounded-full border border-[#D6D2F0] bg-[#F8F7FB] px-4 py-2 text-sm font-semibold text-[#312D63]"
+                        >
+                          {audience}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </section>
+
           )}
 
           {brochure && hasSyllabus && (
@@ -1676,61 +1541,92 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
             </section>
           )}
 
-          {/* FEES, DURATION & BATCH DETAILS */}
-          <section className={styles.soft} id="fees" data-spy>
-            <div className={styles.wrap}>
-              <header className={styles.hd}>
-                <SplitHeading text="Fees, Duration And Batch Details" />
-              </header>
-              <div className={`${styles.two} ${styles.twoTop}`}>
-                <dl className="js-stag">
-                  {feeDetailCount.map((row) => (
-                    <div
-                      key={row.label}
-                      className={`${styles.card} ${styles.glow} js-glow`}
-                    >
-                      <dt>{row.label}</dt>
-                      <dd>{row.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <div className={`${styles.price} js-tilt js-price`}>
+          {/* YOUR INSTRUCTOR */}
+          {hasInstructor && (
+            <section id="instructor" data-spy>
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Your Instructor" />
+                </header>
+                <div
+                  className={`${styles.card} ${styles.glow} ${styles.whoI} js-glow js-who-i group`}
+                >
+                  <div className="relative h-[220px] w-[220px] shrink-0 overflow-hidden rounded-[22px] border-2 border-[#E7E4F6] shadow-md mx-auto">
+                    <Image
+                      src={instructorPhoto ?? "/images/course-instructor.jpg"}
+                      alt={program.instructor!.name}
+                      fill
+                      loading="eager"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
                   <div>
-                    <h3>Programme Fee</h3>
-                    {feeParsed.num !== null ? (
-                      <b
-                        data-n={feeParsed.num}
-                        data-pre={feeParsed.pre}
-                        data-suf={feeParsed.suf}
+                    <h3>{program.instructor!.name}</h3>
+                    <p className="mt-2">{program.instructor!.bio}</p>
+                    <ul className={styles.facts}>
+                      <li>
+                        <b>{getInitials(program.instructor!.name)}</b>{" "}
+                        {program.instructor!.teachingBadge}
+                      </li>
+                    </ul>
+                    <div className={styles.btns}>
+                      <a
+                        className={`${styles.btn} ${styles.btnSolid} js-mag`}
+                        href="#enquire"
                       >
-                        {program.feeAmount}
-                      </b>
-                    ) : (
-                      <b>{program.feeAmount}</b>
-                    )}
-                    {hasPlusGst && <span>+ GST</span>}
-                    <p>{program.feeNote}</p>
-                    <a
-                      className={`${styles.btn} ${styles.btnSolid} js-mag`}
-                      href="#enquire"
-                    >
-                      {program.primaryCtaLabel}
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openCounselling(`Fee & Batch Enquiry, ${program.title}`)
-                      }
-                      className={`${styles.btn} js-mag w-full`}
-                    >
-                      {program.secondaryCtaLabel}
-                    </button>
+                        {program.primaryCtaLabel}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openCounselling(
+                            `Talk to a Counsellor, ${program.title}`
+                          )
+                        }
+                        className={`${styles.btn} js-mag`}
+                      >
+                        Talk To A Counsellor
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
+          )}
+
+          {brochure && (
+            <section className={styles.soft} id="placement" data-spy>
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Placement Support" />
+                </header>
+                <div className={`${styles.g2} js-stag`}>
+                  <article className={`${styles.card} ${styles.glow} js-glow`}>
+                    <h3 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                      Placement Assistance
+                    </h3>
+                    <p className="mt-3 text-lg font-semibold">
+                      {brochure.placementSupport.assistance}
+                    </p>
+                  </article>
+                  <article className={`${styles.card} ${styles.glow} js-glow`}>
+                    <h3 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                      Placement Commitment
+                    </h3>
+                    <p className="mt-3 text-lg font-semibold">
+                      {brochure.placementSupport.commitment}
+                    </p>
+                  </article>
+                </div>
+                <div className="mt-6 rounded-xl border border-[#D6D2F0] border-l-4 border-l-[#534C9F] bg-white px-5 py-4 text-[14.5px] leading-relaxed shadow-[0_8px_24px_rgba(49,45,99,0.05)]">
+                  <strong className="text-[#312D63]">Note:</strong>{" "}
+                  {brochure.placementSupport.note}
+                </div>
+              </div>
+            </section>
+          )}
+
+          <CompaniesSection />
 
           {/* CAREER OPPORTUNITIES (IF PRESENT) */}
           {hasCareers && (
@@ -1816,58 +1712,61 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
             </section>
           )}
 
-          {/* YOUR INSTRUCTOR */}
-          {hasInstructor && (
-            <section id="instructor" data-spy>
-              <div className={styles.wrap}>
-                <header className={styles.hd}>
-                  <SplitHeading text="Your Instructor" />
-                </header>
-                <div
-                  className={`${styles.card} ${styles.glow} ${styles.whoI} js-glow js-who-i group`}
-                >
-                  <div className="relative h-[220px] w-[220px] shrink-0 overflow-hidden rounded-[22px] border-2 border-[#E7E4F6] shadow-md mx-auto">
-                    <Image
-                      src={instructorPhoto ?? "/images/course-instructor.jpg"}
-                      alt={program.instructor!.name}
-                      fill
-                      loading="eager"
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div>
-                    <h3>{program.instructor!.name}</h3>
-                    <p className="mt-2">{program.instructor!.bio}</p>
-                    <ul className={styles.facts}>
-                      <li>
-                        <b>{getInitials(program.instructor!.name)}</b>{" "}
-                        {program.instructor!.teachingBadge}
-                      </li>
-                    </ul>
-                    <div className={styles.btns}>
-                      <a
-                        className={`${styles.btn} ${styles.btnSolid} js-mag`}
-                        href="#enquire"
-                      >
-                        {program.primaryCtaLabel}
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openCounselling(
-                            `Talk to a Counsellor, ${program.title}`
-                          )
-                        }
-                        className={`${styles.btn} js-mag`}
-                      >
-                        Talk To A Counsellor
-                      </button>
+          {/* FEES, DURATION & BATCH DETAILS */}
+          <section className={styles.soft} id="fees" data-spy>
+            <div className={styles.wrap}>
+              <header className={styles.hd}>
+                <SplitHeading text="Fees, Duration And Batch Details" />
+              </header>
+              <div className={`${styles.two} ${styles.twoTop}`}>
+                <dl className="js-stag">
+                  {feeDetailCount.map((row) => (
+                    <div
+                      key={row.label}
+                      className={`${styles.card} ${styles.glow} js-glow`}
+                    >
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
                     </div>
+                  ))}
+                </dl>
+
+                <div className={`${styles.price} js-tilt js-price`}>
+                  <div>
+                    <h3>Programme Fee</h3>
+                    {feeParsed.num !== null ? (
+                      <b
+                        data-n={feeParsed.num}
+                        data-pre={feeParsed.pre}
+                        data-suf={feeParsed.suf}
+                      >
+                        {program.feeAmount}
+                      </b>
+                    ) : (
+                      <b>{program.feeAmount}</b>
+                    )}
+                    {hasPlusGst && <span>+ GST</span>}
+                    <p>{program.feeNote}</p>
+                    <a
+                      className={`${styles.btn} ${styles.btnSolid} js-mag`}
+                      href="#enquire"
+                    >
+                      {program.primaryCtaLabel}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openCounselling(`Fee & Batch Enquiry, ${program.title}`)
+                      }
+                      className={`${styles.btn} js-mag w-full`}
+                    >
+                      {program.secondaryCtaLabel}
+                    </button>
                   </div>
                 </div>
               </div>
-            </section>
-          )}
+            </div>
+          </section>
 
           {/* CHOOSE A BATCH */}
           <section
@@ -1978,7 +1877,108 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           </section>
 
           <TestimonialsSection />
-          <CompaniesSection />
+          {/* BOOK FREE DEMO & ENQUIRE */}
+          <section className={styles.soft} id="enquire" data-spy>
+            <div className={`${styles.wrap} ${styles.two}`}>
+              <header className={styles.hd}>
+                <SplitHeading
+                  text={
+                    brochure
+                      ? "Enquire About This Program"
+                      : "Book A Free Demo & Enquire"
+                  }
+                />
+                <p>
+                  {brochure
+                    ? "Share your details and our team will contact you about the upcoming batch."
+                    : "Tell us a little about yourself and the batch you prefer."}
+                </p>
+              </header>
+              <form
+                onSubmit={handleFormSubmit}
+                className={`${styles.card} ${styles.glow} ${styles.form} js-glow js-form-card`}
+              >
+                <label>
+                  Full Name
+                  <input
+                    name="Name"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    autoComplete="name"
+                    placeholder="Enter your full name"
+                  />
+                </label>
+                <label>
+                  Mobile (WhatsApp)
+                  <input
+                    name="Mobile"
+                    type="tel"
+                    required
+                    value={mobile}
+                    onChange={(e) => setMobile(e.target.value)}
+                    autoComplete="tel"
+                    placeholder="Enter your mobile number"
+                  />
+                </label>
+                <label>
+                  Email
+                  <input
+                    name="Email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="Enter your email address"
+                  />
+                </label>
+                <label>
+                  I Am A…
+                  <select name="Role">
+                    {(brochure?.targetAudience ?? [
+                      "Final-year student / Fresher",
+                      "Working developer",
+                      "Career switcher",
+                      "Business / Non-Tech professional",
+                    ]).map((audience) => (
+                      <option key={audience}>{audience}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className={styles.full}>
+                  {brochure ? "Upcoming Batch Schedule" : "Preferred Batch"}
+                  {brochure ? (
+                    <input name="Batch" value={selectedBatch} readOnly />
+                  ) : (
+                    <select
+                      name="Batch"
+                      value={batch}
+                      onChange={(e) => setBatch(e.target.value)}
+                    >
+                      <option value="Weekday">Weekday</option>
+                      <option value="Weekend">Weekend</option>
+                    </select>
+                  )}
+                </label>
+                <button
+                  type="submit"
+                  disabled={formSubmitting}
+                  className={`${styles.btn} ${styles.btnSolid} ${styles.full} js-mag`}
+                >
+                  {formSubmitting
+                    ? "Sending…"
+                    : brochure
+                      ? "Send Enquiry"
+                      : "Book My Free Demo"}
+                </button>
+                {formError && <p className={`${styles.note} ${styles.full}`} role="alert">{formError}</p>}
+                <p className={`${styles.note} ${styles.full}`} role="status">
+                  {formSent
+                    ? `Thank you, ${name}! Our admissions mentor will reach out on ${mobile} regarding ${program.title} (${selectedBatch}).`
+                    : ""}
+                </p>
+              </form>
+            </div>
+          </section>
 
           {/* FINAL DARK CTA */}
           <section

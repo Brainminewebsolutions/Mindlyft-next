@@ -17,13 +17,13 @@ export default function PartnerLogos({
   return (
     <div
       className={`flex w-full flex-col items-center !pb-2 ${
-        centered ? "mx-auto sm:items-center" : "sm:w-fit sm:items-start"
+        centered ? "mx-auto sm:items-center" : "sm:w-fit sm:items-center"
       } ${className}`}
     >
       <p
         className={`!mb-3.5 text-center text-[11.5px] font-semibold leading-tight sm:text-xs ${
-          centered ? "text-center" : "sm:text-left"
-        } ${dark ? "text-white/85" : "text-[#312D63]/80"}`}
+          dark ? "text-white/85" : "text-[#312D63]/80"
+        }`}
       >
         Courses offered at MindLyft AI by
       </p>

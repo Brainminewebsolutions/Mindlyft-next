@@ -77,9 +77,9 @@ export default function CoursesSection({
   );
 
   const animatedStep = useSpring(smoothStep, {
-    stiffness: 150,
-    damping: 30,
-    mass: 0.6,
+    stiffness: 110,
+    damping: 24,
+    mass: 0.7,
   });
   const trackY = useTransform(animatedStep, (val) => -val * STEP_STRIDE);
 
@@ -176,7 +176,7 @@ export default function CoursesSection({
   };
 
   return (
-    <section id="courses" className="relative pt-10 pb-2">
+    <section id="courses" className="relative pt-10 pb-0">
       {/* Heading Block scrolls naturally ABOVE the pinned number line */}
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-0">
         <motion.div
@@ -229,11 +229,16 @@ export default function CoursesSection({
               Visit Us in Akurdi, Pune
             </motion.a>
           </div>
+
+          <h3 className="mt-10 text-center text-[24px] sm:text-[32px] lg:text-[36px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#312D63]">
+            MindLyft AI{" "}
+            <span className="text-[#534C9F]">Signature Courses</span>
+          </h3>
         </motion.div>
       </div>
 
       {/* Sticky Runway starts AT the 01-06 number line and keeps the next section visible below */}
-      <div ref={runwayRef} className="relative mt-4 md:mt-5 md:h-[380vh]">
+      <div ref={runwayRef} className="relative mt-4 md:mt-5 md:h-[220vh]">
         <div className="md:sticky md:top-[74px] md:pt-3 md:pb-2">
           <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 py-1">
             {/* 01 - 07 Interactive Progress Timeline */}
@@ -420,7 +425,7 @@ export default function CoursesSection({
                   </div>
                   <div className="p-6">
                     <span className="text-xs font-semibold text-[#E7E4F6]">
-                      Program {COURSES[activeIndex].step} / 06
+                      Program {COURSES[activeIndex].step} / 07
                     </span>
                     <h3 className="mt-1 text-lg font-bold">
                       {COURSES[activeIndex].title}

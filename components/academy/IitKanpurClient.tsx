@@ -103,7 +103,12 @@ function AnimatedOutcomeValue({ value }: { value: string }) {
 }
 
 export default function IitKanpurClient() {
-  const [modeFilter, setModeFilter] = useState<"All" | "Online" | "Hybrid">("All");
+  const [modeFilter, setModeFilter] = useState<
+    "All" | "Flagship Programme" | "Capsule Programmes"
+  >("All");
+  const [skillCategoryFilter, setSkillCategoryFilter] = useState<
+    "All" | "Flagship Programme" | "Capsule Programmes"
+  >("All");
   const [activeTrackIdx, setActiveTrackIdx] = useState(0);
   const [hoveredJourneyIdx, setHoveredJourneyIdx] = useState<number | null>(null);
   const [selectedInstructor, setSelectedInstructor] =
@@ -146,9 +151,15 @@ export default function IitKanpurClient() {
 
   const filteredComparisonRows = IIT_PROGRAMMES_COMPARISON.rows.filter((r) => {
     if (modeFilter === "All") return true;
-    if (modeFilter === "Online") return r.format === "Online";
-    return r.format.toLowerCase().includes("hybrid");
+    return r.category === modeFilter;
   });
+
+  const filteredSkillCourses =
+    skillCategoryFilter === "All"
+      ? IIT_COURSES_SECTION.courses
+      : IIT_COURSES_SECTION.courses.filter(
+          (course) => course.category === skillCategoryFilter
+        );
 
   const scrollToCourse = (slug: string) => {
     document.getElementById(`iit-course-${slug}`)?.scrollIntoView({
@@ -291,7 +302,7 @@ export default function IitKanpurClient() {
                       href="#programmes"
                       className="inline-flex h-[48px] items-center justify-center gap-1.5 px-2 text-[14.5px] font-semibold text-sky-300 hover:text-white transition-colors"
                     >
-                      <span>Compare 5 Tracks</span>
+                      <span>Compare 3 Programmes</span>
                       <ArrowDown className="h-4 w-4" />
                     </a>
                   </div>
@@ -362,7 +373,7 @@ export default function IitKanpurClient() {
 
                     <div className="mt-5 space-y-2.5">
                       {[
-                        { k: "Programmes", v: "5 Structured Cyber Tracks" },
+                        { k: "Programmes", v: "3 Structured Cyber Programmes" },
                         { k: "Duration", v: "40 to 100 Hours" },
                         { k: "Faculty", v: "9+ C3iHub Practitioners" },
                       ].map((row) => (
@@ -550,7 +561,7 @@ export default function IitKanpurClient() {
 
                 {/* Filter Tabs */}
                 <div className="inline-flex self-start rounded-full border border-[#534C9F]/20 bg-white p-1.5 shadow-xs">
-                  {(["All", "Online", "Hybrid"] as const).map((tab) => (
+                  {(["All", "Flagship Programme", "Capsule Programmes"] as const).map((tab) => (
                     <button
                       key={tab}
                       type="button"
@@ -590,10 +601,10 @@ export default function IitKanpurClient() {
                       }`}
                     >
                       <div className="lg:col-span-4">
-                        <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#534C9F]">
-                          Track 0{idx + 1}
+                        <span className="inline-flex rounded-full bg-[#F0EEFA] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                          {row.category}
                         </span>
-                        <h3 className="mt-1 text-[17.5px] font-bold text-[#312D63]">
+                        <h3 className="mt-1.5 text-[17.5px] font-bold text-[#312D63]">
                           {row.programme}
                         </h3>
                         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -664,10 +675,28 @@ export default function IitKanpurClient() {
                   <p className="mt-2 text-[15.5px] sm:text-[17px] text-[#312D63]/75">
                     {IIT_COURSES_SECTION.subtitle}
                   </p>
+                  <div className="mt-5 inline-flex flex-wrap items-center justify-center rounded-full border border-[#534C9F]/20 bg-white p-1.5 shadow-xs">
+                    {(
+                      ["All", "Flagship Programme", "Capsule Programmes"] as const
+                    ).map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setSkillCategoryFilter(cat)}
+                        className={`rounded-full px-4 py-1.5 text-[12.5px] font-semibold transition-all cursor-pointer ${
+                          skillCategoryFilter === cat
+                            ? "bg-[#312D63] text-white shadow-sm"
+                            : "text-[#312D63]/75 hover:text-[#312D63]"
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="space-y-6">
-                  {IIT_COURSES_SECTION.courses.map((course, idx) => {
+                  {filteredSkillCourses.map((course, idx) => {
                     const ModeIcon = course.mode === "Online" ? Wifi : MapPin;
                     const imageFirst = idx % 2 === 0;
                     return (
@@ -709,6 +738,9 @@ export default function IitKanpurClient() {
                             }`}
                           >
                             <div>
+                              <span className="mb-2 inline-flex rounded-full bg-[#F0EEFA] px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#534C9F]">
+                                {course.category}
+                              </span>
                               <h3 className="text-[22px] sm:text-[26px] font-extrabold leading-snug text-[#312D63] group-hover:text-[#534C9F] transition-colors">
                                 {course.name}
                               </h3>

@@ -9,6 +9,7 @@ export interface IitEcosystemCard {
 }
 
 export interface IitComparisonRow {
+  category: "Flagship Programme" | "Capsule Programmes";
   programme: string;
   audience: string[];
   hours: string;
@@ -20,6 +21,7 @@ export interface IitComparisonRow {
 
 export interface IitCourseCard {
   id: string;
+  category: "Flagship Programme" | "Capsule Programmes";
   name: string;
   slug: string;
   href: string;
@@ -134,9 +136,10 @@ export const IIT_PROGRAMMES_COMPARISON = {
   eyebrow: "Programmes",
   heading: "Choose your programme",
   subtitle:
-    "Three tracks. The right one depends on your technical background and how much classroom time you want.",
+    "Organized into our Flagship Programme and Capsule Programmes based on your technical background and schedule.",
   rows: [
     {
+      category: "Flagship Programme",
       programme: "AI-Powered Cybersecurity Professional Certification",
       audience: ["IT Professionals", "Security Analysts", "Students"],
       hours: "100",
@@ -146,6 +149,7 @@ export const IIT_PROGRAMMES_COMPARISON = {
       targetSlug: "ai-powered-cybersecurity-professional-certification",
     },
     {
+      category: "Capsule Programmes",
       programme: "AI in Cybersecurity – Technical Track (Tech Background)",
       audience: ["Developers", "Sysadmins", "Tech Graduates"],
       hours: "75",
@@ -155,6 +159,7 @@ export const IIT_PROGRAMMES_COMPARISON = {
       targetSlug: "ai-in-cybersecurity-technical-track-tech-background",
     },
     {
+      category: "Capsule Programmes",
       programme: "AI in Cybersecurity – Non-Technical Track (All Backgrounds)",
       audience: ["Students", "Professionals", "All Backgrounds"],
       hours: "75",
@@ -170,10 +175,11 @@ export const IIT_COURSES_SECTION = {
   eyebrow: "Explore Our Courses",
   headingTop: "Find your",
   headingHighlight: "next skill",
-  subtitle: "3 C3iHub, IIT Kanpur × MindLyft AI cybersecurity certification tracks.",
+  subtitle: "Flagship Programme & Capsule Programmes in partnership with C3iHub, IIT Kanpur.",
   courses: [
     {
       id: "3",
+      category: "Flagship Programme",
       name: "AI-Powered Cybersecurity Professional Certification",
       slug: "ai-powered-cybersecurity-professional-certification",
       href: "/courses/ai-powered-cybersecurity-professional-certification",
@@ -194,6 +200,7 @@ export const IIT_COURSES_SECTION = {
     },
     {
       id: "9",
+      category: "Capsule Programmes",
       name: "AI in Cybersecurity – Technical Track (Tech Background)",
       slug: "ai-in-cybersecurity-technical-track-tech-background",
       href: "/courses/ai-in-cybersecurity-technical-track-tech-background",
@@ -214,6 +221,7 @@ export const IIT_COURSES_SECTION = {
     },
     {
       id: "7",
+      category: "Capsule Programmes",
       name: "AI in Cybersecurity – Non-Technical Track (All Backgrounds)",
       slug: "ai-in-cybersecurity-non-technical-track-all-backgrounds",
       href: "/courses/ai-in-cybersecurity-non-technical-track-all-backgrounds",

@@ -288,11 +288,11 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     pills: [
       "120 teaching hours",
       "5 months",
-      "Dates to Be Announced",
+      "16 January 2027",
       "₹45,000 + GST",
     ],
     instructorBadge: "Taught by Dr. Pallavi Bangare",
-    heroBadge: "Upcoming batch · Dates to Be Announced",
+    heroBadge: "Upcoming batch · 16 January 2027",
     hidePartnerLogos: true,
     primaryCtaLabel: "Enquire About This Batch",
     secondaryCtaLabel: "Talk to our team",
@@ -300,12 +300,12 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     stats: [
       { value: "120 hours", label: "Teaching hours" },
       { value: "5 months", label: "Program duration" },
-      { value: "Dates to Be Announced", label: "Batch schedule" },
+      { value: "16 January 2027", label: "Batch schedule" },
       { value: "₹45,000 + GST", label: "Course fee" },
     ],
     brochure: {
       upcomingBatch: {
-        startDate: "Dates to Be Announced",
+        startDate: "16 January 2027",
         days: "Dates to Be Announced",
         time: "Dates to Be Announced",
         duration: "120 teaching hours over 5 months",
@@ -771,7 +771,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     feeNote:
       "The course fee is ₹45,000 + GST for 120 teaching hours delivered over 5 months.",
     feeDetails: [
-      { label: "Start Date", value: "Dates to Be Announced" },
+      { label: "Start Date", value: "16 January 2027" },
       { label: "Days", value: "Dates to Be Announced" },
       { label: "Time", value: "Dates to Be Announced" },
       { label: "Duration", value: "120 teaching hours over 5 months" },

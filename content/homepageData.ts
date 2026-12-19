@@ -90,6 +90,13 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const ACADEMY_DROPDOWN_ITEMS: AcademyDropdownItem[] = [
   {
+    id: "cdac-programs",
+    title: "C\u2011DAC ACTS Programs",
+    subtitle: "Advanced Certification in Data, Cloud, Agentic AI & Deep Learning",
+    href: "/c-dac-acts-programs",
+    tag: "C\u2011DAC ACTS",
+  },
+  {
     id: "iit-programs",
     title: "IIT Programs",
     subtitle: "C3iHub, IIT Kanpur Joint Cyber Security Certification",
@@ -200,18 +207,18 @@ export const COURSES: CourseItem[] = [
 ];
 
 export const COMPANY_LOGOS: CompanyLogo[] = [
-  { name: "Motilal Oswal", image: "/images/company-motilal.png", row: 1 },
+  { name: "Motilal Oswal", image: "/images/company-motilal.webp", row: 1 },
   { name: "Citibank", image: "/images/company-citibank.png", row: 1 },
-  { name: "KPMG", image: "/images/company-kpmg.png", row: 1 },
-  { name: "eClerx", image: "/images/company-eclerx.png", row: 1 },
+  { name: "KPMG", image: "/images/company-kpmg.webp", row: 1 },
+  { name: "eClerx", image: "/images/company-eclerx.jpg", row: 1 },
   { name: "TCS", image: "/images/Tata_Consultancy_Services_old_logo.svg.webp", row: 1 },
   { name: "Acuity Knowledge Partners", image: "/images/company-acuity.webp", row: 1 },
   { name: "Clearwater Analytics", image: "/images/company-clearwater.png", row: 2 },
-  { name: "Capita", image: "/images/company-capita.png", row: 2 },
+  { name: "Capita", image: "/images/company-capita.webp", row: 2 },
   { name: "HSBC", image: "/images/company-hsbc.png", row: 2 },
-  { name: "Infosys", image: "/images/company-infosys.png", row: 2 },
-  { name: "PwC", image: "/images/company-pwc.png", row: 2 },
-  { name: "SS&C", image: "/images/company-ssc.png", row: 2 },
+  { name: "Infosys", image: "/images/company-infosys.webp", row: 2 },
+  { name: "PwC", image: "/images/company-pwc.webp", row: 2 },
+  { name: "SS&C", image: "/images/company-ssc.jpg", row: 2 },
 ];
 
 export const HUB_FEATURES: HubFeature[] = [

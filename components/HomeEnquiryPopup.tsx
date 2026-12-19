@@ -96,7 +96,7 @@ export default function HomeEnquiryPopup() {
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25 }}
             onClick={(event) => event.stopPropagation()}
-            className="home-enquiry-dialog relative grid w-full max-w-[1080px] grid-cols-1 overflow-hidden rounded-[24px] border border-[#E7E4F6] bg-white shadow-[0_24px_70px_rgba(0,0,0,0.3)] sm:rounded-[28px] lg:grid-cols-[1fr_0.92fr]"
+            className="home-enquiry-dialog relative grid w-full max-w-[1040px] grid-cols-1 overflow-y-auto rounded-[24px] border border-[#E7E4F6] bg-white shadow-[0_24px_70px_rgba(0,0,0,0.3)] sm:rounded-[28px] lg:grid-cols-[1fr_0.94fr]"
           >
             <button
               aria-label="Close counselling popup"
@@ -107,7 +107,7 @@ export default function HomeEnquiryPopup() {
               <X className="h-5 w-5" />
             </button>
 
-            <div className="home-enquiry-dialog__visual relative flex min-h-0 flex-col justify-between overflow-hidden bg-[#121033] p-6 text-white sm:p-9 lg:p-12">
+            <div className="home-enquiry-dialog__visual relative flex min-h-0 flex-col justify-between overflow-hidden bg-[#121033] p-6 text-white sm:p-8 lg:p-10">
               <Image
                 src="/images/course-campus.jpg"
                 alt="Learners working together at the MindLyft AI campus"
@@ -156,7 +156,7 @@ export default function HomeEnquiryPopup() {
               </div>
             </div>
 
-            <div className="home-enquiry-dialog__form flex min-h-0 flex-col justify-center p-5 sm:p-8 lg:p-10">
+            <div className="home-enquiry-dialog__form flex min-h-0 flex-col justify-center p-5 sm:p-7 lg:p-9">
               {submitted ? (
                 <div className="py-8 text-center" role="status">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />

@@ -52,7 +52,7 @@ export default function CdacCoursesHighlight({
   return (
     <section
       id="cdac-courses"
-      className="relative py-16 sm:py-20"
+      className="relative py-10 sm:py-12"
       aria-labelledby="cdac-courses-heading"
     >
       <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">

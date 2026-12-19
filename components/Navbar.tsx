@@ -111,7 +111,8 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
     : pathname?.startsWith("/about-us")
     ? "About Us"
     : pathname?.startsWith("/academy") ||
-        pathname?.startsWith("/iit-kanpur-cyber-security-course")
+        pathname?.startsWith("/iit-kanpur-cyber-security-course") ||
+        pathname?.startsWith("/c-dac-acts-programs")
       ? "Academy"
       : pathname?.startsWith("/courses") ||
           pathname?.startsWith("/course-categories")
