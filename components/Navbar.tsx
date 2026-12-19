@@ -25,6 +25,46 @@ const WORKSHOP_DROPDOWN_ITEMS = WORKSHOP_DROPDOWN_SLUGS.map((slug) => {
   return workshop;
 });
 
+function renderHighlightedGroupLabel(label: string, isHomeTop: boolean) {
+  const accentClass = isHomeTop
+    ? "font-extrabold text-sky-300"
+    : "font-extrabold text-[#534C9F]";
+
+  if (label.includes("C\u2011DAC ACTS") || label.includes("C-DAC ACTS")) {
+    const prefix = "Courses Offered at MindLyft AI by ";
+    return (
+      <span>
+        {prefix}
+        <span className={`${accentClass} whitespace-nowrap`}>
+          C&#8209;DAC ACTS
+        </span>
+      </span>
+    );
+  }
+  if (label.includes("C3iHub, IIT Kanpur")) {
+    const prefix = "Courses Offered at MindLyft AI by ";
+    return (
+      <span>
+        {prefix}
+        <span className={`${accentClass} whitespace-nowrap`}>
+          C3iHub, IIT Kanpur
+        </span>
+      </span>
+    );
+  }
+  if (label.includes("Signature Courses")) {
+    return (
+      <span>
+        MindLyft AI{" "}
+        <span className={`${accentClass} whitespace-nowrap`}>
+          Signature Courses
+        </span>
+      </span>
+    );
+  }
+  return <span>{label}</span>;
+}
+
 interface NavbarProps {
   onOpenSignIn?: () => void;
   accountMenu?: React.ReactNode;
@@ -679,12 +719,10 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
                             ? "border-white/15 bg-[#0A102A]/95 shadow-[0_22px_56px_rgba(3,6,22,0.85)]"
                             : "border-[#E7E4F6] bg-white shadow-[0_20px_50px_rgba(49,45,99,0.16)]"
                         }`}
-                        onMouseLeave={() => setHoveredCourseGroup(null)}
                       >
                         <Link
                           href="/courses"
                           role="menuitem"
-                          onMouseEnter={() => setHoveredCourseGroup(null)}
                           onClick={() => {
                             setCoursesOpen(false);
                             setHoveredCourseGroup(null);
@@ -715,41 +753,47 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
 
                         <div className="space-y-1">
                           {COURSE_DROPDOWN_GROUPS.map((group) => {
-                            const isGroupHovered = hoveredCourseGroup === group.id;
+                            const isGroupOpen = hoveredCourseGroup === group.id;
                             const isGroupActive = group.items.some(
                               (item) => pathname === item.href
                             );
                             let lastSubGroup: string | undefined;
 
                             return (
-                              <div
-                                key={group.id}
-                                className="relative"
-                                onMouseEnter={() => setHoveredCourseGroup(group.id)}
-                              >
+                              <div key={group.id} className="relative">
                                 <button
                                   type="button"
+                                  aria-expanded={isGroupOpen}
                                   onClick={() =>
                                     setHoveredCourseGroup((prev) =>
                                       prev === group.id ? null : group.id
                                     )
                                   }
-                                  className={`flex w-full items-center justify-between gap-2.5 rounded-[10px] px-3.5 py-2.5 text-left text-[13.5px] font-semibold leading-snug transition-colors ${
+                                  className={`flex w-full items-center justify-between gap-2.5 rounded-[10px] px-3.5 py-2.5 text-left text-[13.5px] font-medium leading-snug transition-colors ${
                                     isHomeTop
-                                      ? isGroupHovered || isGroupActive
-                                        ? "bg-white/12 text-sky-300"
+                                      ? isGroupOpen || isGroupActive
+                                        ? "bg-white/12 text-white"
                                         : "text-slate-200 hover:bg-white/[0.08] hover:text-white"
-                                      : isGroupHovered || isGroupActive
-                                        ? "bg-[#E7E4F6]/70 text-[#403A82]"
-                                        : "text-[#312D63] hover:bg-[#F8F7FB] hover:text-[#534C9F]"
+                                      : isGroupOpen || isGroupActive
+                                        ? "bg-[#E7E4F6]/70 text-[#312D63]"
+                                        : "text-[#312D63] hover:bg-[#F8F7FB]"
                                   }`}
                                 >
-                                  <span>{group.label}</span>
-                                  <ChevronRight className="h-4 w-4 shrink-0 opacity-75" />
+                                  <span>
+                                    {renderHighlightedGroupLabel(
+                                      group.label,
+                                      isHomeTop
+                                    )}
+                                  </span>
+                                  <ChevronRight
+                                    className={`h-4 w-4 shrink-0 transition-transform ${
+                                      isGroupOpen ? "translate-x-0.5 text-[#534C9F]" : "opacity-75"
+                                    }`}
+                                  />
                                 </button>
 
                                 <AnimatePresence>
-                                  {isGroupHovered && (
+                                  {isGroupOpen && (
                                     <motion.div
                                       initial={{ opacity: 0, x: -6, scale: 0.98 }}
                                       animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -1192,7 +1236,12 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
                                             : "text-[#312D63] hover:bg-[#E7E4F6]/50"
                                       }`}
                                     >
-                                      <span>{group.label}</span>
+                                      <span>
+                                        {renderHighlightedGroupLabel(
+                                          group.label,
+                                          isHomeTop
+                                        )}
+                                      </span>
                                       <ChevronDown
                                         className={`h-4 w-4 shrink-0 transition-transform ${
                                           isExpanded ? "rotate-180" : ""

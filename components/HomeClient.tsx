@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import CoursesSection from "@/components/CoursesSection";
+import CdacCoursesHighlight from "@/components/CdacCoursesHighlight";
 import CompaniesSection from "@/components/CompaniesSection";
 import TrainingHubSection from "@/components/TrainingHubSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -55,7 +56,12 @@ export default function HomeClient() {
         >
           <CoursesSection
             onBookCounselling={openCounselling}
-            belowStickyContent={<CompaniesSection />}
+            belowStickyContent={
+              <>
+                <CdacCoursesHighlight onBookCounselling={openCounselling} />
+                <CompaniesSection />
+              </>
+            }
           />
           <TrainingHubSection />
         </div>
