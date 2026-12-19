@@ -9,6 +9,7 @@ import {
   BookOpen,
   CalendarDays,
   CheckCircle2,
+  Download,
   Home,
   MessageCircle,
   Phone,
@@ -20,6 +21,9 @@ export default function ThankYouClient() {
   const searchParams = useSearchParams();
   const name = searchParams.get("name")?.trim() || "";
   const formName = searchParams.get("form")?.trim() || "your enquiry";
+  const pdfParam = searchParams.get("pdf")?.trim() || "";
+  const syllabusPdfUrl =
+    pdfParam.startsWith("/syllabi/") && pdfParam.endsWith(".pdf") ? pdfParam : "";
 
   return (
     <SiteLayout>
@@ -148,6 +152,18 @@ export default function ThankYouClient() {
               transition={{ duration: 0.5, delay: 0.42 }}
               className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
             >
+              {syllabusPdfUrl && (
+                <a
+                  href={syllabusPdfUrl}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_12px_30px_rgba(16,185,129,0.35)] transition hover:bg-emerald-600"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>Download Syllabus (PDF)</span>
+                </a>
+              )}
               <Link
                 href="/courses"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#534C9F] px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_12px_30px_rgba(83,76,159,0.45)] transition hover:bg-[#403A82]"

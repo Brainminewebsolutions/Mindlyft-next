@@ -125,8 +125,8 @@ export const COURSES: CourseItem[] = [
     title: "Agentic AI, LLMs and Generative AI Systems Program",
     description:
       "Master Python, Machine Learning, Deep Learning, NLP, Generative AI, LLMs, RAG, and Agentic AI across 120 teaching hours over 5 months.",
-    date: "21 Dec 2026",
-    time: "11:00 AM – 1:00 PM",
+    date: "Dates to Be Announced",
+    time: "Dates to Be Announced",
     instructor: "Dr. Pallavi Bangare",
     image: "/images/course-1.jpg",
     imageAlt: "Laptop showing glowing AI neural circuit",

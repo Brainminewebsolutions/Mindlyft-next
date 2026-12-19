@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, CheckCircle2, Calendar, Download, LogIn } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { buildThankYouUrl, submitLead } from "@/lib/submit-lead";
+import { getCourseSyllabusPdf, triggerSyllabusPdfDownload } from "@/lib/syllabus";
 
 export type ModalKind = "counselling" | "syllabus" | "signin" | null;
 
@@ -70,6 +71,11 @@ function ActionModalBody({
   const [submitting, setSubmitting] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
 
+  const resolvedSyllabus = getCourseSyllabusPdf(
+    contextLabel,
+    typeof window !== "undefined" ? window.location.pathname : ""
+  );
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmissionError("");
@@ -81,7 +87,11 @@ function ActionModalBody({
           name,
           email,
           phone,
-          message: contextLabel ? `Program: ${contextLabel}` : "",
+          message: contextLabel
+            ? `Program: ${contextLabel}`
+            : kind === "syllabus"
+              ? `Syllabus: ${resolvedSyllabus.label}`
+              : "",
         });
       } catch (error) {
         setSubmissionError(error instanceof Error ? error.message : "We couldn't send your request. Please try again.");
@@ -92,36 +102,15 @@ function ActionModalBody({
     }
     setSubmitted(true);
     if (kind === "syllabus") {
-      const syllabusText = [
-        "MindLyft AI, Official Program Syllabus & Curriculum Guide (Pune)",
-        "================================================================",
-        "1. Agentic AI, LLM & Generative AI Systems Program",
-        "2. Advanced AI & ML Certification Program",
-        "3. AI Assisted Software Development & Automation",
-        "4. Professional Prompt Engineering & AI Communication",
-        "5. AI Powered Data Analytics & Business Intelligence",
-        "6. Python for AI & Intelligent Automation",
-        "",
-        "Campus: 2nd Floor, ABC Tiara, opposite Akurdi Railway Station Road,",
-        "Pradhikaran, Nigdi, Pimpri-Chinchwad, Maharashtra 411035",
-        "Contact: info@mindlyftai.com | +91 9960820303",
-      ].join("\n");
-      const blob = new Blob([syllabusText], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "MindLyft-AI-Syllabus-2026.txt";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      triggerSyllabusPdfDownload(resolvedSyllabus.url, resolvedSyllabus.filename);
     }
     if (kind !== "signin") {
       onClose();
       router.push(
         buildThankYouUrl(
           kind === "counselling" ? "Counselling request" : "Syllabus request",
-          name
+          name,
+          kind === "syllabus" ? resolvedSyllabus.url : undefined
         )
       );
     }
@@ -131,7 +120,7 @@ function ActionModalBody({
     kind === "counselling"
       ? "Book a Free Counselling"
       : kind === "syllabus"
-        ? "Download AI Programs Syllabus"
+        ? "Download Course Syllabus (PDF)"
         : "Sign in to MindLyft AI";
 
   const subtitle =
@@ -140,7 +129,9 @@ function ActionModalBody({
         ? `Schedule a 1-on-1 career roadmap session for ${contextLabel}.`
         : "Speak with an AI career advisor at our Akurdi, Pune center or online."
       : kind === "syllabus"
-        ? "Get the complete 10-program curriculum, project list, and IIT Kanpur C3iHub certification details."
+        ? contextLabel
+          ? `Get the detailed PDF syllabus, module breakdown, and IIT Kanpur C3iHub certification details for ${contextLabel}.`
+          : "Get the complete MindLyft AI curriculum portfolio, project list, and IIT Kanpur C3iHub certification details."
         : "Access your MindLyft Training Hub, live project labs, and cohort schedule.";
 
   const Icon =

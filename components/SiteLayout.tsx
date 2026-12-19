@@ -8,7 +8,7 @@ import ActionModal, { ModalKind } from "@/components/ActionModal";
 
 export interface SiteModalActions {
   openCounselling: (context?: string) => void;
-  openSyllabus: () => void;
+  openSyllabus: (context?: string) => void;
   openSignIn: () => void;
 }
 
@@ -28,8 +28,8 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
       setModalContext(context);
       setModalKind("counselling");
     },
-    openSyllabus: () => {
-      setModalContext(undefined);
+    openSyllabus: (context?: string) => {
+      setModalContext(context);
       setModalKind("syllabus");
     },
     openSignIn: () => {

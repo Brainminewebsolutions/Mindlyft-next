@@ -1109,7 +1109,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                       their AI journey.
                     </p>
                   </header>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1040px] mx-auto js-stag">
+                  <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1040px] mx-auto js-stag">
                     <article className={`${styles.card} ${styles.glow} js-glow p-7 sm:p-8 pb-9`}>
                       <h3 className="mb-6 text-xl font-bold text-[#312D63]">
                         Program Highlights
@@ -1328,7 +1328,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                       <div className="mt-4 flex justify-center">
                         <button
                           type="button"
-                          onClick={openSyllabus}
+                          onClick={() => openSyllabus(program.title)}
                           className={`${styles.btn} ${styles.btnSolid} js-mag`}
                         >
                           <span>Get The Detailed Syllabus (PDF)</span>

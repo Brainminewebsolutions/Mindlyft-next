@@ -260,17 +260,17 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     metaTitle:
       "Agentic AI, LLM & Generative AI Systems Program | MindLyft AI Akurdi, Pune",
     metaDescription:
-      "Learn Python, Machine Learning, Deep Learning, NLP, Generative AI, LLMs, RAG, and Agentic AI in 120 teaching hours over five months. Upcoming batch starts 21 December 2026. Course fee ₹45,000 + GST.",
+      "Learn Python, Machine Learning, Deep Learning, NLP, Generative AI, LLMs, RAG, and Agentic AI in 120 teaching hours over five months. Batch dates to be announced. Course fee ₹45,000 + GST.",
     description:
       "Build practical AI skills from Python and Machine Learning through Deep Learning, NLP, Generative AI, LLMs, RAG, AI agents, and deployment. This program covers 120 teaching hours over five months.",
     pills: [
       "120 teaching hours",
       "5 months",
-      "Starts 21st December 2026",
+      "Dates to Be Announced",
       "₹45,000 + GST",
     ],
     instructorBadge: "Taught by Dr. Pallavi Bangare",
-    heroBadge: "Upcoming batch · 21st December 2026",
+    heroBadge: "Upcoming batch · Dates to Be Announced",
     hidePartnerLogos: true,
     primaryCtaLabel: "Enquire About This Batch",
     secondaryCtaLabel: "Talk to our team",
@@ -278,14 +278,14 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     stats: [
       { value: "120 hours", label: "Teaching hours" },
       { value: "5 months", label: "Program duration" },
-      { value: "11 AM – 1 PM", label: "Monday to Wednesday" },
+      { value: "Dates to Be Announced", label: "Batch schedule" },
       { value: "₹45,000 + GST", label: "Course fee" },
     ],
     brochure: {
       upcomingBatch: {
-        startDate: "21st December 2026",
-        days: "Monday, Tuesday & Wednesday",
-        time: "11:00 AM – 1:00 PM",
+        startDate: "Dates to Be Announced",
+        days: "Dates to Be Announced",
+        time: "Dates to Be Announced",
         duration: "120 teaching hours over 5 months",
         trainer: "Dr. Pallavi Bangare",
       },
@@ -749,9 +749,9 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     feeNote:
       "The course fee is ₹45,000 + GST for 120 teaching hours delivered over 5 months.",
     feeDetails: [
-      { label: "Start Date", value: "21st December 2026" },
-      { label: "Days", value: "Monday, Tuesday & Wednesday" },
-      { label: "Time", value: "11:00 AM – 1:00 PM" },
+      { label: "Start Date", value: "Dates to Be Announced" },
+      { label: "Days", value: "Dates to Be Announced" },
+      { label: "Time", value: "Dates to Be Announced" },
       { label: "Duration", value: "120 teaching hours over 5 months" },
       { label: "Instructor", value: "Dr. Pallavi Bangare" },
       { label: "Fees", value: "₹45,000 + GST" },
@@ -772,7 +772,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       {
         question: "When is the upcoming batch and what is its schedule?",
         answer:
-          "The upcoming batch starts on 21st December 2026. Classes are scheduled Monday, Tuesday, and Wednesday from 11:00 AM to 1:00 PM.",
+          "Upcoming batch dates and timings are Dates to Be Announced. Enquire now to receive schedule updates.",
       },
       {
         question: "What is the course fee?",
@@ -1040,7 +1040,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     ],
     brochure: {
       upcomingBatch: {
-        startDate: "Enrolling Now",
+        startDate: "Dates to Be Announced",
         days: "60h Recorded + 15h Live Online",
         time: "Flexible Recorded + Live Daily Sessions",
         duration: "75 Hours Total",
@@ -1314,7 +1314,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     ],
     brochure: {
       upcomingBatch: {
-        startDate: "Enrolling Now",
+        startDate: "Dates to Be Announced",
         days: "60h Recorded + 15h Live Daily Sessions",
         time: "Flexible Recorded + Live Online Daily Sessions",
         duration: "75 Hours Total",
@@ -1705,7 +1705,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     ],
     brochure: {
       upcomingBatch: {
-        startDate: "Enrolling Now",
+        startDate: "Dates to Be Announced",
         days: "Weekday Regular · Fast-Track · Weekend",
         time: "2h/day (15 wks) · 4h/day (7.5 wks) · Sat/Sun 3h (25 wks)",
         duration: "150 Hours (54 Theory + 96 Lab)",
@@ -1985,7 +1985,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     ],
     brochure: {
       upcomingBatch: {
-        startDate: "Enrolling Now",
+        startDate: "Dates to Be Announced",
         days: "Weekdays",
         time: "2 hours a day (Batch size 30–40)",
         duration: "120–130 Hours (4–5 Months)",
@@ -2307,7 +2307,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     ],
     brochure: {
       upcomingBatch: {
-        startDate: "Enrolling Now",
+        startDate: "Dates to Be Announced",
         days: "Instructor-Led Classroom & Hybrid",
         time: "Guided Labs & Capstone",
         duration: "Full Data Science & AI Pathway",
@@ -2918,7 +2918,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     ],
     brochure: {
       upcomingBatch: {
-        startDate: "Enrolling Now",
+        startDate: "Dates to Be Announced",
         days: "Hybrid (Classroom + Recorded + Live Online)",
         time: "40% Classroom · 30% Recorded · 30% Live",
         duration: "40h Level 1 · 60h Level 2 · 100h Combo",
