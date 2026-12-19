@@ -344,39 +344,34 @@ export default function CoursesSection({
                             {course.description}
                           </p>
 
-                          <ul className="mt-4 lg:mt-5 space-y-2 text-[14px] lg:text-[15px] text-[#F8F7FB]/90">
+                          <ul className="mt-4 lg:mt-5 space-y-2.5 text-[14px] lg:text-[15px] text-[#F8F7FB]/90">
                             {course.instructor && (
                               <li className="flex items-center gap-2.5">
                                 <User className="h-4 w-4 text-[#E7E4F6]/75 shrink-0" />
                                 <span>{course.instructor}</span>
                               </li>
                             )}
-                            {course.price && (
-                              <li className="flex flex-wrap items-center gap-2">
-                                <span className="font-bold text-white">
-                                  {course.price}
-                                </span>
-                                {course.offerBadge && (
-                                  <span className="rounded-full bg-amber-300 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#1D1A42]">
-                                    ({course.offerBadge})
-                                  </span>
-                                )}
-                              </li>
-                            )}
+                            <li className="text-[13.5px] lg:text-[14.5px] leading-snug">
+                              <span className="font-bold text-[#FACC15]">
+                                Kalam Scholarship
+                              </span>
+                              <span className="font-semibold text-white">
+                                : Up to 50% off on clearing the scholarship test
+                              </span>
+                            </li>
                           </ul>
                         </div>
 
                         <div>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onBookCounselling(course.title);
-                            }}
-                            className="cta-gradient inline-flex h-[34px] items-center justify-center rounded-[6px] border border-[#E7E4F6]/45 px-4 text-[10.5px] font-medium transition-colors cursor-pointer"
+                          <a
+                            href="https://learnai.mindlyftai.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="cta-gradient inline-flex h-[36px] items-center justify-center rounded-[6px] border border-[#E7E4F6]/45 px-4 text-[11.5px] font-semibold transition-colors cursor-pointer"
                           >
-                            Book a Free Counselling
-                          </button>
+                            Take the Scholarship Test
+                          </a>
                         </div>
                       </div>
 
@@ -440,35 +435,30 @@ export default function CoursesSection({
                     <p className="mt-2 text-sm text-[#E7E4F6]/90">
                       {COURSES[activeIndex].description}
                     </p>
-                    <div className="mt-4 space-y-1.5 text-sm text-[#F8F7FB]/90">
+                    <div className="mt-4 space-y-2 text-sm text-[#F8F7FB]/90">
                       {COURSES[activeIndex].instructor && (
                         <div className="flex items-center gap-2">
                           <User className="h-4 w-4 text-[#E7E4F6]/75" />
                           <span>{COURSES[activeIndex].instructor}</span>
                         </div>
                       )}
-                      {COURSES[activeIndex].price && (
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-bold text-white">
-                            {COURSES[activeIndex].price}
-                          </span>
-                          {COURSES[activeIndex].offerBadge && (
-                            <span className="rounded-full bg-amber-300 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#1D1A42]">
-                              ({COURSES[activeIndex].offerBadge})
-                            </span>
-                          )}
-                        </div>
-                      )}
+                      <div className="text-[13.5px] leading-snug">
+                        <span className="font-bold text-[#FACC15]">
+                          Kalam Scholarship
+                        </span>
+                        <span className="font-semibold text-white">
+                          : Up to 50% off on clearing the scholarship test
+                        </span>
+                      </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onBookCounselling(COURSES[activeIndex].title)
-                      }
-                      className="cta-gradient mt-5 rounded-[6px] border border-[#E7E4F6]/45 px-4 py-2 text-xs font-medium"
+                    <a
+                      href="https://learnai.mindlyftai.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cta-gradient mt-5 inline-flex items-center justify-center rounded-[6px] border border-[#E7E4F6]/45 px-4 py-2 text-xs font-semibold"
                     >
-                      Book a Free Counselling
-                    </button>
+                      Take the Scholarship Test
+                    </a>
                   </div>
                 </motion.article>
               </div>

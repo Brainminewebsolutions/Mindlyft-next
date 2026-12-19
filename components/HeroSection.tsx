@@ -289,15 +289,30 @@ export default function HeroSection({
             />
           </motion.div>
 
-          {/* Right Column: Full-Scale Architectural Curtain-Wipe Showcase Deck */}
+          {/* Right Column: Kalam Centre Acknowledgement + Full-Scale Architectural Curtain-Wipe Showcase Deck */}
           <motion.div
             ref={stageRef}
             style={{ y: deckScrollY, perspective: 1400 }}
-            className="lg:col-span-6 relative flex items-center justify-center lg:justify-end"
+            className="lg:col-span-6 relative flex flex-col items-center lg:items-end justify-center gap-3.5"
             onMouseEnter={() => setIsPaused(true)}
             onMouseMove={handleStageMouseMove}
             onMouseLeave={handleStageMouseLeave}
           >
+            <div className="inline-flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/[0.1] px-4 py-3 shadow-lg backdrop-blur-md">
+              <span className="text-center text-[11.5px] sm:text-xs font-semibold tracking-wide text-slate-100">
+                With Acknowledgement &amp; Support From
+              </span>
+              <span className="relative inline-flex h-[68px] w-[180px] sm:h-[76px] sm:w-[200px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-md">
+                <Image
+                  src="/images/kalam-centre-logo.png"
+                  alt="Kalam Centre"
+                  fill
+                  sizes="(max-width: 639px) 180px, 200px"
+                  className="object-contain scale-[1.38]"
+                />
+              </span>
+            </div>
+
             <motion.div
               style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
               className="group/deck relative w-full max-w-[640px]"
