@@ -35,12 +35,9 @@ function SplitHeading({
   return (
     <Tag aria-label={text} className={`js-split ${className}`}>
       {words.map((word, idx) => (
-        <React.Fragment key={`${word}-${idx}`}>
-          <span className={styles.w} aria-hidden="true">
-            {word}
-          </span>
-          {idx < words.length - 1 ? " " : ""}
-        </React.Fragment>
+        <span key={`${word}-${idx}`} className={styles.w} aria-hidden="true">
+          {word}
+        </span>
       ))}
     </Tag>
   );
@@ -1153,7 +1150,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                   </header>
                   <div className={`${styles.g2} js-stag`}>
                     <article className={`${styles.card} ${styles.glow} js-glow`}>
-                      <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                      <h3 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
                         Placement Assistance
                       </h3>
                       <p className="mt-3 text-lg font-semibold">
@@ -1161,7 +1158,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                       </p>
                     </article>
                     <article className={`${styles.card} ${styles.glow} js-glow`}>
-                      <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                      <h3 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
                         Placement Commitment
                       </h3>
                       <p className="mt-3 text-lg font-semibold">
@@ -1520,17 +1517,21 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                 <header className={styles.hd}>
                   <SplitHeading text="Teaching Methodology" />
                 </header>
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1040px] mx-auto js-stag">
-                  {brochure.teachingMethodology.map((method) => (
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 max-w-[1140px] mx-auto js-stag">
+                  {brochure.teachingMethodology.map((method, idx) => (
                     <li
                       key={method}
-                      className={`${styles.card} ${styles.glow} js-glow flex flex-col items-center justify-center gap-3 p-7 text-center`}
+                      className={`${styles.card} ${styles.glow} js-glow flex items-center gap-3.5 !p-4 sm:!p-5 text-left`}
                     >
                       <span
                         aria-hidden="true"
-                        className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#534C9F]"
-                      />
-                      <span className="font-semibold leading-relaxed">{method}</span>
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F0EEFA] text-xs font-extrabold text-[#534C9F]"
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-sm font-semibold leading-snug text-[#312D63]">
+                        {method}
+                      </span>
                     </li>
                   ))}
                 </ul>

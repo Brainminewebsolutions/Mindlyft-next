@@ -13,14 +13,7 @@
   box-sizing: border-box;
 }
 
-.ml h1,
-.ml h2,
-.ml h3,
-.ml p,
-.ml ul,
-.ml ol,
-.ml dl,
-.ml dd {
+:where(.ml) :where(h1, h2, h3, p, ul, ol, dl, dd) {
   margin: 0;
   padding: 0;
 }
@@ -120,7 +113,12 @@
 
 .w {
   display: inline-block;
+  margin-right: 0.26em;
   will-change: transform;
+}
+
+.w:last-child {
+  margin-right: 0;
 }
 
 .lead {
