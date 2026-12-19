@@ -300,76 +300,40 @@ export const TESTIMONIALS: TestimonialItem[] = [
 
 export const WORKSHOPS: WorkshopItem[] = [
   {
-    id: "gen-agentic-ai",
-    title: "Generative and Agentic AI",
+    id: "agentic-ai-llms-and-generative-ai-systems-program",
+    title: "Agentic AI, LLMs and Generative AI Systems Program",
     description:
-      "An introduction to generative AI tools and techniques, focusing on productivity, creativity, and practical workplace applications.",
+      "An introduction to Generative AI, LLMs, RAG, and Agentic AI systems for practical workplace and engineering applications.",
     dateTime: "Dates to Be Announced",
     instructor: "Dr. Pallavi Bangare · AI, ML & Security",
     image: "/images/workshop-1.jpg",
   },
   {
-    id: "data-analytics-ai",
+    id: "data-analytics-with-ai",
     title: "Data Analytics with AI",
     description:
       "Discover how AI-assisted SQL, automated dashboards, and predictive storytelling turn complex business datasets into clear executive decisions.",
     dateTime: "Dates to Be Announced",
-    instructor: "Dipak Ghule · Data Analytics & BI",
+    instructor: "Mr. Dipak Ghule · Data Analytics & BI",
     image: "/images/workshop-2.jpg",
   },
   {
-    id: "python-using-ai",
-    title: "Python Using AI",
+    id: "data-science-with-ai",
+    title: "Data Science with AI",
     description:
-      "Learn Python programming essentials accelerated by AI coding workflows, automation scripts, and real-world API integrations.",
-    dateTime: "Dates to Be Announced",
-    instructor: "Mahesh Panhale · AI Systems & Engineering",
-    image: "/images/workshop-3.jpg",
-  },
-  {
-    id: "data-science-ml",
-    title: "Data Science with Machine Learning",
-    description:
-      "Build, train, and evaluate end-to-end supervised and unsupervised machine learning models using live industry case studies.",
+      "Build, train, and evaluate end-to-end supervised and unsupervised machine learning models and deploy AI-powered solutions.",
     dateTime: "Dates to Be Announced",
     instructor: "Dr. Pallavi Bangare · AI & Machine Learning",
     image: "/images/workshop-4.jpg",
   },
   {
-    id: "prompt-engineering",
-    title: "Prompt Engineering",
+    id: "cloud-computing-with-ai",
+    title: "Cloud Computing with AI",
     description:
-      "Master structured prompting, chain-of-thought reasoning, and reusable prompt templates for reliable enterprise LLM outputs.",
+      "Hands-on introduction to AWS cloud architecture, containers, Kubernetes, CI/CD, and GenAI workflows on cloud.",
     dateTime: "Dates to Be Announced",
-    instructor: "Vishal Dahibhate · Applied AI & Automation",
-    image: "/images/workshop-5.jpg",
-  },
-  {
-    id: "career-accelerator",
-    title: "Data Science Career Accelerator",
-    description:
-      "Prepare your AI portfolio, system design case studies, and technical interview strategy with hiring leaders in Pune.",
-    dateTime: "Dates to Be Announced",
-    instructor: "Dipak Ghule · Data Analytics & BI",
-    image: "/images/workshop-6.jpg",
-  },
-  {
-    id: "smart-ai-llm-rag",
-    title: "Smart AI Systems using LLM + RAG",
-    description:
-      "Architect retrieval-augmented generation pipelines with vector databases, hybrid search, and grounded enterprise citations.",
-    dateTime: "Dates to Be Announced",
-    instructor: "Mahesh Panhale · AI Systems & Engineering",
-    image: "/images/workshop-7.jpg",
-  },
-  {
-    id: "next-gen-neural",
-    title: "Next-Gen AI: Neural Networks & Applications",
-    description:
-      "Explore modern deep neural network architectures, vision-language models, and real-time edge inference applications.",
-    dateTime: "Dates to Be Announced",
-    instructor: "Dr. Pallavi Bangare · AI & Machine Learning",
-    image: "/images/workshop-8.jpg",
+    instructor: "Mahesh Panhale · Cloud & DevOps",
+    image: "/images/workshop-3.jpg",
   },
 ];
 

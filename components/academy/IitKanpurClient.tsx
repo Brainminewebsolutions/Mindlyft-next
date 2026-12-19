@@ -967,7 +967,7 @@ export default function IitKanpurClient() {
                                     <span>
                                       {idx === 0
                                         ? "Book Free Call"
-                                        : "Compare 5 Tracks"}
+                                        : "Compare 3 Tracks"}
                                     </span>
                                     <ArrowRight className="h-3.5 w-3.5" />
                                   </a>

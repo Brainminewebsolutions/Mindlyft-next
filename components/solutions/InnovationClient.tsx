@@ -20,7 +20,8 @@ import SiteLayout from "@/components/SiteLayout";
 import HeroBulletList from "@/components/HeroBulletList";
 import { INNOVATION_CONTENT } from "@/content/solutionsAndInnovationData";
 import { CONTACT_PAGE_CONTENT } from "@/content/webinarsAndContactData";
-import { submitLead } from "@/lib/submit-lead";
+import { useRouter } from "next/navigation";
+import { buildThankYouUrl, submitLead } from "@/lib/submit-lead";
 
 const CAP_ICONS = {
   cloud: Cloud,
@@ -47,6 +48,7 @@ const INITIAL_INQUIRY: InquiryFormState = {
 };
 
 export default function InnovationClient() {
+  const router = useRouter();
   const [hoveredCapIdx, setHoveredCapIdx] = useState<number | null>(null);
   const [form, setForm] = useState<InquiryFormState>(INITIAL_INQUIRY);
   const [errors, setErrors] = useState<
@@ -86,6 +88,7 @@ export default function InnovationClient() {
     if (form.hpToken.trim()) {
       setSubmitted(true);
       setForm(INITIAL_INQUIRY);
+      router.push(buildThankYouUrl("AI & IT solutions enquiry", form.name));
       return;
     }
 
@@ -102,6 +105,7 @@ export default function InnovationClient() {
       setSubmitting(false);
       setSubmitted(true);
       setForm(INITIAL_INQUIRY);
+      router.push(buildThankYouUrl("AI & IT solutions enquiry", form.name));
     } catch (error) {
       setSubmissionError(error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.");
       setSubmitting(false);

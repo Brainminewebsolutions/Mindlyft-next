@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, Check, CheckCircle2, ChevronDown } from "lucide-react";
 import { COURSE_HERO, HERO_STAT_STRIP } from "@/content/coursePageData";
-import { submitLead } from "@/lib/submit-lead";
+import { useRouter } from "next/navigation";
+import { buildThankYouUrl, submitLead } from "@/lib/submit-lead";
 import PartnerLogos from "@/components/PartnerLogos";
 import HeroBulletList from "@/components/HeroBulletList";
 
@@ -31,6 +32,7 @@ export default function CourseHeroSection({
   showPills = true,
   stats = HERO_STAT_STRIP,
 }: CourseHeroSectionProps) {
+  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [mobile, setMobile] = useState("");
   const [isWhatsapp, setIsWhatsapp] = useState(true);
@@ -60,6 +62,7 @@ export default function CourseHeroSection({
         message: `Batch: ${selectedBatch || "Not selected"}\nRole: ${role || "Not specified"}`,
       });
       setSubmitted(true);
+      router.push(buildThankYouUrl("Course demo enquiry", fullName));
     } catch (error) {
       setSubmissionError(error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.");
     } finally {

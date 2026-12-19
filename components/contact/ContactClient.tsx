@@ -27,7 +27,8 @@ import {
 import SiteLayout from "@/components/SiteLayout";
 import HeroBulletList from "@/components/HeroBulletList";
 import { CONTACT_PAGE_CONTENT } from "@/content/webinarsAndContactData";
-import { submitLead } from "@/lib/submit-lead";
+import { useRouter } from "next/navigation";
+import { buildThankYouUrl, submitLead } from "@/lib/submit-lead";
 
 interface FormState {
   name: string;
@@ -87,6 +88,7 @@ function validateForm(values: FormState): FormErrors {
 }
 
 export default function ContactClient() {
+  const router = useRouter();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
@@ -156,6 +158,7 @@ export default function ContactClient() {
       setSubmitting(false);
       setSubmitted(true);
       setForm(INITIAL_FORM);
+      router.push(buildThankYouUrl("Contact page", form.name));
     } catch (error) {
       setSubmissionError(error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.");
       setSubmitting(false);

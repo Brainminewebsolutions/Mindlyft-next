@@ -7,7 +7,8 @@ import { ArrowRight, Award, CheckCircle2, Clock, Globe, Mail, Monitor, Phone, Sh
 import SiteLayout from "@/components/SiteLayout";
 import HeroBulletList from "@/components/HeroBulletList";
 import { IIT_STUDENT_REVIEWS } from "@/content/programsData";
-import { submitLead } from "@/lib/submit-lead";
+import { useRouter } from "next/navigation";
+import { buildThankYouUrl, submitLead } from "@/lib/submit-lead";
 
 const CYBER_PROGRAMS = [
   {
@@ -132,6 +133,7 @@ const CYBER_INSTRUCTORS = [
 ];
 
 export default function CyberSecurityCategoryClient() {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
   const [track, setTrack] = useState("100h Professional Certification Combo");
@@ -155,6 +157,9 @@ export default function CyberSecurityCategoryClient() {
         message: `Preferred track: ${track}`,
       });
       setSent(true);
+      router.push(
+        buildThankYouUrl("AI-Powered Cybersecurity Professional Certification", name)
+      );
     } catch {
       setErr("Could not submit enquiry. Please call +91 99608 20303.");
     } finally {

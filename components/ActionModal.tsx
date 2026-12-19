@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, CheckCircle2, Calendar, Download, LogIn } from "lucide-react";
-import { submitLead } from "@/lib/submit-lead";
+import { useRouter } from "next/navigation";
+import { buildThankYouUrl, submitLead } from "@/lib/submit-lead";
 
 export type ModalKind = "counselling" | "syllabus" | "signin" | null;
 
@@ -61,6 +62,7 @@ function ActionModalBody({
   contextLabel?: string;
   onClose: () => void;
 }) {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -113,6 +115,15 @@ function ActionModalBody({
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
+    }
+    if (kind !== "signin") {
+      onClose();
+      router.push(
+        buildThankYouUrl(
+          kind === "counselling" ? "Counselling request" : "Syllabus request",
+          name
+        )
+      );
     }
   };
 

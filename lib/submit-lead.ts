@@ -21,3 +21,11 @@ export async function submitLead(lead: LeadSubmission): Promise<void> {
   const result = (await response.json()) as { error?: string };
   if (!response.ok) throw new Error(result.error || "We couldn't send your enquiry. Please try again.");
 }
+
+export function buildThankYouUrl(formName: string, name?: string): string {
+  const params = new URLSearchParams();
+  if (formName.trim()) params.set("form", formName.trim());
+  if (name?.trim()) params.set("name", name.trim());
+  const qs = params.toString();
+  return qs ? `/thank-you?${qs}` : "/thank-you";
+}

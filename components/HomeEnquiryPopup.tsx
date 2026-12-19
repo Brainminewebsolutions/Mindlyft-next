@@ -10,7 +10,8 @@ import {
   X,
 } from "lucide-react";
 import PartnerLogos from "@/components/PartnerLogos";
-import { submitLead } from "@/lib/submit-lead";
+import { useRouter } from "next/navigation";
+import { buildThankYouUrl, submitLead } from "@/lib/submit-lead";
 
 const LEARNER_TYPES = [
   "Fresher / Undergraduate",
@@ -20,6 +21,7 @@ const LEARNER_TYPES = [
 ];
 
 export default function HomeEnquiryPopup() {
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -62,6 +64,8 @@ export default function HomeEnquiryPopup() {
         message: `Learner type: ${learnerType}`,
       });
       setSubmitted(true);
+      setIsOpen(false);
+      router.push(buildThankYouUrl("Homepage career counselling enquiry", name));
     } catch (cause) {
       setError(
         cause instanceof Error

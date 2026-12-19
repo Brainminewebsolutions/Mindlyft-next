@@ -50,7 +50,7 @@ export interface WorkshopDetailData extends WorkshopSummary {
   relatedSlugs: [string, string, string];
 }
 
-export const WORKSHOPS_LIST: WorkshopSummary[] = [
+const ALL_WORKSHOPS: WorkshopSummary[] = [
   {
     slug: "agentic-ai-llms-and-generative-ai-systems-program",
     title: "Agentic AI, LLMs and Generative AI Systems Program",
@@ -286,8 +286,19 @@ export const WORKSHOPS_LIST: WorkshopSummary[] = [
   },
 ];
 
+const FEATURED_WORKSHOP_SLUGS = new Set([
+  "agentic-ai-llms-and-generative-ai-systems-program",
+  "data-analytics-with-ai",
+  "data-science-with-ai",
+  "cloud-computing-with-ai",
+]);
+
+export const WORKSHOPS_LIST: WorkshopSummary[] = ALL_WORKSHOPS.filter((w) =>
+  FEATURED_WORKSHOP_SLUGS.has(w.slug)
+);
+
 const bySlug = (slug: string) =>
-  WORKSHOPS_LIST.find((w) => w.slug === slug)!;
+  ALL_WORKSHOPS.find((w) => w.slug === slug)!;
 
 export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
   "prompt-engineering-4": {

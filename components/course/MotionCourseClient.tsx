@@ -15,7 +15,8 @@ import CourseHeroBackdrop from "@/components/course/CourseHeroBackdrop";
 import { MENTORS } from "@/content/homepageData";
 import type { CourseProgramData } from "@/content/programsData";
 import styles from "@/components/course/MotionCourse.module.css";
-import { submitLead } from "@/lib/submit-lead";
+import { useRouter } from "next/navigation";
+import { buildThankYouUrl, submitLead } from "@/lib/submit-lead";
 
 interface MotionCourseClientProps {
   program: CourseProgramData;
@@ -297,6 +298,7 @@ function splitCourseHeadline(title: string): {
 }
 
 export default function MotionCourseClient({ program }: MotionCourseClientProps) {
+  const router = useRouter();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [batch, setBatch] = useState("Weekday");
   const [formSent, setFormSent] = useState(false);
@@ -329,9 +331,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
   );
   const hasWhy = Boolean(program.whyMindLyft && program.whyMindLyft.length > 0);
   const hasInstructor = Boolean(program.instructor);
-  const hasReviews = Boolean(
-    program.studentReviews && program.studentReviews.length > 0
-  );
   const hasFaqs = Boolean(program.faqs && program.faqs.length > 0);
 
   const navTabs = useMemo(
@@ -724,6 +723,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
         message: `Batch: ${String(formData.get("Batch") ?? batch)}\nRole: ${String(formData.get("Role") ?? "")}`,
       });
       setFormSent(true);
+      router.push(buildThankYouUrl(`${program.title} demo enquiry`, name));
     } catch (error) {
       setFormError(error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.");
     } finally {
@@ -1109,16 +1109,16 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                       their AI journey.
                     </p>
                   </header>
-                  <div className={`${styles.g2} js-stag`}>
-                    <article className={`${styles.card} ${styles.glow} js-glow`}>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1040px] mx-auto js-stag">
+                    <article className={`${styles.card} ${styles.glow} js-glow p-7 sm:p-8 pb-9`}>
                       <h3 className="mb-6 text-xl font-bold text-[#312D63]">
                         Program Highlights
                       </h3>
-                      <ul className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                      <ul className="flex flex-col gap-3.5">
                         {brochure.highlights.map((highlight) => (
                           <li
                             key={highlight}
-                            className="flex items-start gap-2.5 text-[15px] leading-relaxed"
+                            className="flex items-start gap-3 text-[15px] leading-relaxed"
                           >
                             <span
                               aria-hidden="true"
@@ -1129,7 +1129,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                         ))}
                       </ul>
                     </article>
-                    <article className={`${styles.card} ${styles.glow} js-glow`}>
+                    <article className={`${styles.card} ${styles.glow} js-glow p-7 sm:p-8 pb-9`}>
                       <h3 className="mb-6 text-xl font-bold text-[#312D63]">Who This Is For</h3>
                       <ul className="flex flex-wrap gap-2.5">
                         {brochure.targetAudience.map((audience) => (
@@ -1520,11 +1520,11 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                 <header className={styles.hd}>
                   <SplitHeading text="Teaching Methodology" />
                 </header>
-                <ul className={`${styles.g2} js-stag`}>
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1040px] mx-auto js-stag">
                   {brochure.teachingMethodology.map((method) => (
                     <li
                       key={method}
-                      className={`${styles.card} ${styles.glow} js-glow flex flex-col items-center justify-center gap-3 text-center`}
+                      className={`${styles.card} ${styles.glow} js-glow flex flex-col items-center justify-center gap-3 p-7 text-center`}
                     >
                       <span
                         aria-hidden="true"
@@ -1726,45 +1726,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                       </button>
                     </div>
                   </div>
-                </div>
-              </div>
-            </section>
-          )}
-
-          {/* STUDENT REVIEWS (IF PRESENT) */}
-          {hasReviews && (
-            <section
-              className={styles.soft}
-              id="reviews"
-              data-spy-as={hasInstructor ? "instructor" : "fees"}
-            >
-              <div className={styles.wrap}>
-                <header className={styles.hd}>
-                  <SplitHeading text="Student Reviews" />
-                  <p>Real experiences from learners who completed this program.</p>
-                </header>
-                <div className={`${styles.g3} js-stag`}>
-                  {program.studentReviews!.map((rev) => (
-                    <article
-                      key={rev.name}
-                      className={`${styles.card} ${styles.glow} js-glow flex flex-col justify-between`}
-                    >
-                      <p className="text-[14.5px]">&ldquo;{rev.quote}&rdquo;</p>
-                      <div className="mt-5 flex items-center gap-3 pt-3 border-t border-[#E7E4F6]">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#312D63] text-xs font-bold text-white">
-                          {rev.initials}
-                        </span>
-                        <div>
-                          <div className="font-bold text-[15px]">
-                            {rev.name}
-                          </div>
-                          <div className="text-xs text-[#534C9F]">
-                            {rev.role}
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
                 </div>
               </div>
             </section>

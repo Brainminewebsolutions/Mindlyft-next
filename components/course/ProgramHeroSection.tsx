@@ -11,7 +11,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { CourseProgramData } from "@/content/programsData";
-import { submitLead } from "@/lib/submit-lead";
+import { useRouter } from "next/navigation";
+import { buildThankYouUrl, submitLead } from "@/lib/submit-lead";
 import PartnerLogos from "@/components/PartnerLogos";
 
 interface ProgramHeroSectionProps {
@@ -31,6 +32,7 @@ export default function ProgramHeroSection({
   onDownloadSyllabus,
   onOpenCounselling,
 }: ProgramHeroSectionProps) {
+  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [mobile, setMobile] = useState("");
   const [isWhatsapp, setIsWhatsapp] = useState(true);
@@ -60,6 +62,7 @@ export default function ProgramHeroSection({
         message: `Batch: ${selectedBatch || "Not selected"}\nRole: ${role || "Not specified"}`,
       });
       setSubmitted(true);
+      router.push(buildThankYouUrl(`${program.title} demo enquiry`, fullName));
     } catch (error) {
       setSubmissionError(error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.");
     } finally {
