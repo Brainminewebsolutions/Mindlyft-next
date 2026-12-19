@@ -20,6 +20,8 @@ export interface CourseItem {
   date: string;
   time: string;
   instructor: string;
+  price?: string;
+  offerBadge?: string;
   image: string;
   imageAlt: string;
 }
@@ -135,6 +137,8 @@ export const COURSES: CourseItem[] = [
     date: "Dates to Be Announced",
     time: "Dates to Be Announced",
     instructor: "Dr. Pallavi Bangare",
+    price: "₹90,000 + GST",
+    offerBadge: "Limited Offer",
     image: "/images/course-1.jpg",
     imageAlt: "Laptop showing glowing AI neural circuit",
   },
@@ -146,6 +150,8 @@ export const COURSES: CourseItem[] = [
     date: "Dates to Be Announced",
     time: "2 hrs/day",
     instructor: "Mr. Dipak Ghule",
+    price: "₹80,000 + GST",
+    offerBadge: "Limited Offer",
     image: "/images/course-5.jpg",
     imageAlt: "Data specialist presenting holographic analytics charts",
   },
@@ -157,50 +163,21 @@ export const COURSES: CourseItem[] = [
     date: "Dates to Be Announced",
     time: "Hybrid",
     instructor: "Dr. Pallavi Bangare",
+    price: "₹90,000 + GST",
+    offerBadge: "Limited Offer",
     image: "/images/course-portfolio-1.jpg",
     imageAlt: "Data science neural architecture visualization",
   },
   {
     step: "04",
-    title: "AI-Powered Cybersecurity Professional Certification",
-    description:
-      "100-hour Hybrid Portfolio with C3iHub, IIT Kanpur covering OS Hardening, Networking, VAPT, AI Security, OSINT, Cloud Security, and Digital Forensics.",
-    date: "Dates to Be Announced",
-    time: "Hybrid",
-    instructor: "Aman Raj",
-    image: "/images/course-portfolio-3.jpg",
-    imageAlt: "AI-powered cybersecurity operations dashboard",
-  },
-  {
-    step: "05",
-    title: "AI in Cybersecurity – Technical Track (Tech Background)",
-    description:
-      "75-hour online technical cybersecurity program with C3iHub, IIT Kanpur covering system, network, encryption, OWASP AppSec, and OS protection.",
-    date: "Dates to Be Announced",
-    time: "Online",
-    instructor: "Dr. Pallavi Bangare",
-    image: "/images/course-4.jpg",
-    imageAlt: "Cybersecurity systems and network protection interface",
-  },
-  {
-    step: "06",
-    title: "AI in Cybersecurity – Non-Technical Track (All Backgrounds)",
-    description:
-      "75-hour beginner-friendly cybersecurity skilling program with C3iHub, IIT Kanpur covering cyber hygiene, UPI fraud prevention, and digital safety.",
-    date: "Dates to Be Announced",
-    time: "Online",
-    instructor: "Dr. Pallavi Bangare",
-    image: "/images/course-3.jpg",
-    imageAlt: "Digital safety and cyber hygiene training",
-  },
-  {
-    step: "07",
     title: "Cloud Computing with AI",
     description:
       "150-hour Cloud & DevOps program with C-DAC AWS Core modules covering AWS, Azure, GCP, Docker, Kubernetes, Terraform, CI/CD, and GenAI on cloud.",
     date: "Dates to Be Announced",
     time: "Hybrid",
-    instructor: "MindLyft AI & C-DAC Faculty",
+    instructor: "",
+    price: "₹80,000 + GST",
+    offerBadge: "Limited Offer",
     image: "/images/course-2.jpg",
     imageAlt: "Cloud computing and DevOps server infrastructure",
   },

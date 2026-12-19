@@ -21,15 +21,11 @@ interface CoursesSectionProps {
 const CARD_HEIGHT = 366;
 const CARD_GAP = 40;
 const STEP_STRIDE = CARD_HEIGHT + CARD_GAP;
-const DOT_POSITIONS = [5, 20, 35, 50, 65, 80, 95];
+const DOT_POSITIONS = [8, 36, 64, 92];
 
-// Stepped plateau keyframes: hold cleanly on each full-size card, then glide smoothly to the next
-// Reach step 07 by 0.78 so smaller laptop viewports complete all 7 cards before sticky unsticks
-const SCROLL_INPUT = [
-  0.0, 0.06, 0.13, 0.19, 0.26, 0.32, 0.39, 0.45, 0.52, 0.58, 0.65, 0.71, 0.78, 1.0,
-];
-const SCROLL_STEP_OUTPUT = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6];
-const REST_PROGRESS_AT_STEP = [0.03, 0.16, 0.29, 0.42, 0.55, 0.68, 0.85];
+const SCROLL_INPUT = [0.0, 0.14, 0.3, 0.44, 0.6, 0.74, 0.9, 1.0];
+const SCROLL_STEP_OUTPUT = [0, 0, 1, 1, 2, 2, 3, 3];
+const REST_PROGRESS_AT_STEP = [0.05, 0.36, 0.66, 0.95];
 
 export default function CoursesSection({
   onBookCounselling,
@@ -85,14 +81,11 @@ export default function CoursesSection({
 
   const progressWidth = useTransform(
     animatedStep,
-    [0, 1, 2, 3, 4, 5, 6],
+    [0, 1, 2, 3],
     [
       `${DOT_POSITIONS[1]}%`,
       `${DOT_POSITIONS[2]}%`,
       `${DOT_POSITIONS[3]}%`,
-      `${DOT_POSITIONS[4]}%`,
-      `${DOT_POSITIONS[5]}%`,
-      `${DOT_POSITIONS[6]}%`,
       "100%",
     ]
   );
@@ -193,7 +186,7 @@ export default function CoursesSection({
             Expert-led course designed to take you from fundamentals to mastery.
           </p>
           <p className="mx-auto mt-2.5 max-w-[610px] text-[15.5px] sm:text-[18.7px] leading-[1.55] text-[#312D63]/85">
-            7 programs spanning foundations to advanced specialisations,
+            4 signature programs spanning foundations to advanced specialisations,
             available in offline, online and hybrid formats.
           </p>
 
@@ -352,10 +345,24 @@ export default function CoursesSection({
                           </p>
 
                           <ul className="mt-4 lg:mt-5 space-y-2 text-[14px] lg:text-[15px] text-[#F8F7FB]/90">
-                            <li className="flex items-center gap-2.5">
-                              <User className="h-4 w-4 text-[#E7E4F6]/75 shrink-0" />
-                              <span>{course.instructor}</span>
-                            </li>
+                            {course.instructor && (
+                              <li className="flex items-center gap-2.5">
+                                <User className="h-4 w-4 text-[#E7E4F6]/75 shrink-0" />
+                                <span>{course.instructor}</span>
+                              </li>
+                            )}
+                            {course.price && (
+                              <li className="flex flex-wrap items-center gap-2">
+                                <span className="font-bold text-white">
+                                  {course.price}
+                                </span>
+                                {course.offerBadge && (
+                                  <span className="rounded-full bg-amber-300 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#1D1A42]">
+                                    ({course.offerBadge})
+                                  </span>
+                                )}
+                              </li>
+                            )}
                           </ul>
                         </div>
 
@@ -425,7 +432,7 @@ export default function CoursesSection({
                   </div>
                   <div className="p-6">
                     <span className="text-xs font-semibold text-[#E7E4F6]">
-                      Program {COURSES[activeIndex].step} / 07
+                      Program {COURSES[activeIndex].step} / 04
                     </span>
                     <h3 className="mt-1 text-lg font-bold">
                       {COURSES[activeIndex].title}
@@ -434,10 +441,24 @@ export default function CoursesSection({
                       {COURSES[activeIndex].description}
                     </p>
                     <div className="mt-4 space-y-1.5 text-sm text-[#F8F7FB]/90">
-                      <div className="flex items-center gap-2">
-                        <User className="h-4 w-4 text-[#E7E4F6]/75" />
-                        <span>{COURSES[activeIndex].instructor}</span>
-                      </div>
+                      {COURSES[activeIndex].instructor && (
+                        <div className="flex items-center gap-2">
+                          <User className="h-4 w-4 text-[#E7E4F6]/75" />
+                          <span>{COURSES[activeIndex].instructor}</span>
+                        </div>
+                      )}
+                      {COURSES[activeIndex].price && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-bold text-white">
+                            {COURSES[activeIndex].price}
+                          </span>
+                          {COURSES[activeIndex].offerBadge && (
+                            <span className="rounded-full bg-amber-300 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#1D1A42]">
+                              ({COURSES[activeIndex].offerBadge})
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
                     <button
                       type="button"

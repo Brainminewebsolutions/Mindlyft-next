@@ -273,11 +273,11 @@ export default function ContactClient() {
                       <span>+91 9960820303</span>
                     </a>
                     <a
-                      href="mailto:info@mindlyftai.com"
+                      href="mailto:education@mindlyftai.com"
                       className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-5 py-2.5 text-[13.5px] font-semibold text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-sky-300/60 hover:bg-white/[0.14]"
                     >
                       <Mail className="h-3.5 w-3.5 text-sky-300" />
-                      <span>info@mindlyftai.com</span>
+                      <span>education@mindlyftai.com</span>
                     </a>
                   </motion.div>
                 </div>
@@ -309,7 +309,7 @@ export default function ContactClient() {
                         },
                         {
                           label: "Email Support",
-                          value: "info@mindlyftai.com",
+                          value: "education@mindlyftai.com",
                           icon: Mail,
                         },
                         {

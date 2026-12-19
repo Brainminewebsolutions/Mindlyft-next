@@ -419,7 +419,12 @@ export default function AllCoursesCatalogClient() {
                           <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3.5 py-1 text-[13px] font-bold text-[#312D63] shadow-sm">
                             {course.feeAmount}
                           </span>
-                          {course.launchingSoon && (
+                          {course.feeBadge && (
+                            <span className="absolute top-3 right-3 rounded-full bg-amber-300 px-3 py-1 text-[11.5px] font-extrabold uppercase tracking-wide text-[#1D1A42] shadow-sm">
+                              ({course.feeBadge})
+                            </span>
+                          )}
+                          {course.launchingSoon && !course.feeBadge && (
                             <span className="absolute top-3 right-3 rounded-full bg-amber-100 px-3 py-1 text-[11.5px] font-semibold text-amber-900 shadow-sm">
                               Launching Soon
                             </span>

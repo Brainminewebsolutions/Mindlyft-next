@@ -1,126 +1,23 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Mail, Phone } from "lucide-react";
 
 interface FooterProps {
   onOpenSignIn?: () => void;
 }
 
-const WORDMARK_CHARS = Array.from("MindLyft AI");
-
-function AnimatedFooterWordmark() {
-  const wrapRef = useRef<HTMLDivElement | null>(null);
-  const pointerX = useMotionValue(0.5);
-  const pointerY = useMotionValue(0.5);
-  const smoothX = useSpring(pointerX, { stiffness: 160, damping: 24 });
-  const smoothY = useSpring(pointerY, { stiffness: 160, damping: 24 });
-  const glowLeft = useTransform(smoothX, [0, 1], ["15%", "85%"]);
-  const glowTop = useTransform(smoothY, [0, 1], ["25%", "75%"]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    pointerX.set((e.clientX - rect.left) / rect.width);
-    pointerY.set((e.clientY - rect.top) / rect.height);
-  };
-
-  const handleMouseLeave = () => {
-    pointerX.set(0.5);
-    pointerY.set(0.5);
-  };
-
+function StaticFooterWordmark() {
   return (
-    <div
-      ref={wrapRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative mt-8 sm:mt-10 flex justify-center overflow-visible py-2"
-    >
-      {/* Ambient Breathing Violet-Cyan Aura Behind Wordmark */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ opacity: [0.38, 0.68, 0.38], scale: [0.96, 1.05, 0.96] }}
-        transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[140px] w-[72%] max-w-[680px] rounded-full blur-[54px]"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(139, 92, 246, 0.38) 0%, rgba(56, 189, 248, 0.35) 50%, rgba(158, 134, 247, 0.38) 100%)",
-        }}
-      />
-
-      {/* Interactive Cursor Spotlight */}
-      <motion.div
-        aria-hidden="true"
-        style={{ left: glowLeft, top: glowTop }}
-        className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 h-[130px] w-[220px] rounded-full blur-[42px] opacity-60"
-      >
-        <div className="h-full w-full rounded-full bg-sky-400/35" />
-      </motion.div>
-
-      {/* Staggered Kinetic Wordmark */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    <div className="relative mt-8 sm:mt-10 flex justify-center overflow-visible py-2">
+      <div
         aria-label="MindLyft AI"
-        className="relative z-10 inline-flex max-w-full items-baseline justify-center whitespace-nowrap font-[family-name:var(--font-lora)] text-[clamp(1.75rem,7.8vw,7rem)] font-normal leading-[1.2] tracking-[-0.035em] select-none pb-2"
+        className="relative z-10 inline-flex max-w-full items-baseline justify-center whitespace-nowrap font-[family-name:var(--font-lora)] text-[clamp(1.75rem,7.8vw,7rem)] font-normal leading-[1.2] tracking-[-0.035em] select-none pb-2 text-white/95"
       >
-        {WORDMARK_CHARS.map((char, idx) => {
-          if (char === " ") {
-            return (
-              <span key={`space-${idx}`} className="w-[0.28em]" aria-hidden="true">
-                {" "}
-              </span>
-            );
-          }
-
-          return (
-            <motion.span
-              key={`char-${idx}`}
-              initial={{ opacity: 0, y: 22, filter: "blur(5px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.5,
-                delay: idx * 0.035,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="inline-block"
-            >
-              <motion.span
-                animate={{ y: [0, -4, 0] }}
-                transition={{
-                  duration: 3.4,
-                  repeat: Infinity,
-                  delay: idx * 0.14,
-                  ease: "easeInOut",
-                }}
-                whileHover={{
-                  y: -11,
-                  scale: 1.09,
-                  transition: { type: "spring", stiffness: 360, damping: 18 },
-                }}
-                className="hero-gradient-text inline-block bg-clip-text text-transparent cursor-default pb-[0.18em]"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(110deg, #A78BFA 0%, #818CF8 25%, #38BDF8 52%, #E0E7FF 74%, #9E86F7 100%)",
-                  backgroundSize: "260% 100%",
-                  animationDelay: `${-idx * 0.32}s`,
-                }}
-              >
-                {char}
-              </motion.span>
-            </motion.span>
-          );
-        })}
-      </motion.div>
+        MindLyft AI
+      </div>
     </div>
   );
 }
@@ -243,6 +140,11 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/c-dac-acts-programs" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
+                  C&#8209;DAC ACTS Program
+                </Link>
+              </li>
+              <li>
                 <Link href="/iit-kanpur-cyber-security-course" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
                   IIT Programs
                 </Link>
@@ -311,11 +213,11 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
             </h3>
             <div className="mt-5 space-y-3.5 text-[17.5px] text-white/90">
               <a
-                href="mailto:info@mindlyftai.com"
+                href="mailto:education@mindlyftai.com"
                 className="flex items-center gap-3 hover:text-[#99C0FF] transition-colors"
               >
                 <Mail className="h-5 w-5 shrink-0 text-white/85" />
-                <span>info@mindlyftai.com</span>
+                <span>education@mindlyftai.com</span>
               </a>
               <a
                 href="tel:+919960820303"
@@ -339,8 +241,8 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
           </p>
         </div>
 
-        {/* Oversized Animated Serif Brand Wordmark at Footer Bottom */}
-        <AnimatedFooterWordmark />
+        {/* Static Serif Brand Wordmark at Footer Bottom */}
+        <StaticFooterWordmark />
       </div>
 
       {/* Floating WhatsApp CTA across all pages */}

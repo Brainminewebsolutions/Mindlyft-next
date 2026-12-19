@@ -570,11 +570,11 @@ export default function CyberSecurityCategoryClient() {
                     <span>+91 99608 20303</span>
                   </a>
                   <a
-                    href="mailto:info@mindlyftai.com"
+                    href="mailto:education@mindlyftai.com"
                     className="inline-flex items-center gap-2 rounded-[12px] border border-white/25 bg-white/10 px-5 py-3.5 text-[15px] font-semibold text-white transition hover:bg-white/20"
                   >
                     <Mail className="h-4 w-4" />
-                    <span>info@mindlyftai.com</span>
+                    <span>education@mindlyftai.com</span>
                   </a>
                 </div>
               </div>

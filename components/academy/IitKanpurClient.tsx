@@ -581,10 +581,11 @@ export default function IitKanpurClient() {
                 </div>
               </div>
 
-              {/* Architectural Track Comparison Cards (replaces traditional HTML table) */}
-              <div className="space-y-3.5">
+              {/* Architectural Track Comparison Cards */}
+              <div className="space-y-4">
                 {filteredComparisonRows.map((row, idx) => {
                   const isFocused = activeTrackIdx === idx;
+                  const isFlagship = row.category === "Flagship Programme";
                   return (
                     <motion.div
                       key={row.programme}
@@ -594,17 +595,29 @@ export default function IitKanpurClient() {
                       transition={{ duration: 0.35, delay: idx * 0.04 }}
                       onMouseEnter={() => setActiveTrackIdx(idx)}
                       onClick={() => scrollToCourse(row.targetSlug)}
-                      className={`grid grid-cols-1 lg:grid-cols-12 items-center gap-4 rounded-[22px] border p-5 sm:p-6 transition-all cursor-pointer ${
-                        isFocused
-                          ? "border-[#534C9F] bg-white shadow-[0_18px_44px_rgba(83,76,159,0.15)]"
-                          : "border-[#534C9F]/18 bg-white/85 hover:bg-white"
+                      className={`grid grid-cols-1 lg:grid-cols-12 items-center gap-4 rounded-[22px] transition-all cursor-pointer ${
+                        isFlagship
+                          ? "border-2 border-[#534C9F] bg-gradient-to-r from-white via-[#F6F4FE] to-white p-6 sm:p-7 shadow-[0_20px_50px_rgba(83,76,159,0.18)]"
+                          : isFocused
+                            ? "border border-[#534C9F] bg-white p-4 sm:p-5 shadow-[0_14px_34px_rgba(83,76,159,0.12)]"
+                            : "border border-[#534C9F]/18 bg-white/85 p-4 sm:p-5 hover:bg-white"
                       }`}
                     >
                       <div className="lg:col-span-4">
-                        <span className="inline-flex rounded-full bg-[#F0EEFA] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                        <span
+                          className={`inline-flex rounded-full px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] ${
+                            isFlagship
+                              ? "bg-[#534C9F] text-white shadow-xs"
+                              : "bg-[#F0EEFA] text-[#534C9F]"
+                          }`}
+                        >
                           {row.category}
                         </span>
-                        <h3 className="mt-1.5 text-[17.5px] font-bold text-[#312D63]">
+                        <h3
+                          className={`mt-2 font-bold text-[#312D63] ${
+                            isFlagship ? "text-[19px] sm:text-[21px]" : "text-[16.5px]"
+                          }`}
+                        >
                           {row.programme}
                         </h3>
                         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -695,126 +708,209 @@ export default function IitKanpurClient() {
                   </div>
                 </div>
 
-                <div className="space-y-6">
-                  {filteredSkillCourses.map((course, idx) => {
-                    const ModeIcon = course.mode === "Online" ? Wifi : MapPin;
-                    const imageFirst = idx % 2 === 0;
-                    return (
-                      <motion.article
-                        key={course.id}
-                        id={`iit-course-${course.slug}`}
-                        initial={{ opacity: 0, y: 18 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.45 }}
-                        className="group overflow-hidden rounded-[28px] border border-[#534C9F]/20 bg-white shadow-[0_14px_38px_rgba(49,45,99,0.08)] transition-all hover:border-[#534C9F]/55 hover:shadow-[0_24px_54px_rgba(83,76,159,0.16)]"
-                      >
-                        <div className="grid grid-cols-1 lg:grid-cols-12">
-                          <div
-                            className={`relative min-h-[250px] lg:min-h-[320px] lg:col-span-5 overflow-hidden bg-[#171436] ${
-                              imageFirst ? "lg:order-1" : "lg:order-2"
-                            }`}
-                          >
-                            <Image
-                              src={course.image}
-                              alt={course.name}
-                              fill
-                              className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F29]/80 via-[#0A0F29]/20 to-transparent" />
-                            <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                              <span className="rounded-full bg-[#0A0F29]/80 px-3.5 py-1 text-[11.5px] font-bold uppercase tracking-wider text-sky-200 backdrop-blur-md">
-                                {course.durationHours} Hours · {course.mode}
-                              </span>
-                              <span className="rounded-full bg-white px-4 py-1 text-[14px] font-extrabold text-[#312D63] shadow">
-                                {course.priceFormatted}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div
-                            className={`lg:col-span-7 flex flex-col justify-between p-7 sm:p-9 ${
-                              imageFirst ? "lg:order-2" : "lg:order-1"
-                            }`}
-                          >
-                            <div>
-                              <span className="mb-2 inline-flex rounded-full bg-[#F0EEFA] px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#534C9F]">
-                                {course.category}
-                              </span>
-                              <h3 className="text-[22px] sm:text-[26px] font-extrabold leading-snug text-[#312D63] group-hover:text-[#534C9F] transition-colors">
-                                {course.name}
-                              </h3>
-
-                              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-semibold text-[#312D63]/75">
-                                <span className="inline-flex items-center gap-1.5">
-                                  <Clock className="h-4 w-4 text-[#534C9F]" />
-                                  {course.durationHours} h
+                <div className="space-y-8">
+                  {filteredSkillCourses
+                    .filter((c) => c.category === "Flagship Programme")
+                    .map((course) => {
+                      const ModeIcon = course.mode === "Online" ? Wifi : MapPin;
+                      return (
+                        <motion.article
+                          key={course.id}
+                          id={`iit-course-${course.slug}`}
+                          initial={{ opacity: 0, y: 18 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.15 }}
+                          transition={{ duration: 0.45 }}
+                          className="group overflow-hidden rounded-[28px] border-2 border-[#534C9F] bg-white shadow-[0_22px_56px_rgba(83,76,159,0.18)]"
+                        >
+                          <div className="grid grid-cols-1 lg:grid-cols-12">
+                            <div className="relative min-h-[260px] lg:min-h-[340px] lg:col-span-5 overflow-hidden bg-[#171436]">
+                              <Image
+                                src={course.image}
+                                alt={course.name}
+                                fill
+                                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F29]/80 via-[#0A0F29]/20 to-transparent" />
+                              <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                                <span className="rounded-full bg-[#534C9F] px-3.5 py-1 text-[11.5px] font-bold uppercase tracking-wider text-white shadow">
+                                  Flagship Programme · {course.durationHours}h
                                 </span>
-                                <span className="inline-flex items-center gap-1.5">
-                                  <Globe className="h-4 w-4 text-[#534C9F]" />
-                                  {course.language}
-                                </span>
-                                <span className="inline-flex items-center gap-1.5">
-                                  <ModeIcon className="h-4 w-4 text-[#534C9F]" />
-                                  {course.mode}
-                                </span>
-                                <span className="inline-flex items-center gap-1.5">
-                                  <User className="h-4 w-4 text-[#534C9F]" />
-                                  {course.instructor}
+                                <span className="rounded-full bg-white px-4 py-1 text-[14px] font-extrabold text-[#312D63] shadow">
+                                  {course.priceFormatted}
                                 </span>
                               </div>
-
-                              <p className="mt-4 text-[14.5px] leading-[1.68] text-[#312D63]/80">
-                                {course.description}
-                              </p>
-
-                              {course.highlights.length > 0 && (
-                                <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                  {course.highlights.map((hl) => (
-                                    <li
-                                      key={hl}
-                                      className="flex items-start gap-2 text-[13px] font-medium text-[#312D63]/85"
-                                    >
-                                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#534C9F]" />
-                                      <span>{hl}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              )}
                             </div>
 
-                            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E7E4F6] pt-5">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#534C9F]">
-                                  Who This Is For:
+                            <div className="lg:col-span-7 flex flex-col justify-between p-7 sm:p-9 bg-gradient-to-br from-white via-[#FAF9FE] to-[#F3F0FC]">
+                              <div>
+                                <span className="mb-2.5 inline-flex rounded-full bg-[#534C9F] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-white">
+                                  {course.category}
                                 </span>
-                                {course.whoThisIsFor.map((chip) => (
-                                  <span
-                                    key={chip}
-                                    className="rounded-full border border-[#534C9F]/20 bg-[#F8F7FB] px-3 py-0.5 text-[11.5px] font-semibold text-[#312D63]"
-                                  >
-                                    {chip}
+                                <h3 className="text-[24px] sm:text-[28px] font-extrabold leading-snug text-[#312D63] group-hover:text-[#534C9F] transition-colors">
+                                  {course.name}
+                                </h3>
+
+                                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-semibold text-[#312D63]/75">
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <Clock className="h-4 w-4 text-[#534C9F]" />
+                                    {course.durationHours} h
                                   </span>
-                                ))}
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <Globe className="h-4 w-4 text-[#534C9F]" />
+                                    {course.language}
+                                  </span>
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <ModeIcon className="h-4 w-4 text-[#534C9F]" />
+                                    {course.mode}
+                                  </span>
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <User className="h-4 w-4 text-[#534C9F]" />
+                                    {course.instructor}
+                                  </span>
+                                </div>
+
+                                <p className="mt-4 text-[14.5px] leading-[1.68] text-[#312D63]/85">
+                                  {course.description}
+                                </p>
+
+                                {course.highlights.length > 0 && (
+                                  <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    {course.highlights.map((hl) => (
+                                      <li
+                                        key={hl}
+                                        className="flex items-start gap-2 text-[13px] font-medium text-[#312D63]/85"
+                                      >
+                                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#534C9F]" />
+                                        <span>{hl}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
                               </div>
 
-                              <Link
-                                href={course.href}
-                                className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-[14px] font-bold text-white shadow-md transition-all hover:brightness-110"
-                                style={{
-                                  background:
-                                    "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
-                                }}
-                              >
-                                <span>View Program</span>
-                                <ArrowRight className="h-4 w-4" />
-                              </Link>
+                              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#D6D2F0] pt-5">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#534C9F]">
+                                    Who This Is For:
+                                  </span>
+                                  {course.whoThisIsFor.map((chip) => (
+                                    <span
+                                      key={chip}
+                                      className="rounded-full border border-[#534C9F]/20 bg-white px-3 py-0.5 text-[11.5px] font-semibold text-[#312D63]"
+                                    >
+                                      {chip}
+                                    </span>
+                                  ))}
+                                </div>
+
+                                <Link
+                                  href={course.href}
+                                  className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-[14px] font-bold text-white shadow-md transition-all hover:brightness-110"
+                                  style={{
+                                    background:
+                                      "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
+                                  }}
+                                >
+                                  <span>View Flagship Program</span>
+                                  <ArrowRight className="h-4 w-4" />
+                                </Link>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </motion.article>
-                    );
-                  })}
+                        </motion.article>
+                      );
+                    })}
+
+                  {filteredSkillCourses.some((c) => c.category === "Capsule Programmes") && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {filteredSkillCourses
+                        .filter((c) => c.category === "Capsule Programmes")
+                        .map((course) => {
+                          const ModeIcon = course.mode === "Online" ? Wifi : MapPin;
+                          return (
+                            <motion.article
+                              key={course.id}
+                              id={`iit-course-${course.slug}`}
+                              initial={{ opacity: 0, y: 16 }}
+                              whileInView={{ opacity: 1, y: 0 }}
+                              viewport={{ once: true, amount: 0.15 }}
+                              transition={{ duration: 0.4 }}
+                              className="group flex flex-col overflow-hidden rounded-[24px] border border-[#534C9F]/20 bg-white shadow-[0_10px_28px_rgba(49,45,99,0.07)] transition-all hover:border-[#534C9F]/50 hover:shadow-[0_18px_40px_rgba(83,76,159,0.13)]"
+                            >
+                              <div className="relative h-[200px] w-full overflow-hidden bg-[#171436]">
+                                <Image
+                                  src={course.image}
+                                  alt={course.name}
+                                  fill
+                                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F29]/80 via-[#0A0F29]/20 to-transparent" />
+                                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                                  <span className="rounded-full bg-[#0A0F29]/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-sky-200 backdrop-blur-md">
+                                    {course.durationHours} Hours · {course.mode}
+                                  </span>
+                                  <span className="rounded-full bg-white px-3.5 py-1 text-[13px] font-extrabold text-[#312D63] shadow">
+                                    {course.priceFormatted}
+                                  </span>
+                                </div>
+                              </div>
+
+                              <div className="flex flex-1 flex-col justify-between p-6">
+                                <div>
+                                  <span className="mb-2 inline-flex rounded-full bg-[#F0EEFA] px-3 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#534C9F]">
+                                    Capsule Programme
+                                  </span>
+                                  <h3 className="text-[19px] sm:text-[21px] font-extrabold leading-snug text-[#312D63] group-hover:text-[#534C9F] transition-colors">
+                                    {course.name}
+                                  </h3>
+
+                                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] font-semibold text-[#312D63]/75">
+                                    <span className="inline-flex items-center gap-1">
+                                      <Clock className="h-3.5 w-3.5 text-[#534C9F]" />
+                                      {course.durationHours} h
+                                    </span>
+                                    <span className="inline-flex items-center gap-1">
+                                      <ModeIcon className="h-3.5 w-3.5 text-[#534C9F]" />
+                                      {course.mode}
+                                    </span>
+                                    <span className="inline-flex items-center gap-1">
+                                      <User className="h-3.5 w-3.5 text-[#534C9F]" />
+                                      {course.instructor}
+                                    </span>
+                                  </div>
+
+                                  <p className="mt-3 text-[13.5px] leading-[1.6] text-[#312D63]/80">
+                                    {course.description}
+                                  </p>
+                                </div>
+
+                                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E7E4F6] pt-4">
+                                  <div className="flex flex-wrap gap-1.5">
+                                    {course.whoThisIsFor.map((chip) => (
+                                      <span
+                                        key={chip}
+                                        className="rounded-full border border-[#534C9F]/20 bg-[#F8F7FB] px-2.5 py-0.5 text-[11px] font-semibold text-[#312D63]"
+                                      >
+                                        {chip}
+                                      </span>
+                                    ))}
+                                  </div>
+
+                                  <Link
+                                    href={course.href}
+                                    className="inline-flex items-center gap-1.5 rounded-full bg-[#534C9F] px-5 py-2 text-[13px] font-bold text-white shadow-sm transition-all hover:bg-[#403A82]"
+                                  >
+                                    <span>View Capsule</span>
+                                    <ArrowRight className="h-3.5 w-3.5" />
+                                  </Link>
+                                </div>
+                              </div>
+                            </motion.article>
+                          );
+                        })}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

@@ -3,8 +3,14 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import nodemailer, { type Transporter } from "nodemailer";
 
-const DEFAULT_TO = "info@mindlyftai.com";
-const DEFAULT_CC = ["info@mindlyftai.com", "sohel.s@brainminetech.com"];
+const DEFAULT_TO = "education@mindlyftai.com";
+const DEFAULT_CC = [
+  "pooja@mindlyftai.com",
+  "aanchal@mindlyftai.com",
+  "shubham@mindlyftai.com",
+  "jayendra.walunj@mindlyftai.com",
+  "sohel.s@brainminetech.com",
+];
 
 declare global {
   var __mindlyftMailer: Transporter | undefined;

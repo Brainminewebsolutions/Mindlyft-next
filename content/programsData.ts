@@ -70,6 +70,7 @@ export interface CourseProgramData {
   syllabusModules?: ProgramSyllabusModule[];
   techStack?: TechLogoItem[];
   feeAmount: string;
+  feeBadge?: string;
   feeNote: string;
   feeDetails: ProgramFeeDetail[];
   whyMindLyft?: WhyMindLyftItem[];
@@ -282,14 +283,14 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     metaTitle:
       "Agentic AI, LLM & Generative AI Systems Program | MindLyft AI Akurdi, Pune",
     metaDescription:
-      "Learn Python, Machine Learning, Deep Learning, NLP, Generative AI, LLMs, RAG, and Agentic AI in 120 teaching hours over five months. Batch dates to be announced. Course fee ₹45,000 + GST.",
+      "Learn Python, Machine Learning, Deep Learning, NLP, Generative AI, LLMs, RAG, and Agentic AI in 120 teaching hours over five months. Course fee ₹90,000 + GST (Limited Offer).",
     description:
       "Build practical AI skills from Python and Machine Learning through Deep Learning, NLP, Generative AI, LLMs, RAG, AI agents, and deployment. This program covers 120 teaching hours over five months.",
     pills: [
       "120 teaching hours",
       "5 months",
       "16 January 2027",
-      "₹45,000 + GST",
+      "₹90,000 + GST (Limited Offer)",
     ],
     instructorBadge: "Taught by Dr. Pallavi Bangare",
     heroBadge: "Upcoming batch · 16 January 2027",
@@ -301,7 +302,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       { value: "120 hours", label: "Teaching hours" },
       { value: "5 months", label: "Program duration" },
       { value: "16 January 2027", label: "Batch schedule" },
-      { value: "₹45,000 + GST", label: "Course fee" },
+      { value: "₹90,000 + GST", label: "Limited Offer" },
     ],
     brochure: {
       upcomingBatch: {
@@ -767,16 +768,17 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
         units: [],
       },
     ],
-    feeAmount: "₹45,000",
+    feeAmount: "₹90,000",
+    feeBadge: "Limited Offer",
     feeNote:
-      "The course fee is ₹45,000 + GST for 120 teaching hours delivered over 5 months.",
+      "The course fee is ₹90,000 + GST (Limited Offer) for 120 teaching hours delivered over 5 months.",
     feeDetails: [
       { label: "Start Date", value: "16 January 2027" },
       { label: "Days", value: "Dates to Be Announced" },
       { label: "Time", value: "Dates to Be Announced" },
       { label: "Duration", value: "120 teaching hours over 5 months" },
       { label: "Instructor", value: "Dr. Pallavi Bangare" },
-      { label: "Fees", value: "₹45,000 + GST" },
+      { label: "Fees", value: "₹90,000 + GST (Limited Offer)" },
     ],
     instructor: {
       ...DR_PALLAVI_INSTRUCTOR("Trainer for the upcoming batch"),
@@ -799,7 +801,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       {
         question: "What is the course fee?",
         answer:
-          "The course fee is ₹45,000 + GST.",
+          "The course fee is ₹90,000 + GST (Limited Offer).",
       },
       {
         question: "What placement support is included?",
@@ -1712,9 +1714,8 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       "64% Hands-On",
       "AWS · Azure · GCP",
       "Docker · Kubernetes · Terraform",
-      "AWS Core with C-DAC",
+      "₹80,000 + GST (Limited Offer)",
     ],
-    instructorBadge: "MindLyft AI & C-DAC Certified Faculty",
     primaryCtaLabel: "Enrol Now",
     secondaryCtaLabel: "Book a free counselling call",
     heroNote:
@@ -1723,7 +1724,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       { value: "150 hours", label: "54 theory + 96 lab" },
       { value: "15 modules", label: "Cloud, DevOps & GenAI" },
       { value: "64% lab", label: "Hands-on practice" },
-      { value: "C-DAC", label: "AWS Core partner" },
+      { value: "₹80,000 + GST", label: "Limited Offer" },
     ],
     brochure: {
       upcomingBatch: {
@@ -1731,7 +1732,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
         days: "Weekday Regular · Fast-Track · Weekend",
         time: "2h/day (15 wks) · 4h/day (7.5 wks) · Sat/Sun 3h (25 wks)",
         duration: "150 Hours (54 Theory + 96 Lab)",
-        trainer: "MindLyft AI & C-DAC Cloud Mentors",
+        trainer: "Cloud & DevOps Industry Mentors",
       },
       placementSupport: {
         assistance: "Assessment + Distinction Certificate (80+ score)",
@@ -1897,15 +1898,16 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       "AWS Solutions Associate",
       "Site Reliability Associate",
     ],
-    feeAmount: "Enquire Now",
+    feeAmount: "₹80,000",
+    feeBadge: "Limited Offer",
     feeNote:
-      "150 hours (54 theory + 96 lab) across 15 modules, including AWS Core phase (Modules 4–7, 48 hours) delivered with C-DAC.",
+      "150 hours (54 theory + 96 lab) across 15 modules, including AWS Core phase (Modules 4–7, 48 hours) delivered with C-DAC. Limited Offer fee: ₹80,000 + GST.",
     feeDetails: [
       { label: "Duration", value: "150 hours (54 theory + 96 lab)" },
       { label: "Mode", value: "Instructor-led (64% hands-on)" },
       { label: "Schedule Options", value: "Weekday (15w) · Fast-Track (7.5w) · Weekend (25w)" },
       { label: "C-DAC Collaboration", value: "AWS Core Modules 4–7 (48 hours)" },
-      { label: "Certification", value: "Assessment + Distinction Certificate (80+)" },
+      { label: "Fees", value: "₹80,000 + GST (Limited Offer)" },
       { label: "Prerequisites", value: "Basic computer & OS knowledge; 8–16 GB RAM laptop" },
     ],
     whyMindLyft: WHY_MINDLYFT_ONLINE,
@@ -2003,7 +2005,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       { value: "120–130h", label: "4–5 months duration" },
       { value: "8 modules", label: "Core analytics toolkit" },
       { value: "2 hrs/day", label: "Weekday batch (30–40 size)" },
-      { value: "5+ Projects", label: "Portfolio & capstone" },
+      { value: "₹80,000 + GST", label: "Limited Offer" },
     ],
     brochure: {
       upcomingBatch: {
@@ -2159,15 +2161,16 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       "Junior Business Intelligence Analyst",
       "Analytics Engineer (with C-DAC Track)",
     ],
-    feeAmount: "Enquire Now",
+    feeAmount: "₹80,000",
+    feeBadge: "Limited Offer",
     feeNote:
-      "120–130 hours (4–5 months) instructor-led training with guided practicals, 5 portfolio projects, and optional 40-hour C-DAC Advanced Data Analytics specialisation.",
+      "120–130 hours (4–5 months) instructor-led training with guided practicals, 5 portfolio projects, and optional 40-hour C-DAC Advanced Data Analytics specialisation. Limited Offer fee: ₹80,000 + GST.",
     feeDetails: [
       { label: "Duration", value: "120–130 hours (4–5 months)" },
       { label: "Batch Schedule", value: "Weekdays, 2 hours/day (Batch size 30–40)" },
       { label: "Mode", value: "Instructor-led, guided practicals & projects" },
       { label: "Instructor", value: "Mr. Dipak Ghule & MindLyft AI Faculty" },
-      { label: "Advanced Pathway", value: "40h MindLyft AI × C-DAC Data Analytics (CD-03)" },
+      { label: "Fees", value: "₹80,000 + GST (Limited Offer)" },
     ],
     whyMindLyft: WHY_MINDLYFT_IN_PERSON("120–130 hours"),
     instructor: MR_DIPAK_INSTRUCTOR("120–130 Hours Data Analytics Program"),
@@ -2325,7 +2328,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       { value: "8 modules", label: "Python to Agentic AI" },
       { value: "Full ML", label: "Supervised & Unsupervised" },
       { value: "DL & NLP", label: "CNNs, Word2Vec, GloVe" },
-      { value: "Agentic AI", label: "LangChain, RAG & Agents" },
+      { value: "₹90,000 + GST", label: "Limited Offer" },
     ],
     brochure: {
       upcomingBatch: {
@@ -2482,14 +2485,15 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       "AI / ML Developer",
       "Deep Learning Associate",
     ],
-    feeAmount: "Enquire Now",
+    feeAmount: "₹90,000",
+    feeBadge: "Limited Offer",
     feeNote:
-      "8 comprehensive modules from Python & SQL to Classical ML, Deep Learning (CNNs/NLP), and deployed Agentic AI solutions.",
+      "8 comprehensive modules from Python & SQL to Classical ML, Deep Learning (CNNs/NLP), and deployed Agentic AI solutions. Limited Offer fee: ₹90,000 + GST.",
     feeDetails: [
       { label: "Curriculum", value: "8 modules (Python, SQL, ML, DL, Agentic AI)" },
       { label: "Final Project", value: "Build & deploy your own AI-powered solution" },
       { label: "Lead Instructor", value: "Dr. Pallavi Bangare & Data Science Faculty" },
-      { label: "C-DAC Pathway", value: "Deep Learning & Neural Network Applications (CD-02)" },
+      { label: "Fees", value: "₹90,000 + GST (Limited Offer)" },
     ],
     whyMindLyft: WHY_MINDLYFT_IN_PERSON("Data Science with AI"),
     instructor: DR_PALLAVI_INSTRUCTOR("Data Science with AI Program"),

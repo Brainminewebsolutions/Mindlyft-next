@@ -26,8 +26,8 @@ export const CONTACT_PAGE_CONTENT = {
       {
         id: "email",
         title: "Email Address",
-        detail: "info@mindlyftai.com",
-        href: "mailto:info@mindlyftai.com",
+        detail: "education@mindlyftai.com",
+        href: "mailto:education@mindlyftai.com",
       },
       {
         id: "hours",

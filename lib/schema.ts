@@ -165,7 +165,7 @@ export function schemaTemplate(type: string, s: SchemaSource): object {
         name: "MindLyft AI",
         url: SITE_URL,
         telephone: "+91 91458 59658",
-        email: "info@mindlyftai.com",
+        email: "education@mindlyftai.com",
         address: {
           "@type": "PostalAddress",
           streetAddress: "2nd Floor, ABC Tiara, opposite Akurdi Railway Station Road, Pradhikaran, Nigdi",

@@ -1733,7 +1733,14 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
 
                 <div className={`${styles.price} js-tilt js-price`}>
                   <div>
-                    <h3>Programme Fee</h3>
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                      <h3>Programme Fee</h3>
+                      {program.feeBadge && (
+                        <span className="rounded-full bg-amber-300 px-3 py-0.5 text-[11.5px] font-extrabold uppercase tracking-wide text-[#1D1A42] shadow-sm">
+                          ({program.feeBadge})
+                        </span>
+                      )}
+                    </div>
                     {feeParsed.num !== null ? (
                       <b
                         data-n={feeParsed.num}
@@ -2031,10 +2038,10 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     +91 99608 20303
                   </a>
                   <a
-                    href="mailto:info@mindlyftai.com"
+                    href="mailto:education@mindlyftai.com"
                     className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-5 py-3 text-[14px] font-bold text-slate-200 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:text-white"
                   >
-                    info@mindlyftai.com
+                    education@mindlyftai.com
                   </a>
                 </div>
               </div>

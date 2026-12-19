@@ -718,7 +718,7 @@ export const CAMPUS_VISIT = {
     "Our Learning and Innovation Centre in Pimpri-Chinchwad is two minutes from Akurdi Railway Station. Come in, meet the faculty, see where classes actually happen, and sit down with a counsellor before you decide anything.",
   address:
     "2nd Floor, ABC Tiara, opposite Akurdi Railway Station Road, Pradhikaran, Nigdi, Pimpri-Chinchwad, Maharashtra 411035",
-  email: "info@mindlyftai.com",
+  email: "education@mindlyftai.com",
   phone: "+91 9960820303",
   ctaLabel: "Book a free counselling session",
   mapSrc:
