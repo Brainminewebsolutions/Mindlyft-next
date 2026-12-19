@@ -1106,16 +1106,20 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                       their AI journey.
                     </p>
                   </header>
-                  <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1040px] mx-auto js-stag">
-                    <article className={`${styles.card} ${styles.glow} js-glow p-7 sm:p-8 pb-9`}>
-                      <h3 className="mb-6 text-xl font-bold text-[#312D63]">
+                  <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 items-stretch gap-6 max-w-[1080px] mx-auto js-stag">
+                    <article className={`${styles.card} ${styles.glow} js-glow !p-7 sm:!p-8 flex flex-col`}>
+                      <h3 className="mb-5 pb-3 border-b border-[#EAE7F8] text-xl font-bold text-[#312D63]">
                         Program Highlights
                       </h3>
-                      <ul className="flex flex-col gap-3.5">
+                      <ul
+                        className={`grid grid-cols-1 ${
+                          brochure.highlights.length > 6 ? "sm:grid-cols-2 gap-x-5" : ""
+                        } gap-y-3.5`}
+                      >
                         {brochure.highlights.map((highlight) => (
                           <li
                             key={highlight}
-                            className="flex items-start gap-3 text-[15px] leading-relaxed"
+                            className="flex items-start gap-2.5 text-[15px] leading-relaxed"
                           >
                             <span
                               aria-hidden="true"
@@ -1126,13 +1130,15 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                         ))}
                       </ul>
                     </article>
-                    <article className={`${styles.card} ${styles.glow} js-glow p-7 sm:p-8 pb-9`}>
-                      <h3 className="mb-6 text-xl font-bold text-[#312D63]">Who This Is For</h3>
-                      <ul className="flex flex-wrap gap-2.5">
+                    <article className={`${styles.card} ${styles.glow} js-glow !p-7 sm:!p-8 flex flex-col`}>
+                      <h3 className="mb-5 pb-3 border-b border-[#EAE7F8] text-xl font-bold text-[#312D63]">
+                        Who This Is For
+                      </h3>
+                      <ul className="flex flex-wrap gap-3">
                         {brochure.targetAudience.map((audience) => (
                           <li
                             key={audience}
-                            className="rounded-full border border-[#D6D2F0] bg-[#F8F7FB] px-4 py-2 text-sm font-semibold"
+                            className="rounded-full border border-[#D6D2F0] bg-[#F8F7FB] px-4 py-2 text-sm font-semibold text-[#312D63]"
                           >
                             {audience}
                           </li>
