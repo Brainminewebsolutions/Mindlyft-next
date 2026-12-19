@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { cache } from "react";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { exec, queryOne } from "@/lib/db";
 
 export type StudentUser = {
@@ -11,12 +11,18 @@ export type StudentUser = {
 
 const STUDENT_SESSION_COOKIE = "mindlyft_student_session";
 const SESSION_DAYS = 7;
-const COOKIE_OPTIONS = {
+const COOKIE_BASE = {
   path: "/",
   httpOnly: true,
   sameSite: "lax" as const,
-  secure: process.env.NODE_ENV === "production",
 };
+
+async function isHttpsRequest(): Promise<boolean> {
+  const h = await headers();
+  const proto = h.get("x-forwarded-proto");
+  if (proto) return proto.split(",")[0].trim() === "https";
+  return Boolean(process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://"));
+}
 
 const sha256 = (value: string) =>
   createHash("sha256").update(value).digest("hex");
@@ -35,8 +41,10 @@ export async function createStudentSession(
      VALUES (?, ?, ?, UTC_TIMESTAMP(), ?, ?)`,
     [sha256(token), studentId, expiresAt, ip.slice(0, 64), userAgent.slice(0, 255)]
   );
+  const secure = await isHttpsRequest();
   (await cookies()).set(STUDENT_SESSION_COOKIE, token, {
-    ...COOKIE_OPTIONS,
+    ...COOKIE_BASE,
+    secure,
     expires: expiresAt,
   });
 }
@@ -47,8 +55,10 @@ export async function destroyStudentSession() {
   if (token && token.length <= 100) {
     await exec("DELETE FROM student_sessions WHERE id = ?", [sha256(token)]);
   }
+  const secure = await isHttpsRequest();
   cookieStore.set(STUDENT_SESSION_COOKIE, "", {
-    ...COOKIE_OPTIONS,
+    ...COOKIE_BASE,
+    secure,
     maxAge: 0,
   });
 }

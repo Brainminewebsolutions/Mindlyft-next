@@ -111,10 +111,7 @@ export default function StudentAuthPage({ mode }: { mode: AuthMode }) {
         await registerStudent(details);
         const next = safeInternalPath(searchParams.get("next")) ??
           safeInternalPath(searchParams.get("from"));
-        const loginUrl = new URL("/login", window.location.origin);
-        loginUrl.searchParams.set("registered", "1");
-        if (next) loginUrl.searchParams.set("next", next);
-        router.replace(`${loginUrl.pathname}${loginUrl.search}`);
+        router.replace(next ?? "/student/courses");
         return;
       }
 

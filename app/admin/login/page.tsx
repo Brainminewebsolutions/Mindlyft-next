@@ -27,7 +27,7 @@ export default async function AdminLoginPage() {
           {databaseError && <p className={styles.error} role="alert">Admin database unavailable: {databaseError}</p>}
           <LoginForm turnstileSiteKey={turnstileSiteKey()} />
           <p className={styles.muted} style={{ marginTop: 16, textAlign: "center" }}>
-            First time setting up? <a href="/admin/setup/">Create the first admin</a>
+            Need a new admin account? <a href="/admin/setup/">Create admin account</a>
           </p>
         </div>
       </div>

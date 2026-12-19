@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { count, describeDbError, exec, queryOne } from "@/lib/db";
 import { hashPassword, verifyPassword } from "@/lib/password";
+import { sendLeadNotificationEmail } from "@/lib/mailer";
 import {
   createStudentSession,
   destroyStudentSession,
@@ -135,6 +136,8 @@ async function registerStudent(body: Record<string, unknown>, request: Request) 
   }
 
   const ip = getClientIp(request);
+  const studentId = randomUUID();
+  const userAgent = request.headers.get("user-agent") ?? "";
   try {
     if (ip !== "unknown") {
       const recentRegistrations = await count(
@@ -157,7 +160,7 @@ async function registerStudent(body: Record<string, unknown>, request: Request) 
          (id, full_name, email, phone, course_interest, password_hash, registered_ip, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())`,
       [
-        randomUUID(),
+        studentId,
         name,
         email,
         phone.trim() || null,
@@ -166,6 +169,42 @@ async function registerStudent(body: Record<string, unknown>, request: Request) 
         ip,
       ]
     );
+
+    // Record new student signup in CRM leads & send email notification
+    const leadId = randomUUID();
+    const interestNote = courseInterest.trim()
+      ? `Course interest: ${courseInterest.trim()}`
+      : "New student account registration";
+    await exec(
+      `INSERT INTO leads (id, created_at, form_name, name, email, phone, message, page_title, page_url, referrer, device, ip)
+       VALUES (?, UTC_TIMESTAMP(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        leadId,
+        "Student Sign Up",
+        name,
+        email,
+        phone.trim(),
+        interestNote,
+        "Create Student Account | MindLyft AI",
+        request.headers.get("referer")?.slice(0, 500) ?? "",
+        "",
+        userAgent.slice(0, 255),
+        ip,
+      ]
+    );
+
+    await createStudentSession(studentId, ip, userAgent);
+
+    await sendLeadNotificationEmail({
+      id: leadId,
+      formName: "Student Sign Up",
+      name,
+      email,
+      phone: phone.trim(),
+      message: interestNote,
+      pageTitle: "Create Student Account | MindLyft AI",
+      pageUrl: request.headers.get("referer") ?? "",
+    });
   } catch (error) {
     const code =
       typeof error === "object" && error !== null && "code" in error
@@ -180,7 +219,7 @@ async function registerStudent(body: Record<string, unknown>, request: Request) 
     return databaseError(error, "register");
   }
 
-  return NextResponse.json({ ok: true }, { status: 201 });
+  return NextResponse.json({ ok: true, role: "STUDENT", name }, { status: 201 });
 }
 
 async function loginStudent(body: Record<string, unknown>, request: Request) {

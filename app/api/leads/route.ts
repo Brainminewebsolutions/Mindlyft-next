@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { count, exec } from "@/lib/db";
+import { sendLeadNotificationEmail } from "@/lib/mailer";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^[+()\d\s.-]{7,40}$/;
@@ -69,6 +70,11 @@ export async function POST(request: Request) {
 
   const requestHeaders = await headers();
   const ip = (requestHeaders.get("x-real-ip") ?? requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown").slice(0, 64);
+  const leadId = randomUUID();
+  const pageTitle = text(data.pageTitle, 200);
+  const pageUrl = safeWebUrl(text(data.pageUrl, 500));
+  const referrer = safeWebUrl(text(data.referrer, 500));
+
   try {
     if (ip !== "unknown") {
       const recent = await count(
@@ -83,15 +89,15 @@ export async function POST(request: Request) {
       `INSERT INTO leads (id, created_at, form_name, name, email, phone, message, page_title, page_url, referrer, device, ip)
        VALUES (?, UTC_TIMESTAMP(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        randomUUID(),
+        leadId,
         formName,
         name,
         email,
         phone,
         message,
-        text(data.pageTitle, 200),
-        safeWebUrl(text(data.pageUrl, 500)),
-        safeWebUrl(text(data.referrer, 500)),
+        pageTitle,
+        pageUrl,
+        referrer,
         (requestHeaders.get("user-agent") ?? "").slice(0, 255),
         ip,
       ],
@@ -100,6 +106,17 @@ export async function POST(request: Request) {
     console.error("[api/leads] Failed to save website enquiry.", error);
     return NextResponse.json({ error: "We couldn't save your enquiry. Please try again shortly." }, { status: 503 });
   }
+
+  await sendLeadNotificationEmail({
+    id: leadId,
+    formName,
+    name,
+    email,
+    phone,
+    message,
+    pageTitle,
+    pageUrl,
+  });
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }

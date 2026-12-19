@@ -21,15 +21,15 @@ interface CoursesSectionProps {
 const CARD_HEIGHT = 366;
 const CARD_GAP = 40;
 const STEP_STRIDE = CARD_HEIGHT + CARD_GAP;
-const DOT_POSITIONS = [3.3, 19.3, 35.3, 51.4, 67.4, 83.2];
+const DOT_POSITIONS = [5, 20, 35, 50, 65, 80, 95];
 
 // Stepped plateau keyframes: hold cleanly on each full-size card, then glide smoothly to the next
-// Reach step 06 by 0.76 so smaller laptop viewports complete all 6 cards before sticky unsticks
+// Reach step 07 by 0.78 so smaller laptop viewports complete all 7 cards before sticky unsticks
 const SCROLL_INPUT = [
-  0.0, 0.08, 0.15, 0.23, 0.3, 0.38, 0.45, 0.53, 0.6, 0.68, 0.76, 1.0,
+  0.0, 0.06, 0.13, 0.19, 0.26, 0.32, 0.39, 0.45, 0.52, 0.58, 0.65, 0.71, 0.78, 1.0,
 ];
-const SCROLL_STEP_OUTPUT = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5];
-const REST_PROGRESS_AT_STEP = [0.04, 0.19, 0.34, 0.49, 0.64, 0.81];
+const SCROLL_STEP_OUTPUT = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6];
+const REST_PROGRESS_AT_STEP = [0.03, 0.16, 0.29, 0.42, 0.55, 0.68, 0.85];
 
 export default function CoursesSection({
   onBookCounselling,
@@ -85,13 +85,14 @@ export default function CoursesSection({
 
   const progressWidth = useTransform(
     animatedStep,
-    [0, 1, 2, 3, 4, 5],
+    [0, 1, 2, 3, 4, 5, 6],
     [
       `${DOT_POSITIONS[1]}%`,
       `${DOT_POSITIONS[2]}%`,
       `${DOT_POSITIONS[3]}%`,
       `${DOT_POSITIONS[4]}%`,
       `${DOT_POSITIONS[5]}%`,
+      `${DOT_POSITIONS[6]}%`,
       "100%",
     ]
   );
@@ -234,8 +235,8 @@ export default function CoursesSection({
       {/* Sticky Runway starts AT the 01-06 number line and keeps the next section visible below */}
       <div ref={runwayRef} className="relative mt-4 md:mt-5 md:h-[380vh]">
         <div className="md:sticky md:top-[74px] md:pt-3 md:pb-2">
-          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-0 py-1">
-            {/* 01 - 06 Interactive Progress Timeline */}
+          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 py-1">
+            {/* 01 - 07 Interactive Progress Timeline */}
             <div className="relative mx-auto w-full max-w-[1440px]">
               <div className="relative pt-6 pb-1 w-full select-none">
                 <div className="relative h-[28px] w-full">
@@ -285,7 +286,7 @@ export default function CoursesSection({
                           className="absolute -inset-x-3 -top-8 -bottom-3"
                         />
                         <span
-                          className={`absolute bottom-full mb-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[15px] sm:text-[17px] leading-none transition-colors ${
+                          className={`absolute bottom-full mb-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-[13px] sm:text-[17px] leading-none transition-colors ${
                             isActive
                               ? "font-semibold text-[#312D63]"
                               : isCompleted
@@ -301,7 +302,7 @@ export default function CoursesSection({
                             backgroundColor: isCompleted ? "#403A82" : "#B8B3DC",
                           }}
                           transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                          className={`block h-[24px] w-[24px] sm:h-[26px] sm:w-[26px] rounded-full shadow-sm transition-shadow ${
+                          className={`block h-[20px] w-[20px] sm:h-[26px] sm:w-[26px] rounded-full shadow-sm transition-shadow ${
                             isActive
                               ? "ring-4 ring-[#534C9F]/25"
                               : "group-hover:ring-4 group-hover:ring-[#534C9F]/15"

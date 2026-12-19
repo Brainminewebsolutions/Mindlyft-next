@@ -42,11 +42,12 @@ export async function createFirstAdmin(_previous: SetupState, formData: FormData
     );
     locked = Number(lockRows[0]?.acquired) === 1;
     if (!locked) return { error: "Admin setup is busy. Please try again." };
-    const [userRows] = await connection.query<Array<RowDataPacket & { n: number | string }>>(
-      "SELECT COUNT(*) AS n FROM users",
+    const [existing] = await connection.query<Array<RowDataPacket & { id: string }>>(
+      "SELECT id FROM users WHERE email = ? LIMIT 1",
+      [email],
     );
-    if (Number(userRows[0]?.n ?? 0) > 0) {
-      return { error: "An admin account already exists. Sign in instead." };
+    if (existing.length > 0) {
+      return { error: "An account with this email already exists. Sign in instead." };
     }
 
     userId = randomUUID();

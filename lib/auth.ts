@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { cache } from "react";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { exec, queryOne } from "./db";
 
@@ -19,12 +19,18 @@ const SESSION_DAYS = 7;
 
 // Cookie only needs to reach /admin (pages and the server actions posted to
 // them). httpOnly: JavaScript in the browser can never read it.
-const COOKIE_OPTIONS = {
+const COOKIE_BASE = {
   path: "/admin",
   httpOnly: true,
   sameSite: "lax" as const,
-  secure: process.env.NODE_ENV === "production",
 };
+
+async function isHttpsRequest(): Promise<boolean> {
+  const h = await headers();
+  const proto = h.get("x-forwarded-proto");
+  if (proto) return proto.split(",")[0].trim() === "https";
+  return Boolean(process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://"));
+}
 
 const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
 
@@ -42,7 +48,8 @@ export async function createSession(userId: string, ip: string, userAgent: strin
   ]);
   // Opportunistic cleanup of expired sessions.
   await exec("DELETE FROM sessions WHERE expires_at < ?", [new Date()]);
-  (await cookies()).set(SESSION_COOKIE, token, { ...COOKIE_OPTIONS, expires });
+  const secure = await isHttpsRequest();
+  (await cookies()).set(SESSION_COOKIE, token, { ...COOKIE_BASE, secure, expires });
 }
 
 // Deletes the current session row and the cookie. Server actions only.
@@ -50,7 +57,8 @@ export async function destroySession() {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
   if (token) await exec("DELETE FROM sessions WHERE id = ?", [sha256(token)]);
-  store.set(SESSION_COOKIE, "", { ...COOKIE_OPTIONS, maxAge: 0 });
+  const secure = await isHttpsRequest();
+  store.set(SESSION_COOKIE, "", { ...COOKIE_BASE, secure, maxAge: 0 });
 }
 
 // Logs a user out everywhere (after a password change / reset).
