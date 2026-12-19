@@ -192,7 +192,7 @@ export default function CoursesSection({
             Expert-led course designed to take you from fundamentals to mastery.
           </p>
           <p className="mx-auto mt-2.5 max-w-[610px] text-[15.5px] sm:text-[18.7px] leading-[1.55] text-[#312D63]/85">
-            10 programs spanning foundations to advanced specialisations,
+            7 programs spanning foundations to advanced specialisations,
             available in offline, online and hybrid formats.
           </p>
 

@@ -74,10 +74,10 @@ export const ABOUT_HERO = {
   headlineTop: "About MindLyft AI.",
   headlineGradient: "Built with purpose. Driven by impact.",
   subtitle:
-    "From a small idea in Pune to a growing national platform — here's the story of how MindLyft AI came to be and where it's headed.",
+    "From a small idea in Pune to a growing national platform, here's the story of how MindLyft AI came to be and where it's headed.",
   paragraphs: [
     "MindLyft AI is an AI education and solutions company based in Pune. We teach people to build with artificial intelligence, and we help organisations put it to work.",
-    "Most of what we do happens in a classroom at our Akurdi campus: hands-on programmes in generative AI, machine learning, data analytics and cybersecurity, taught in person by people who work in these fields. Alongside that, our solutions team builds AI systems for businesses — automation, analytics and custom software.",
+    "Most of what we do happens in a classroom at our Akurdi campus: hands-on programmes in generative AI, machine learning, data analytics and cybersecurity, taught in person by people who work in these fields. Alongside that, our solutions team builds AI systems for businesses, automation, analytics and custom software.",
     "The two sides inform each other. What we learn delivering real projects goes straight back into what we teach.",
   ],
   heroImage: "/images/about/hero.jpeg",
@@ -120,9 +120,9 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   {
     step: "01",
     badge: "Our Story · Why We Started",
-    title: "AI is a force that raises what people are capable of — if they can use it.",
+    title: "AI is a force that raises what people are capable of, if they can use it.",
     summary:
-      "Our founder's starting point was simple: AI is not just a technology, it is a force that can raise what people are capable of — but only if they can actually use it.",
+      "Our founder's starting point was simple: AI is not just a technology, it is a force that can raise what people are capable of, but only if they can actually use it.",
     highlight: "Practical capability over passive theory",
   },
   {
@@ -146,7 +146,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
     badge: "Our Journey · National Scale",
     title: "From a small idea in Pune to a growing national platform.",
     summary:
-      "From a small idea in Pune to a growing national platform — here's the story of how MindLyft AI came to be and where it's headed.",
+      "From a small idea in Pune to a growing national platform, here's the story of how MindLyft AI came to be and where it's headed.",
     highlight: "500+ students · 85% placement · 25,000+ learner community",
   },
 ];
@@ -157,7 +157,7 @@ export const JOURNEY_SPOTLIGHTS: JourneySpotlight[] = [
     eyebrow: "Explore · Two Ways to Follow Our Story",
     title: "Our Events",
     description:
-      "Every event we've hosted has been a milestone — bringing learners, experts, and innovators together.",
+      "Every event we've hosted has been a milestone, bringing learners, experts, and innovators together.",
     subQuote:
       "Workshops, seminars, and hands-on campus sessions built for builders.",
     image: "/images/about/journey-events.jpg",
@@ -176,7 +176,7 @@ export const JOURNEY_SPOTLIGHTS: JourneySpotlight[] = [
     eyebrow: "Explore · Real Numbers, Real Stories",
     title: "Our Impact",
     description:
-      "Real numbers, real stories — see how MindLyft AI has transformed careers and communities across India.",
+      "Real numbers, real stories, see how MindLyft AI has transformed careers and communities across India.",
     subQuote:
       "25,000+ learners transforming their careers and building a future with AI.",
     image: "/images/about/journey-impact.jpg",
@@ -200,7 +200,7 @@ export const VISION_MISSION = {
   vision: {
     title: "Vision",
     description:
-      "To make artificial intelligence practical, accessible and genuinely useful — for the people learning it and the organisations adopting it.",
+      "To make artificial intelligence practical, accessible and genuinely useful, for the people learning it and the organisations adopting it.",
   },
   mission: {
     title: "Mission",
@@ -272,7 +272,7 @@ export const WHAT_WE_DO = {
       title: "AI solutions for business",
       subtitle: "Enterprise Automation & Custom Software",
       description:
-        "For organisations, we build machine learning models, intelligent automation, data analytics systems and custom software — designed around a measurable business outcome rather than technology for its own sake.",
+        "For organisations, we build machine learning models, intelligent automation, data analytics systems and custom software, designed around a measurable business outcome rather than technology for its own sake.",
       badge: "80+ Global Clients",
     },
   ] as WhatWeDoTrack[],
@@ -478,8 +478,8 @@ export const LEADERSHIP_SPOTLIGHT = {
     image: "/images/about/pooja-ahire-message.jpg",
     paragraphs: [
       "In an era where intelligence defines innovation, we envisioned a platform that empowers every individual and organisation to embrace the future with confidence.",
-      "Our journey began with a simple belief — AI is not just a technology; it is a transformative force that can elevate human potential.",
-      "As the founder, my vision is to make AI accessible, understandable, and impactful for everyone. We are not just building technology — we are building a future where intelligence meets innovation. Together, let's create, learn, and lead in this exciting era of AI.",
+      "Our journey began with a simple belief, AI is not just a technology; it is a transformative force that can elevate human potential.",
+      "As the founder, my vision is to make AI accessible, understandable, and impactful for everyone. We are not just building technology, we are building a future where intelligence meets innovation. Together, let's create, learn, and lead in this exciting era of AI.",
     ],
   },
   introVideo: {
@@ -516,9 +516,9 @@ const CORE_TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: "Mr. Mahesh Shinde",
-    role: "Co-Founder & Director | Director at Dnyandeep Academy",
+    role: "Co-Founder & Director | Director at Dnyanadeep Academy",
     image: "/images/about/founder-mahesh.jpg",
-    bio: "Adv. Mahesh R. Shinde is an educator, author, and mentor with academic qualifications in Agriculture, Economics, and Law from SPPU, Pune. He has authored 12+ widely referenced books for UPSC and MPSC aspirants and actively guides students preparing for Civil Services examinations. As Founder & Director of Dnyandeep Academy, Pune, he has built a strong presence in the education sector.",
+    bio: "Adv. Mahesh R. Shinde is an educator, author, and mentor with academic qualifications in Agriculture, Economics, and Law from SPPU, Pune. He has authored 12+ widely referenced books for UPSC and MPSC aspirants and actively guides students preparing for Civil Services examinations. As Founder & Director of Dnyanadeep Academy, Pune, he has built a strong presence in the education sector.",
     category: "Founder & Co-Founder",
   },
   {
@@ -677,7 +677,7 @@ export const UPSKILL_TEAM = {
       name: "Ganesh",
       role: "Cybersecurity Professional, Researcher & Trainer",
       image: "/images/about/upskill-ganesh.jpeg",
-      bio: "Kuche Ganesh is a Cybersecurity Professional, Researcher, and Trainer from Anantapur, Andhra Pradesh. He holds a Master of Science (M.Sc) in Cybersecurity and is currently pursuing a Ph.D. in Cybersecurity, with a focus on advancing research in cyber defense and emerging security technologies. The Combined industry and training experience in cybersecurity and cloud security includes Cyber Defense, Vulnerability Assessment and Penetration Testing (VAPT), Ethical Hacking, Network Security, Cloud Security, Digital Forensics, and Security Operations — delivering hands-on cybersecurity training programs, workshops, and practical labs for students, professionals, and government personnel.",
+      bio: "Kuche Ganesh is a Cybersecurity Professional, Researcher, and Trainer from Anantapur, Andhra Pradesh. He holds a Master of Science (M.Sc) in Cybersecurity and is currently pursuing a Ph.D. in Cybersecurity, with a focus on advancing research in cyber defense and emerging security technologies. The Combined industry and training experience in cybersecurity and cloud security includes Cyber Defense, Vulnerability Assessment and Penetration Testing (VAPT), Ethical Hacking, Network Security, Cloud Security, Digital Forensics, and Security Operations, delivering hands-on cybersecurity training programs, workshops, and practical labs for students, professionals, and government personnel.",
       badge: "Cyber Defense & Cloud",
     },
     {

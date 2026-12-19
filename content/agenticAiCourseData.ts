@@ -12,8 +12,15 @@ export interface ProgramSyllabusModule {
   title: string;
   lessonsLabel: string;
   description: string;
-  units: string[];
+  units: ProgramSyllabusUnit[];
 }
+
+export type ProgramSyllabusUnit =
+  | string
+  | {
+      title: string;
+      topics: string[];
+    };
 
 export interface WhyMindLyftItem {
   number: string;

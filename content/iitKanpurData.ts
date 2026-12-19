@@ -72,7 +72,7 @@ export const IIT_HERO = {
   leadStatement:
     "Most cybersecurity certificates in this market are issued by the institute that sold you the course. This one is not.",
   paragraphs: [
-    "MindLyft AI runs these programmes in collaboration with C3iHub, the cybersecurity technology innovation hub at IIT Kanpur, established under India's National Mission on Interdisciplinary Cyber-Physical Systems. The instructors are C3iHub's own — people who have delivered training for government departments, defence and public sector organisations, and who work on live security engagements. On completion you receive a certificate issued jointly by MindLyft AI and C3iHub, IIT Kanpur.",
+    "MindLyft AI runs these programmes in collaboration with C3iHub, the cybersecurity technology innovation hub at IIT Kanpur, established under India's National Mission on Interdisciplinary Cyber-Physical Systems. The instructors are C3iHub's own, people who have delivered training for government departments, defence and public sector organisations, and who work on live security engagements. On completion you receive a certificate issued jointly by MindLyft AI and C3iHub, IIT Kanpur.",
     "Five programmes, from a non-technical starting point through to advanced practitioner level. All of them are taught from our Akurdi campus in Pimpri-Chinchwad, with online and hybrid options depending on the track.",
   ],
   ctaLabel: "Book a free counselling call",
@@ -320,7 +320,7 @@ export const IIT_LEARNING_JOURNEY = {
   headingTop: "How the",
   headingHighlight: "programme runs",
   subtitle:
-    "Every IIT program follows a structured journey — designed so you always know where you are and what comes next.",
+    "Every IIT program follows a structured journey, designed so you always know where you are and what comes next.",
   steps: [
     {
       num: "01",
@@ -333,7 +333,7 @@ export const IIT_LEARNING_JOURNEY = {
       num: "02",
       title: "Learn in a mixed format",
       description:
-        "Classroom sessions at Akurdi with a C3iHub instructor, recorded material for revision, and live online sessions. The split varies by programme — the table above shows each.",
+        "Classroom sessions at Akurdi with a C3iHub instructor, recorded material for revision, and live online sessions. The split varies by programme, the table above shows each.",
       accent: "#403A82",
     },
     {
@@ -358,7 +358,7 @@ export const IIT_OUTCOMES = {
   headingTop: "What happens after you complete",
   headingHighlight: "an IIT program",
   subtitle:
-    "Numbers from our IIT program alumni — tracked 6 months after completion.",
+    "Numbers from our IIT program alumni, tracked 6 months after completion.",
   metrics: [
     {
       value: "82%",
@@ -377,25 +377,25 @@ export const IIT_OUTCOMES = {
       value: "₹18L+",
       title: "Average salary of placed alumni",
       description:
-        "IIT program alumni placed in AI and ML roles report average annual compensation of ₹18 lakh — up from ₹9–12L before the program.",
+        "IIT program alumni placed in AI and ML roles report average annual compensation of ₹18 lakh, up from ₹9–12L before the program.",
     },
     {
       value: "100%",
       title: "Certificate completion rate",
       description:
-        "Every learner who completes the program requirements receives both certificates — no hidden criteria, no surprise rejections.",
+        "Every learner who completes the program requirements receives both certificates, no hidden criteria, no surprise rejections.",
     },
     {
       value: "20+",
       title: "Companies that have hired our alumni",
       description:
-        "From AI-first startups to enterprise tech companies and BFSI firms — our IIT alumni are placed across industries and cities.",
+        "From AI-first startups to enterprise tech companies and BFSI firms, our IIT alumni are placed across industries and cities.",
     },
     {
       value: "4.9★",
       title: "Average program rating from learners",
       description:
-        "Consistently the highest-rated programs at MindLyft AI — learners cite mentor quality, curriculum depth, and career impact as top reasons.",
+        "Consistently the highest-rated programs at MindLyft AI, learners cite mentor quality, curriculum depth, and career impact as top reasons.",
     },
   ] as IitOutcomeMetric[],
 };

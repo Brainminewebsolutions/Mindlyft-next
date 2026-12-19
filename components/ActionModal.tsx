@@ -91,7 +91,7 @@ function ActionModalBody({
     setSubmitted(true);
     if (kind === "syllabus") {
       const syllabusText = [
-        "MindLyft AI — Official Program Syllabus & Curriculum Guide (Pune)",
+        "MindLyft AI, Official Program Syllabus & Curriculum Guide (Pune)",
         "================================================================",
         "1. Agentic AI, LLM & Generative AI Systems Program",
         "2. Advanced AI & ML Certification Program",

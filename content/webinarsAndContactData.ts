@@ -66,9 +66,9 @@ export const CONTACT_PAGE_CONTENT = {
     mapEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7560.673552288859!2d73.76281667344641!3d18.648877565245808!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9a508295d79%3A0x290a04edf96f1893!2sABC%20Tiara!5e0!3m2!1sen!2sin!4v1780921043729!5m2!1sen!2sin",
     transitHighlights: [
-      { id: "bus", label: "Bus Stop — 2 min walk" },
+      { id: "bus", label: "Bus Stop, 2 min walk" },
       { id: "parking", label: "Free Parking Available" },
-      { id: "metro", label: "Metro Station — 5 min" },
+      { id: "metro", label: "Metro Station, 5 min" },
     ],
   },
 };

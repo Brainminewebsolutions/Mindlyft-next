@@ -26,48 +26,28 @@ const CATALOG_COURSES = [
     image: "/images/course-1.jpg",
   },
   {
-    slug: "advanced-artificial-intelligence-machine-learning-certification-program",
-    image: "/images/course-2.jpg",
-  },
-  {
-    slug: "75-hours-course-for-non-technical",
-    image: "/images/course-3.jpg",
-  },
-  {
-    slug: "75-hours-course-for-technical",
-    image: "/images/course-4.jpg",
-  },
-  {
-    slug: "fundamentals-of-data-analytics",
+    slug: "data-analytics-with-ai",
     image: "/images/course-5.jpg",
   },
   {
-    slug: "ai-tool-prompt-engineering-automation",
-    image: "/images/course-6.jpg",
-  },
-  {
-    slug: "machine-learning-with-ai",
+    slug: "data-science-with-ai",
     image: "/images/course-portfolio-1.jpg",
   },
   {
-    slug: "level-1-beginner-and-intermediate",
-    image: "/images/course-portfolio-2.jpg",
-  },
-  {
-    slug: "100-hour-hybrid-learning-program",
+    slug: "ai-powered-cybersecurity-professional-certification",
     image: "/images/course-portfolio-3.jpg",
   },
   {
-    slug: "ai-assisted-software-development-automation",
-    image: "/images/lab-1.jpg",
+    slug: "ai-in-cybersecurity-technical-track-tech-background",
+    image: "/images/course-4.jpg",
   },
   {
-    slug: "professional-prompt-engineering-ai-communication",
-    image: "/images/lab-2.jpg",
+    slug: "ai-in-cybersecurity-non-technical-track-all-backgrounds",
+    image: "/images/course-3.jpg",
   },
   {
-    slug: "ai-powered-data-analytics-business-intelligence",
-    image: "/images/lab-3.jpg",
+    slug: "cloud-computing-with-ai",
+    image: "/images/course-2.jpg",
   },
 ];
 
@@ -165,14 +145,14 @@ export default function AllCoursesCatalogClient() {
             eyebrow="JOINT CERTIFICATION WITH C3iHUB, IIT KANPUR"
             headline={
               <>
-                AI Courses in Pune —{" "}
+                AI Courses in Pune, {" "}
                 <span className="bg-gradient-to-r from-[#534C9F] to-[#403A82] bg-clip-text text-transparent">
                   IIT Kanpur-Backed
                 </span>{" "}
                 Certification Programs
               </>
             }
-            description="AI certification courses in Pune spanning beginner foundations to advanced Agentic AI and AI Engineering. Every program is project-based, taught by practising industry professionals, and carries joint certification with C3iHub, IIT Kanpur. Fees are published openly on every course page — choose offline batches at our Akurdi campus, or hybrid and online formats built around a working week."
+            description="AI certification courses in Pune spanning beginner foundations to advanced Agentic AI and AI Engineering. Every program is project-based, taught by practising industry professionals, and carries joint certification with C3iHub, IIT Kanpur. Fees are published openly on every course page, choose offline batches at our Akurdi campus, or hybrid and online formats built around a working week."
             showPills={false}
             stats={[
               { value: "15+ Programs", label: "Offline, Hybrid & Online" },
@@ -198,7 +178,7 @@ export default function AllCoursesCatalogClient() {
                   <p className="mt-6 text-[16px] sm:text-[17.5px] leading-[1.6] text-[#111827]">
                     Explore 15+ project-based AI, Data Analytics, Machine
                     Learning, and C3iHub IIT Kanpur Cybersecurity certification
-                    programs in Pune — available in offline, hybrid, and online
+                    programs in Pune, available in offline, hybrid, and online
                     formats.
                   </p>
                 </div>
@@ -328,7 +308,7 @@ export default function AllCoursesCatalogClient() {
                   From trailhead to summit
                 </h2>
                 <p className="mt-2 text-[15.5px] sm:text-[16px] text-[#1E293B]">
-                  Six waypoints, one route. Every cohort climbs the same trail —
+                  Six waypoints, one route. Every cohort climbs the same trail, 
                   from first step to first offer.
                 </p>
               </motion.div>

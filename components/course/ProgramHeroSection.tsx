@@ -285,7 +285,7 @@ export default function ProgramHeroSection({
                     whileHover={{ y: -2, scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() =>
-                      onOpenCounselling(`Enquiry — ${program.title}`)
+                      onOpenCounselling(`Enquiry, ${program.title}`)
                     }
                     className="whitespace-nowrap rounded-[12px] border border-slate-200 bg-white/90 px-4 py-3 text-[15px] font-medium text-[#0F172A] shadow-sm transition-all hover:border-[#534C9F]/40 hover:bg-white hover:shadow-md cursor-pointer"
                   >

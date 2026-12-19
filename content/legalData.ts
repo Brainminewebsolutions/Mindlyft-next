@@ -45,7 +45,7 @@ export const TERMS_PAGE_CONTENT: LegalPageContent = {
       id: "ip",
       title: "Intellectual Property",
       items: [
-        "All content on the MindLyft AI platform — including courses, videos, text, graphics, and software — is the intellectual property of MindLyft AI or its content partners.",
+        "All content on the MindLyft AI platform, including courses, videos, text, graphics, and software, is the intellectual property of MindLyft AI or its content partners.",
         "You may not copy, reproduce, distribute, or create derivative works from our content without prior written consent.",
         "Course materials purchased are licensed for personal, non-commercial use only.",
       ],
@@ -94,7 +94,7 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
       items: [
         'This Privacy Policy governs how MindLyft AI ("We") collects, uses, maintains, and discloses information of users ("Learners", "You") of the mindlyftai.graphy.com platform.',
         "By accessing the Platform, providing your Personal Information, or otherwise signalling your agreement when presented, you consent to the collection, use, and disclosure of information as described in this Policy and our Terms of Use.",
-        '"Personal Information" means information that identifies a Learner — such as name, identification number, email address, age, date of birth, gender, location, photograph, and/or phone number — provided at registration or any time thereafter.',
+        '"Personal Information" means information that identifies a Learner, such as name, identification number, email address, age, date of birth, gender, location, photograph, and/or phone number, provided at registration or any time thereafter.',
         '"Sensitive Personal Information" includes passwords and financial data, health data, official identifiers (such as biometric data, Aadhaar, social security number, driver\'s licence, or passport), information about sexual life or identity, race, ethnicity, political or religious belief, and other data classified as sensitive under applicable Data Protection Laws (India\'s IT Rules 2011, the DPDP Act 2023, GDPR, and CCPA).',
       ],
     },
@@ -102,7 +102,7 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
       id: "information-we-collect",
       title: "Information We Collect",
       items: [
-        "We do not ask you for Personal Information unless it is truly needed — for example, when registering for Content on the Platform — and we do not share it except to comply with applicable law, develop our products and services, or protect our rights.",
+        "We do not ask you for Personal Information unless it is truly needed, for example, when registering for Content on the Platform, and we do not share it except to comply with applicable law, develop our products and services, or protect our rights.",
         "Personal Identifiable Information: name and email address, submitted voluntarily by you. You may decline to provide this, though it may limit your access to certain services or products on the Platform.",
         "When you submit a website enquiry or request counselling or course information, we collect the details you provide (such as your name, email, phone number, subject, and message) so our team can respond. The enquiry record may also include the form and page submitted, referring page, browser user agent, and IP address for context and abuse prevention.",
         "Non-Personal Identifiable Information: browser name, language preference, referring site, date and time of requests, operating system, and internet service provider. In the event of an app error, we may also collect Log Data (IP address, device name, OS version, app configuration, time and date of use) through third-party tools.",
@@ -113,12 +113,12 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
       id: "how-we-use",
       title: "How We Use and Share Your Information",
       items: [
-        "To provide access to the Platform and its services/products — including customer service, fulfilling purchases, verifying users, and resolving issues.",
+        "To provide access to the Platform and its services/products, including customer service, fulfilling purchases, verifying users, and resolving issues.",
         "To conduct KYC verification where required by applicable law or SEBI regulations.",
         "To improve the Platform and maintain safety, including preventing, detecting, and investigating fraud, misuse, or threats to our users, network, or rights.",
         "To communicate with you or market our services/products, including responding to inquiries. You may unsubscribe from future communications at any time by writing to us.",
         "Website enquiries are stored in our access-controlled MindLyft AI admin system so authorized staff can review and respond to them. We use request metadata, including IP addresses, to limit abuse and investigate suspicious submissions.",
-        "We may share information with third-party service providers who help facilitate, operate, analyse, or support the Service on our behalf — they are contractually obligated not to use it for any other purpose.",
+        "We may share information with third-party service providers who help facilitate, operate, analyse, or support the Service on our behalf, they are contractually obligated not to use it for any other purpose.",
         "We do not sell, trade, or otherwise exploit your personally identifiable information. We may share aggregated, de-identified demographic data with business partners and trusted affiliates.",
       ],
     },
@@ -126,7 +126,7 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
       id: "your-choices",
       title: "Your Choices",
       items: [
-        "Limit the information you provide: you can choose what to share, and update or delete it at any time — though missing information may limit access to certain Platform features.",
+        "Limit the information you provide: you can choose what to share, and update or delete it at any time, though missing information may limit access to certain Platform features.",
         "Limit the communications you receive: you can choose what communications to receive from us, except those required for legal or security purposes.",
         "Reject cookies: you can change your browser settings to reject or remove cookies, though some services on the Platform may not function properly as a result.",
       ],
@@ -136,7 +136,7 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
       title: "Your Rights",
       items: [
         "Right to Confirmation and Access to your Personal Information held by us, along with supporting information.",
-        "Right to Correction — you may ask us to rectify inaccurate, incomplete, or outdated Personal Information.",
+        "Right to Correction, you may ask us to rectify inaccurate, incomplete, or outdated Personal Information.",
         "Right to Nominate another person to act on your behalf and exercise your rights in the event of your death or incapacity.",
         "Right to Erasure of your Personal Information from the Platform, which may result in permanent deletion of your account.",
         "You may exercise these rights using the options provided within the Platform upon login, or by writing to us at the Grievances contact below. We may request additional information to verify your identity.",
@@ -163,7 +163,7 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
       title: "Cross-Border Data Transfer",
       items: [
         "Your information, including Personal Information, is stored, processed, and transferred on Amazon Web Services (AWS) servers located in India, and may also be transferred to servers in other countries depending on our affiliates and service providers.",
-        "These countries may have different privacy laws. If you access the Platform from outside India — including the USA, EU, EEA, or UK — you consent to the transfer of your information to India and other countries outside your country of residence.",
+        "These countries may have different privacy laws. If you access the Platform from outside India, including the USA, EU, EEA, or UK, you consent to the transfer of your information to India and other countries outside your country of residence.",
       ],
     },
     {
@@ -179,7 +179,7 @@ export const PRIVACY_PAGE_CONTENT: LegalPageContent = {
       id: "modifications",
       title: "Modifications to This Policy",
       items: [
-        "We may modify, revise, or change this Policy from time to time. When we do, we will revise the updated date at the top of this page. We encourage you to check this page frequently — unless stated otherwise, our current Policy applies to all information we hold about you.",
+        "We may modify, revise, or change this Policy from time to time. When we do, we will revise the updated date at the top of this page. We encourage you to check this page frequently, unless stated otherwise, our current Policy applies to all information we hold about you.",
       ],
     },
     {

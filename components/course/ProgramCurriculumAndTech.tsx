@@ -73,17 +73,29 @@ function SyllabusAccordionGroup({
                   </p>
                   {mod.units.length > 0 && (
                     <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 rounded-[12px] bg-[#F8FAFF] p-4 border border-[#E5E9F6]">
-                      {mod.units.map((unit, idx) => (
-                        <li
-                          key={unit}
-                          className="flex items-start gap-2 text-[14px] text-[#1E293B]"
-                        >
-                          <span className="font-semibold text-[#6D60E0] shrink-0">
-                            {idx + 1}.
-                          </span>
-                          <span>{unit}</span>
-                        </li>
-                      ))}
+                      {mod.units.map((unit, idx) => {
+                        const title =
+                          typeof unit === "string" ? unit : unit.title;
+                        return (
+                          <li
+                            key={`${mod.id}-${idx}`}
+                            className="flex items-start gap-2 text-[14px] text-[#1E293B]"
+                          >
+                            <span className="font-semibold text-[#6D60E0] shrink-0">
+                              {idx + 1}.
+                            </span>
+                            <span>
+                              <strong>{title}</strong>
+                              {typeof unit !== "string" &&
+                                unit.topics.length > 0 && (
+                                  <span className="mt-1 block font-normal">
+                                    {unit.topics.join(" · ")}
+                                  </span>
+                                )}
+                            </span>
+                          </li>
+                        );
+                      })}
                     </ul>
                   )}
                 </motion.div>

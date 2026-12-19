@@ -33,14 +33,14 @@ function MarqueeLogoRow({
         {track.map((company, idx) => (
           <div
             key={`${company.name}-${idx}`}
-            className="flex h-[92px] w-[184px] sm:h-[104px] sm:w-[214px] shrink-0 items-center justify-center rounded-[18px] border border-[#534C9F]/15 bg-[#F8F7FB] px-6 py-3 shadow-[0_10px_26px_rgba(49,45,99,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] hover:border-[#534C9F]/50 hover:bg-white hover:shadow-[0_18px_36px_rgba(83,76,159,0.18)]"
+            className="flex h-[92px] w-[184px] sm:h-[104px] sm:w-[214px] shrink-0 items-center justify-center rounded-[18px] border border-[#534C9F]/15 bg-[#F8F7FB] px-4 py-3 shadow-[0_10px_26px_rgba(49,45,99,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] hover:border-[#534C9F]/50 hover:bg-white hover:shadow-[0_18px_36px_rgba(83,76,159,0.18)]"
           >
             <Image
               src={company.image}
               alt={company.name}
-              width={136}
-              height={62}
-              className="max-h-[54px] w-auto object-contain"
+              width={160}
+              height={64}
+              className="max-h-[60px] max-w-full w-auto object-contain"
             />
           </div>
         ))}

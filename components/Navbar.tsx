@@ -11,14 +11,10 @@ import { COURSE_DROPDOWN_ITEMS } from "@/content/coursesRegistry";
 import { WORKSHOPS_LIST } from "@/content/workshopsData";
 
 const WORKSHOP_DROPDOWN_SLUGS = [
-  "generative-and-agentic-ai",
+  "agentic-ai-llms-and-generative-ai-systems-program",
   "data-analytics-with-ai",
-  "python-using-ai-3",
-  "data-science-with-machine-learning-2",
-  "prompt-engineering-4",
-  "data-science-career-accelerator-5",
-  "smart-ai-systems-using-llm-rag",
-  "next-gen-ai-neural-networks-applications",
+  "data-science-with-ai",
+  "cloud-computing-with-ai",
 ];
 
 const WORKSHOP_DROPDOWN_ITEMS = WORKSHOP_DROPDOWN_SLUGS.map((slug) => {
@@ -1037,37 +1033,39 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
 
                 if (item.label === "Courses") {
                   return (
-                    <div key={item.label} className="flex items-center rounded-lg">
-                      <Link
-                        href="/courses"
-                        onClick={() => setMobileOpen(false)}
-                        className={`flex-1 rounded-lg px-3 py-2.5 text-base transition-colors ${
-                          isHomeTop
-                            ? activeLabel === item.label
-                              ? "bg-white/[0.12] font-semibold text-white"
-                              : "text-slate-200 hover:bg-white/[0.08]"
-                            : activeLabel === item.label
-                              ? "bg-[#E7E4F6] font-semibold text-[#312D63]"
-                              : "text-[#312D63]/85 hover:bg-[#E7E4F6]/50"
-                        }`}
-                      >
-                        <span>Courses</span>
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => setMobileCoursesOpen((v) => !v)}
-                        aria-label="Toggle Courses submenu"
-                        aria-expanded={mobileCoursesOpen}
-                        className={`rounded-lg px-3 py-2.5 text-base transition-colors ${
-                          isHomeTop ? "text-slate-200" : "text-[#312D63]/85"
-                        }`}
-                      >
-                        <ChevronDown
-                          className={`h-4 w-4 transition-transform duration-200 ${
-                            mobileCoursesOpen ? "rotate-180" : ""
+                    <div key={item.label}>
+                      <div className="flex items-center rounded-lg">
+                        <Link
+                          href="/courses"
+                          onClick={() => setMobileOpen(false)}
+                          className={`flex-1 rounded-lg px-3 py-2.5 text-base transition-colors ${
+                            isHomeTop
+                              ? activeLabel === item.label
+                                ? "bg-white/[0.12] font-semibold text-white"
+                                : "text-slate-200 hover:bg-white/[0.08]"
+                              : activeLabel === item.label
+                                ? "bg-[#E7E4F6] font-semibold text-[#312D63]"
+                                : "text-[#312D63]/85 hover:bg-[#E7E4F6]/50"
                           }`}
-                        />
-                      </button>
+                        >
+                          <span>Courses</span>
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setMobileCoursesOpen((v) => !v)}
+                          aria-label="Toggle Courses submenu"
+                          aria-expanded={mobileCoursesOpen}
+                          className={`rounded-lg px-3 py-2.5 text-base transition-colors ${
+                            isHomeTop ? "text-slate-200" : "text-[#312D63]/85"
+                          }`}
+                        >
+                          <ChevronDown
+                            className={`h-4 w-4 transition-transform duration-200 ${
+                              mobileCoursesOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                      </div>
 
                       <AnimatePresence initial={false}>
                         {mobileCoursesOpen && (

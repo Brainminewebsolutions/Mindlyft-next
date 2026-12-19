@@ -56,7 +56,7 @@ export const ACADEMY_HERO = {
   headlineTop: "Don't just learn AI.",
   headlineGradient: "Build your future with it.",
   description:
-    "Structured programs in Artificial Intelligence, Data Science, and Generative AI — designed for professionals, freshers, and IIT aspirants who want real outcomes, not just certificates.",
+    "Structured programs in Artificial Intelligence, Data Science, and Generative AI, designed for professionals, freshers, and IIT aspirants who want real outcomes, not just certificates.",
   primaryCta: { label: "Explore Programs", href: "/courses" },
   secondaryCta: { label: "Book Free Counselling", href: "/contact" },
   bgImage: "/images/academy-hero-bg.jpg",
@@ -74,7 +74,7 @@ export const ACADEMY_CHALLENGE = {
   headingHighlight: "in the wrong classroom.",
   paragraphs: [
     "Generic online courses give you theory without context. University programs take years without guaranteeing relevance. Bootcamps rush you through without depth.",
-    "You know AI is the future of your career — but you're blocked by the very tools that were supposed to help you get there.",
+    "You know AI is the future of your career, but you're blocked by the very tools that were supposed to help you get there.",
   ],
   statement: "MindLyft AI Academy is built differently.",
   cards: [
@@ -98,7 +98,7 @@ export const ACADEMY_CHALLENGE = {
     {
       value: "87%",
       description:
-        "of AI job listings require hands-on project experience — not just certifications.",
+        "of AI job listings require hands-on project experience, not just certifications.",
     },
     {
       value: "3×",
@@ -122,7 +122,7 @@ export const ACADEMY_PILLARS_SECTION = {
   headingTop: "See how structured learning builds your",
   headingHighlight: "AI-ready career foundation.",
   subtitle:
-    "Our Academy is built around four learning pillars — each designed to meet you where you are and take you where you want to go.",
+    "Our Academy is built around four learning pillars, each designed to meet you where you are and take you where you want to go.",
   pillars: [
     {
       num: "01",
@@ -133,7 +133,7 @@ export const ACADEMY_PILLARS_SECTION = {
       description:
         "Premium programs developed in collaboration with IIT faculty and industry experts. Gain credentials that set you apart.",
       description2:
-        "Certificate programs, research tracks, and live IIT-backed sessions — all in one place.",
+        "Certificate programs, research tracks, and live IIT-backed sessions, all in one place.",
       ctaLabel: "Explore IIT Programs",
       href: "/iit-kanpur-cyber-security-course",
       accent: "#534C9F",
@@ -147,7 +147,7 @@ export const ACADEMY_PILLARS_SECTION = {
       description:
         "Structured, self-paced programs built around AI, technology, and emerging skills. Industry-aligned curriculum from beginner to advanced.",
       description2:
-        "Certificate programs, IIT collaborations, and live tracks — all in one place.",
+        "Certificate programs, IIT collaborations, and live tracks, all in one place.",
       ctaLabel: "Explore Courses",
       href: "/courses",
       accent: "#403A82",
@@ -173,7 +173,7 @@ export const ACADEMY_PILLARS_SECTION = {
       shortName: "Webinars",
       tagline: "Learn from anywhere, anytime",
       description:
-        "Live online sessions on trending topics — AI, innovation, career growth. Interactive Q&A with speakers in real time.",
+        "Live online sessions on trending topics, AI, innovation, career growth. Interactive Q&A with speakers in real time.",
       description2:
         "Free and premium sessions with recorded replays available.",
       ctaLabel: "Explore Webinars",
@@ -221,10 +221,10 @@ export const ACADEMY_DIFFERENCE = {
 
 export const ACADEMY_FIELD_STORIES = {
   eyebrow: "Proven In The Field",
-  headingTop: "Proven in the field —",
+  headingTop: "Proven in the field, ",
   headingHighlight: "and powering real AI careers",
   subtitle:
-    "Real learner journeys across every program type — showing what practical AI education can achieve when paired with mentorship, projects, and career-focused guidance.",
+    "Real learner journeys across every program type, showing what practical AI education can achieve when paired with mentorship, projects, and career-focused guidance.",
   stories: [
     {
       category: "Data Science",
@@ -301,7 +301,7 @@ export const ACADEMY_CTA = {
   headingHighlight: "AI career",
   headingEnd: "begins with one decision.",
   description:
-    "Whether you're a student, working professional, or business leader — MindLyft AI Academy has a program designed to take you exactly where you want to go.",
+    "Whether you're a student, working professional, or business leader, MindLyft AI Academy has a program designed to take you exactly where you want to go.",
   ctaLabel: "Explore All Programs",
   ctaHref: "/courses",
   image: "/images/academy-cta-robot.png",
@@ -312,7 +312,7 @@ export const ACADEMY_FAQS: AcademyFaq[] = [
   {
     question: "Do I need prior programming experience to join?",
     answer:
-      "No prior coding experience is required for most programs. Our foundational courses are designed for complete beginners. For advanced programs like Full Stack AI or Agentic AI Stack, basic Python familiarity is helpful — and we provide preparation guidance before the cohort begins.",
+      "No prior coding experience is required for most programs. Our foundational courses are designed for complete beginners. For advanced programs like Full Stack AI or Agentic AI Stack, basic Python familiarity is helpful, and we provide preparation guidance before the cohort begins.",
   },
   {
     question: "Are classes available online or only in Pune?",

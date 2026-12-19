@@ -155,7 +155,7 @@ export default function ProgramFeesWhyInstructor({
                 <button
                   type="button"
                   onClick={() =>
-                    onOpenCounselling(`Fee & Batch Enquiry — ${program.title}`)
+                    onOpenCounselling(`Fee & Batch Enquiry, ${program.title}`)
                   }
                   className="w-full rounded-[12px] border border-[#0F172A] bg-white/75 px-6 py-3.5 text-[16px] font-medium text-[#0F172A] transition hover:bg-white cursor-pointer"
                 >
@@ -313,7 +313,7 @@ export default function ProgramFeesWhyInstructor({
                         type="button"
                         onClick={() =>
                           onOpenCounselling(
-                            `Talk to a Counsellor — ${program.title}`
+                            `Talk to a Counsellor, ${program.title}`
                           )
                         }
                         className="rounded-[12px] border border-[#0F172A] bg-white px-5 py-3 text-[16px] font-medium text-[#0F172A] transition hover:bg-slate-50 cursor-pointer"

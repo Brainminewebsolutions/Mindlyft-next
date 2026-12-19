@@ -62,7 +62,7 @@ export default function CourseBottomSections({
                   <button
                     type="button"
                     onClick={() =>
-                      onOpenCounselling("Next Batch Enquiry — Agentic AI")
+                      onOpenCounselling("Next Batch Enquiry, Agentic AI")
                     }
                     className="rounded-[12px] border border-[#0F172A] bg-transparent px-6 py-3.5 text-[18px] font-medium text-[#0F172A] transition hover:bg-white/60 cursor-pointer"
                   >

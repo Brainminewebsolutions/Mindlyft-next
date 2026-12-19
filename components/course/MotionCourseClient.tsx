@@ -305,6 +305,10 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
 
+  const brochure = program.brochure;
+  const selectedBatch = brochure
+    ? `${brochure.upcomingBatch.days} · ${brochure.upcomingBatch.time}`
+    : batch;
   const hasOutcomes = Boolean(program.outcomes && program.outcomes.length > 0);
   const hasBuilders = Boolean(
     program.builderCards && program.builderCards.length > 0
@@ -315,10 +319,11 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
   const techItems =
     program.techStack && program.techStack.length > 0
       ? program.techStack
-      : hasSyllabus
+      : hasSyllabus && !brochure?.toolsCategories.length
         ? DEFAULT_TECH_STACK
         : [];
-  const hasTools = techItems.length > 0;
+  const hasTools =
+    techItems.length > 0 || Boolean(brochure?.toolsCategories.length);
   const hasCareers = Boolean(
     program.careerRoles && program.careerRoles.length > 0
   );
@@ -332,14 +337,29 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
   const navTabs = useMemo(
     () => [
       ...(hasOutcomes ? [{ id: "outcomes", label: "Outcomes" }] : []),
+      ...(brochure ? [{ id: "program-highlights", label: "Program" }] : []),
+      ...(brochure ? [{ id: "placement", label: "Placement" }] : []),
+      ...(hasSyllabus && brochure ? [{ id: "curriculum", label: "Curriculum" }] : []),
       ...(hasSyllabus ? [{ id: "syllabus", label: "Syllabus" }] : []),
+      ...(hasTools ? [{ id: "tools", label: "Tools" }] : []),
       { id: "fees", label: "Fees" },
+      ...(brochure ? [{ id: "methodology", label: "Methodology" }] : []),
+      ...(brochure ? [{ id: "batches", label: "Batch" }] : []),
       ...(hasCareers ? [{ id: "careers", label: "Careers" }] : []),
       ...(hasWhy ? [{ id: "why", label: "Why Us" }] : []),
       ...(hasInstructor ? [{ id: "instructor", label: "Instructor" }] : []),
       ...(hasFaqs ? [{ id: "faq", label: "FAQ" }] : []),
     ],
-    [hasOutcomes, hasSyllabus, hasCareers, hasWhy, hasInstructor, hasFaqs]
+    [
+      brochure,
+      hasOutcomes,
+      hasSyllabus,
+      hasTools,
+      hasCareers,
+      hasWhy,
+      hasInstructor,
+      hasFaqs,
+    ]
   );
 
   useEffect(() => {
@@ -792,7 +812,8 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                   <div className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[13px] font-semibold text-slate-200 backdrop-blur-md">
                     <span className="h-2 w-2 rounded-full bg-sky-400" />
                     <span>
-                      Akurdi, Pune · Joint Certification With C3iHub, IIT Kanpur
+                      {program.heroBadge ??
+                        "Akurdi, Pune · Joint Certification With C3iHub, IIT Kanpur"}
                     </span>
                   </div>
 
@@ -823,7 +844,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     <button
                       type="button"
                       onClick={() =>
-                        openCounselling(`Enquiry — ${program.title}`)
+                        openCounselling(`Enquiry, ${program.title}`)
                       }
                       className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/20 bg-white/5 px-5 py-3 text-[14px] font-bold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/15"
                     >
@@ -841,7 +862,9 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     )}
                   </div>
 
-                  <PartnerLogos dark className="mt-8 pb-1 justify-start" />
+                  {!program.hidePartnerLogos && (
+                    <PartnerLogos dark className="mt-8 pb-1 justify-start" />
+                  )}
                 </div>
 
                 {/* Dark Glass Curriculum Constellation Stage */}
@@ -964,8 +987,18 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           <section className={styles.soft} id="enquire">
             <div className={`${styles.wrap} ${styles.two}`}>
               <header className={styles.hd}>
-                <SplitHeading text="Book A Free Demo & Enquire" />
-                <p>Tell us a little about yourself and the batch you prefer.</p>
+                <SplitHeading
+                  text={
+                    brochure
+                      ? "Enquire About This Program"
+                      : "Book A Free Demo & Enquire"
+                  }
+                />
+                <p>
+                  {brochure
+                    ? "Share your details and our team will contact you about the upcoming batch."
+                    : "Tell us a little about yourself and the batch you prefer."}
+                </p>
               </header>
               <form
                 onSubmit={handleFormSubmit}
@@ -1007,34 +1040,46 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                 <label>
                   I Am A…
                   <select name="Role">
-                    <option>Final-year student / Fresher</option>
-                    <option>Working developer</option>
-                    <option>Career switcher</option>
-                    <option>Business / Non-Tech professional</option>
+                    {(brochure?.targetAudience ?? [
+                      "Final-year student / Fresher",
+                      "Working developer",
+                      "Career switcher",
+                      "Business / Non-Tech professional",
+                    ]).map((audience) => (
+                      <option key={audience}>{audience}</option>
+                    ))}
                   </select>
                 </label>
                 <label className={styles.full}>
-                  Preferred Batch
-                  <select
-                    name="Batch"
-                    value={batch}
-                    onChange={(e) => setBatch(e.target.value)}
-                  >
-                    <option value="Weekday">Weekday</option>
-                    <option value="Weekend">Weekend</option>
-                  </select>
+                  {brochure ? "Upcoming Batch Schedule" : "Preferred Batch"}
+                  {brochure ? (
+                    <input name="Batch" value={selectedBatch} readOnly />
+                  ) : (
+                    <select
+                      name="Batch"
+                      value={batch}
+                      onChange={(e) => setBatch(e.target.value)}
+                    >
+                      <option value="Weekday">Weekday</option>
+                      <option value="Weekend">Weekend</option>
+                    </select>
+                  )}
                 </label>
                 <button
                   type="submit"
                   disabled={formSubmitting}
                   className={`${styles.btn} ${styles.btnSolid} ${styles.full} js-mag`}
                 >
-                  {formSubmitting ? "Sending…" : "Book My Free Demo"}
+                  {formSubmitting
+                    ? "Sending…"
+                    : brochure
+                      ? "Send Enquiry"
+                      : "Book My Free Demo"}
                 </button>
                 {formError && <p className={`${styles.note} ${styles.full}`} role="alert">{formError}</p>}
                 <p className={`${styles.note} ${styles.full}`} role="status">
                   {formSent
-                    ? `Thank you, ${name}! Our admissions mentor will reach out on ${mobile} regarding ${program.title} (${batch}).`
+                    ? `Thank you, ${name}! Our admissions mentor will reach out on ${mobile} regarding ${program.title} (${selectedBatch}).`
                     : ""}
                 </p>
               </form>
@@ -1052,6 +1097,86 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
               ))}
             </div>
           </nav>
+
+          {brochure && (
+            <>
+              <section id="program-highlights" data-spy>
+                <div className={styles.wrap}>
+                  <header className={styles.hd}>
+                    <SplitHeading text="Program Highlights & Target Audience" />
+                    <p>
+                      A practical program for learners at different stages of
+                      their AI journey.
+                    </p>
+                  </header>
+                  <div className={`${styles.g2} js-stag`}>
+                    <article className={`${styles.card} ${styles.glow} js-glow`}>
+                      <h3 className="mb-6 text-xl font-bold text-[#312D63]">
+                        Program Highlights
+                      </h3>
+                      <ul className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                        {brochure.highlights.map((highlight) => (
+                          <li
+                            key={highlight}
+                            className="flex items-start gap-2.5 text-[15px] leading-relaxed"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-[8px] h-2 w-2 shrink-0 rounded-full bg-[#534C9F]"
+                            />
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                    <article className={`${styles.card} ${styles.glow} js-glow`}>
+                      <h3 className="mb-6 text-xl font-bold text-[#312D63]">Who This Is For</h3>
+                      <ul className="flex flex-wrap gap-2.5">
+                        {brochure.targetAudience.map((audience) => (
+                          <li
+                            key={audience}
+                            className="rounded-full border border-[#D6D2F0] bg-[#F8F7FB] px-4 py-2 text-sm font-semibold"
+                          >
+                            {audience}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </div>
+                </div>
+              </section>
+
+              <section className={styles.soft} id="placement" data-spy>
+                <div className={styles.wrap}>
+                  <header className={styles.hd}>
+                    <SplitHeading text="Placement Support" />
+                  </header>
+                  <div className={`${styles.g2} js-stag`}>
+                    <article className={`${styles.card} ${styles.glow} js-glow`}>
+                      <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                        Placement Assistance
+                      </h3>
+                      <p className="mt-3 text-lg font-semibold">
+                        {brochure.placementSupport.assistance}
+                      </p>
+                    </article>
+                    <article className={`${styles.card} ${styles.glow} js-glow`}>
+                      <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                        Placement Commitment
+                      </h3>
+                      <p className="mt-3 text-lg font-semibold">
+                        {brochure.placementSupport.commitment}
+                      </p>
+                    </article>
+                  </div>
+                  <div className="mt-6 rounded-xl border border-[#D6D2F0] border-l-4 border-l-[#534C9F] bg-white px-5 py-4 text-[14.5px] leading-relaxed shadow-[0_8px_24px_rgba(49,45,99,0.05)]">
+                    <strong className="text-[#312D63]">Note:</strong>{" "}
+                    {brochure.placementSupport.note}
+                  </div>
+                </div>
+              </section>
+            </>
+          )}
 
           {/* OUTCOMES */}
           {hasOutcomes && (
@@ -1148,6 +1273,36 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
             </section>
           )}
 
+          {brochure && hasSyllabus && (
+            <section className={styles.soft} id="curriculum" data-spy>
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Curriculum At A Glance" />
+                  <p>
+                    Five modules build from programming foundations to
+                    Generative AI systems and deployment.
+                  </p>
+                </header>
+                <div className={`${styles.g3} js-stag`}>
+                  {program.syllabusModules!.map((module) => (
+                    <article
+                      key={module.id}
+                      className={`${styles.card} ${styles.glow} js-glow`}
+                    >
+                      <span className="text-sm font-bold tracking-[0.12em] text-[#534C9F]">
+                        MODULE {module.number}
+                      </span>
+                      <h3 className="mt-2 text-lg font-bold">{module.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed">
+                        {module.description}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
           {/* COURSE SYLLABUS */}
           {hasSyllabus && (
             <section id="syllabus" data-spy>
@@ -1204,13 +1359,32 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                           </summary>
                           <div className={`${styles.mb} js-mb`}>
                             {m.description && (
-                              <p className="mb-3 text-sm">{m.description}</p>
+                              <p className="mb-4 text-[14.5px] leading-relaxed text-[#403A82]/90">
+                                {m.description}
+                              </p>
                             )}
                             {m.units.length > 0 && (
-                              <ul>
-                                {m.units.map((u) => (
-                                  <li key={u}>{u}</li>
-                                ))}
+                              <ul className={m.units.length === 1 ? "!grid-cols-1" : undefined}>
+                                {m.units.map((unit, unitIndex) => {
+                                  const title =
+                                    typeof unit === "string" ? unit : unit.title;
+                                  return (
+                                    <li key={`${m.id}-${unitIndex}`}>
+                                      <strong>{title}</strong>
+                                      {typeof unit !== "string" &&
+                                        unit.topics.length > 0 && (
+                                          <div className="mt-2 space-y-1 text-[13px] font-normal">
+                                            {unit.topics.map((topic) => (
+                                              <p key={topic}>
+                                                <span aria-hidden="true">• </span>
+                                                {topic}
+                                              </p>
+                                            ))}
+                                          </div>
+                                        )}
+                                    </li>
+                                  );
+                                })}
                               </ul>
                             )}
                           </div>
@@ -1228,61 +1402,139 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
             <section
               className={styles.dark}
               id="tools"
-              data-spy-as={hasSyllabus ? "syllabus" : undefined}
+              data-spy
             >
               <div className={styles.wrap}>
                 <header className={styles.hd}>
                   <SplitHeading text="Tools & Technologies Covered" />
                 </header>
               </div>
-              <div className={`${styles.mq} ${styles.tools} js-mq`} data-dir="-1">
-                <div className={styles.mqT}>
-                  {[...toolsRow1, ...toolsRow1, ...toolsRow1].map((t, idx) => (
-                    <span
-                      key={`t1-${t.name}-${idx}`}
-                      className={`${styles.tool} ${styles.glow} js-glow`}
+              {brochure ? (
+                <div className={`${styles.wrap} ${styles.g2} gap-6`}>
+                  {brochure.toolsCategories.map((category) => (
+                    <article
+                      key={category.title}
+                      className={`${styles.card} ${styles.glow} js-glow p-6 sm:p-7`}
                     >
-                      <span className={`${styles.toolLogo} h-8 w-8`}>
-                        <Image
-                          src={t.icon}
-                          alt={t.name}
-                          fill
-                          loading="eager"
-                          className="object-contain"
-                        />
-                      </span>
-                      <span>{t.name}</span>
-                    </span>
+                      <h3 className="mb-4 text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                        {category.title}
+                      </h3>
+                      <ul className="flex flex-wrap gap-2.5">
+                        {category.items.map((item) => (
+                          <li
+                            key={item}
+                            className="rounded-full bg-[#F0EEFA] px-3 py-1.5 text-sm font-medium"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
                   ))}
-                </div>
-              </div>
-              {toolsRow2.length > 0 && (
-                <div className={`${styles.mq} ${styles.tools} js-mq`} data-dir="1">
-                  <div className={styles.mqT}>
-                    {[...toolsRow2, ...toolsRow2, ...toolsRow2].map((t, idx) => (
-                      <span
-                        key={`t2-${t.name}-${idx}`}
-                        className={`${styles.tool} ${styles.glow} js-glow`}
-                      >
-                        <span
-                          className={`${styles.toolLogo} ${
-                            t.hideLabel ? "h-8 w-24" : "h-8 w-8"
-                          }`}
+                  <article
+                    className={`${styles.card} ${styles.glow} js-glow p-6 sm:p-7 ${
+                      brochure.toolsCategories.length % 2 === 0 ? "sm:col-span-2" : ""
+                    }`}
+                  >
+                    <h3 className="mb-4 text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                      Recommended Software & Platforms
+                    </h3>
+                    <ul className="flex flex-wrap gap-2.5">
+                      {brochure.recommendedPlatforms.map((platform) => (
+                        <li
+                          key={platform}
+                          className="rounded-full border border-[#D6D2F0] px-3 py-1.5 text-sm font-medium"
                         >
-                          <Image
-                            src={t.icon}
-                            alt={t.name}
-                            fill
-                            loading="eager"
-                            className="object-contain"
-                          />
-                        </span>
-                        {!t.hideLabel && <span>{t.name}</span>}
-                      </span>
-                    ))}
-                  </div>
+                          {platform}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
                 </div>
+              ) : (
+                <>
+                  <div
+                    className={`${styles.mq} ${styles.tools} js-mq`}
+                    data-dir="-1"
+                  >
+                    <div className={styles.mqT}>
+                      {[...toolsRow1, ...toolsRow1, ...toolsRow1].map((t, idx) => (
+                        <span
+                          key={`t1-${t.name}-${idx}`}
+                          className={`${styles.tool} ${styles.glow} js-glow`}
+                        >
+                          <span className={`${styles.toolLogo} h-8 w-8`}>
+                            <Image
+                              src={t.icon}
+                              alt={t.name}
+                              fill
+                              loading="eager"
+                              className="object-contain"
+                            />
+                          </span>
+                          <span>{t.name}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  {toolsRow2.length > 0 && (
+                    <div
+                      className={`${styles.mq} ${styles.tools} js-mq`}
+                      data-dir="1"
+                    >
+                      <div className={styles.mqT}>
+                        {[...toolsRow2, ...toolsRow2, ...toolsRow2].map(
+                          (t, idx) => (
+                            <span
+                              key={`t2-${t.name}-${idx}`}
+                              className={`${styles.tool} ${styles.glow} js-glow`}
+                            >
+                              <span
+                                className={`${styles.toolLogo} ${
+                                  t.hideLabel ? "h-8 w-24" : "h-8 w-8"
+                                }`}
+                              >
+                                <Image
+                                  src={t.icon}
+                                  alt={t.name}
+                                  fill
+                                  loading="eager"
+                                  className="object-contain"
+                                />
+                              </span>
+                              {!t.hideLabel && <span>{t.name}</span>}
+                            </span>
+                          )
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
+            </section>
+          )}
+
+          {brochure && (
+            <section className={styles.soft} id="methodology" data-spy>
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <SplitHeading text="Teaching Methodology" />
+                </header>
+                <ul className={`${styles.g2} js-stag`}>
+                  {brochure.teachingMethodology.map((method) => (
+                    <li
+                      key={method}
+                      className={`${styles.card} ${styles.glow} js-glow flex flex-col items-center justify-center gap-3 text-center`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#534C9F]"
+                      />
+                      <span className="font-semibold leading-relaxed">{method}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
           )}
 
@@ -1330,7 +1582,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     <button
                       type="button"
                       onClick={() =>
-                        openCounselling(`Fee & Batch Enquiry — ${program.title}`)
+                        openCounselling(`Fee & Batch Enquiry, ${program.title}`)
                       }
                       className={`${styles.btn} js-mag w-full`}
                     >
@@ -1350,7 +1602,11 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                   <SplitHeading
                     text={program.careerRolesTitle ?? "Career Opportunities"}
                   />
-                  <p>Roles employers are actively recruiting for:</p>
+                  <p>
+                    {brochure
+                      ? "After completion, students can apply for:"
+                      : "Roles employers are actively recruiting for:"}
+                  </p>
                 </header>
                 <div className={`${styles.g3} js-stag`}>
                   {program.careerRoles!.map((roleName) => (
@@ -1461,7 +1717,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                         type="button"
                         onClick={() =>
                           openCounselling(
-                            `Talk to a Counsellor — ${program.title}`
+                            `Talk to a Counsellor, ${program.title}`
                           )
                         }
                         className={`${styles.btn} js-mag`}
@@ -1522,10 +1778,41 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           >
             <div className={styles.wrap}>
               <header className={styles.hd}>
-                <SplitHeading text="Choose A Batch That Fits Your Week" />
-                <p>Weekday and Weekend batches with live mentor guidance.</p>
+                <SplitHeading
+                  text={
+                    brochure
+                      ? "Upcoming Batch Details"
+                      : "Choose A Batch That Fits Your Week"
+                  }
+                />
+                <p>
+                  {brochure
+                    ? "Schedule and trainer for the upcoming program batch."
+                    : "Weekday and Weekend batches with live mentor guidance."}
+                </p>
               </header>
-              <div className={`${styles.g2} js-stag`}>
+              {brochure ? (
+                <dl className={`${styles.g3} js-stag`}>
+                  {[
+                    ["Start Date", brochure.upcomingBatch.startDate],
+                    ["Days", brochure.upcomingBatch.days],
+                    ["Time", brochure.upcomingBatch.time],
+                    ["Duration", brochure.upcomingBatch.duration],
+                    ["Trainer", brochure.upcomingBatch.trainer],
+                  ].map(([label, value]) => (
+                    <div
+                      key={label}
+                      className={`${styles.card} ${styles.glow} js-glow`}
+                    >
+                      <dt className="text-sm font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                        {label}
+                      </dt>
+                      <dd className="mt-2 text-base font-semibold">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <div className={`${styles.g2} js-stag`}>
                 <article
                   className={`${styles.card} ${styles.glow} js-glow js-tilt group p-5`}
                 >
@@ -1587,6 +1874,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                   </div>
                 </article>
               </div>
+                )}
             </div>
           </section>
 
@@ -1624,9 +1912,9 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                 </h2>
 
                 <p className="mt-4 max-w-[36em] text-[16.5px] leading-[1.7] text-slate-300">
-                  Talk to a counsellor about dates, fees and whether this
-                  programme fits where you are now. Visit our Akurdi campus or
-                  book a free live demo.
+                  {brochure
+                    ? `Talk to our team about registration and the upcoming batch starting ${brochure.upcomingBatch.startDate}.`
+                    : "Talk to a counsellor about dates, fees and whether this programme fits where you are now. Visit our Akurdi campus or book a free live demo."}
                 </p>
 
                 <div className="mt-6 flex flex-wrap lg:flex-nowrap items-center gap-2.5">
@@ -1635,7 +1923,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     className="cta-gradient inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-[14px] font-bold shadow-[0_14px_34px_rgba(255,255,255,0.2)] transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <Calendar className="h-4 w-4 text-[#534C9F]" />
-                    Book A Free Demo
+                    {brochure ? "Enquire About This Batch" : "Book A Free Demo"}
                   </a>
                   <a
                     href="tel:+919960820303"
@@ -1656,7 +1944,11 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                 <div className="relative h-[260px] w-full overflow-hidden rounded-[18px] sm:h-[310px]">
                   <Image
                     src="/images/course-campus.jpg"
-                    alt="MindLyft AI Akurdi campus classroom"
+                    alt={
+                      brochure
+                        ? "MindLyft AI course learning environment"
+                        : "MindLyft AI Akurdi campus classroom"
+                    }
                     fill
                     loading="eager"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -1665,10 +1957,10 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                   <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#09081B]/75 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
                       <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-                      Akurdi Campus · Pune
+                      {brochure ? "MindLyft AI Course" : "Akurdi Campus · Pune"}
                     </span>
                     <span className="text-xs font-semibold text-sky-300">
-                      In-Person &amp; Hybrid
+                      {brochure ? "Upcoming Batch" : "In-Person & Hybrid"}
                     </span>
                   </div>
                 </div>

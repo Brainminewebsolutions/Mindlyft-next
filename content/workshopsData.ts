@@ -52,6 +52,60 @@ export interface WorkshopDetailData extends WorkshopSummary {
 
 export const WORKSHOPS_LIST: WorkshopSummary[] = [
   {
+    slug: "agentic-ai-llms-and-generative-ai-systems-program",
+    title: "Agentic AI, LLMs and Generative AI Systems Program",
+    mode: "Online",
+    category: "AGENTIC AI",
+    date: "Dates to Be Announced",
+    time: "18:00",
+    duration: "2h",
+    durationHours: 2,
+    language: "English",
+    fee: "Free",
+    instructor: "Dr. Pallavi Bangare",
+    instructorInitials: "PB",
+    description:
+      "An introduction to Generative AI, LLMs, RAG, and Agentic AI systems for practical workplace and engineering applications.",
+    image: "/images/workshop-1.jpg",
+    hasDetailPage: true,
+  },
+  {
+    slug: "data-science-with-ai",
+    title: "Data Science with AI",
+    mode: "Offline",
+    category: "DATA SCIENCE",
+    date: "Dates to Be Announced",
+    time: "10:00",
+    duration: "3h",
+    durationHours: 3,
+    language: "English",
+    fee: "Free",
+    instructor: "Dr. Pallavi Bangare",
+    instructorInitials: "PB",
+    description:
+      "Turn raw data into insights, predictive ML models, and deployed AI-powered solutions.",
+    image: "/images/workshop-4.jpg",
+    hasDetailPage: true,
+  },
+  {
+    slug: "cloud-computing-with-ai",
+    title: "Cloud Computing with AI",
+    mode: "Online",
+    category: "CLOUD & DEVOPS",
+    date: "Dates to Be Announced",
+    time: "18:00",
+    duration: "2h",
+    durationHours: 2,
+    language: "English",
+    fee: "Free",
+    instructor: "Mahesh Panhale",
+    instructorInitials: "MP",
+    description:
+      "Hands-on introduction to AWS cloud architecture, containers, Kubernetes, CI/CD, and GenAI workflows on cloud.",
+    image: "/images/workshop-3.jpg",
+    hasDetailPage: true,
+  },
+  {
     slug: "generative-and-agentic-ai",
     title: "Generative and Agentic AI",
     mode: "Online",
@@ -755,7 +809,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     ],
     labOutputs: [
       "Generic certificate list without business context or proof of deployed work.",
-      "Real projects and SQL depth added — profile now stands out in initial screening.",
+      "Real projects and SQL depth added, profile now stands out in initial screening.",
       "Impact metrics and clean GitHub repos give hiring managers clear technical signal.",
       "Offer-Ready Profile:\n• Deployed portfolio\n• Quantified business impact\n• Practised live case rounds.",
     ],
@@ -862,7 +916,7 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
     heroTitleStart: "Next-Gen AI:",
     heroTitleHighlight: "Neural Networks",
     description:
-      "Understand core neural network concepts—layers, activations, backpropagation—and learn how to design and train a working network.",
+      "Understand core neural network concepts, layers, activations, backpropagation, and learn how to design and train a working network.",
     marqueeItems: [
       "Perceptrons",
       "Backprop",
@@ -1128,6 +1182,30 @@ export const WORKSHOP_DETAILS: Record<string, WorkshopDetailData> = {
   },
 };
 
+WORKSHOP_DETAILS["agentic-ai-llms-and-generative-ai-systems-program"] = {
+  ...WORKSHOP_DETAILS["generative-and-agentic-ai"],
+  slug: "agentic-ai-llms-and-generative-ai-systems-program",
+  title: "Agentic AI, LLMs and Generative AI Systems Program",
+  date: "Dates to Be Announced",
+};
+
+WORKSHOP_DETAILS["data-science-with-ai"] = {
+  ...WORKSHOP_DETAILS["data-science-with-machine-learning-2"],
+  slug: "data-science-with-ai",
+  title: "Data Science with AI",
+  date: "Dates to Be Announced",
+};
+
+WORKSHOP_DETAILS["cloud-computing-with-ai"] = {
+  ...WORKSHOP_DETAILS["python-using-ai-3"],
+  slug: "cloud-computing-with-ai",
+  title: "Cloud Computing with AI",
+  category: "CLOUD & DEVOPS",
+  date: "Dates to Be Announced",
+  description:
+    "Hands-on introduction to AWS cloud architecture, containers, Kubernetes, CI/CD, and GenAI workflows on cloud.",
+};
+
 export const WORKSHOP_MAIN_MARQUEE = [
   "Prompt Engineering",
   "Python Using AI",
@@ -1155,7 +1233,7 @@ export const WORKSHOP_FAQS = [
   {
     question: "Where are the workshops held?",
     answer:
-      "At our Akurdi campus in Pimpri-Chinchwad, two minutes from Akurdi Railway Station. A few sessions run online — each listing says which.",
+      "At our Akurdi campus in Pimpri-Chinchwad, two minutes from Akurdi Railway Station. A few sessions run online, each listing says which.",
   },
   {
     question: "Will I get a certificate?",

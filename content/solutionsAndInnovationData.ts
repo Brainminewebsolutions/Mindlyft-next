@@ -138,7 +138,7 @@ export const INNOVATION_CONTENT = {
       label: "01",
       title: "Cloud Architecture",
       description:
-        "Design and deploy scalable, resilient cloud infrastructure tailored to your business needs — from multi-cloud strategies to serverless architectures.",
+        "Design and deploy scalable, resilient cloud infrastructure tailored to your business needs, from multi-cloud strategies to serverless architectures.",
     },
     {
       id: "cybersecurity",
@@ -152,7 +152,7 @@ export const INNOVATION_CONTENT = {
       label: "03",
       title: "Automation",
       description:
-        "Eliminate manual effort with intelligent workflow automation — from robotic process automation to AI-driven decision systems that scale with you.",
+        "Eliminate manual effort with intelligent workflow automation, from robotic process automation to AI-driven decision systems that scale with you.",
     },
   ] as InnovationCapability[],
   productsSection: {

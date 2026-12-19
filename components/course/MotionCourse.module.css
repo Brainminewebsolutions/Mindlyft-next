@@ -769,7 +769,7 @@
 }
 
 .mb {
-  padding: 0 24px 22px;
+  padding: 4px 24px 24px;
 }
 
 .mb a {
@@ -780,14 +780,15 @@
 .mb ul {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
 }
 
 .mb li {
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-radius: 12px;
   background: #f8f7fb;
   font-size: 14px;
+  line-height: 1.55;
   transition: background 0.3s, color 0.3s, translate 0.3s;
 }
 

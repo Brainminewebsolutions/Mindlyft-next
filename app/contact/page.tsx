@@ -3,7 +3,7 @@ import ContactClient from "@/components/contact/ContactClient";
 import { createPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact Us | MindLyft AI — Akurdi, Pune",
+  title: "Contact Us | MindLyft AI, Akurdi, Pune",
   description:
     "Have questions about admissions, courses, fees, or demo classes? Contact MindLyft AI at our Akurdi, Pimpri-Chinchwad, Pune center or reach us by phone and email.",
   path: "/contact",

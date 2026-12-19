@@ -202,7 +202,7 @@ export default function StudentAuthPage({ mode }: { mode: AuthMode }) {
             </h1>
             <p className="mx-auto mt-2 max-w-[42ch] text-[13px] leading-5 text-slate-300 sm:mt-3 sm:text-[15px] sm:leading-6">
               {isRegister
-                ? "Free student registration — start learning with a community built for what comes next."
+                ? "Free student registration, start learning with a community built for what comes next."
                 : "Sign in to continue learning, explore your courses, and keep building practical skills."}
             </p>
           </motion.div>

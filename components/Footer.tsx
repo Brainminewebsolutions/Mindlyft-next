@@ -70,7 +70,7 @@ function AnimatedFooterWordmark() {
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         aria-label="MindLyft AI"
-        className="relative z-10 inline-flex max-w-full items-baseline justify-center whitespace-nowrap font-[family-name:var(--font-lora)] text-[clamp(1.75rem,7.8vw,7rem)] font-normal leading-[1.08] tracking-[-0.035em] select-none"
+        className="relative z-10 inline-flex max-w-full items-baseline justify-center whitespace-nowrap font-[family-name:var(--font-lora)] text-[clamp(1.75rem,7.8vw,7rem)] font-normal leading-[1.2] tracking-[-0.035em] select-none pb-2"
       >
         {WORDMARK_CHARS.map((char, idx) => {
           if (char === " ") {
@@ -107,7 +107,7 @@ function AnimatedFooterWordmark() {
                   scale: 1.09,
                   transition: { type: "spring", stiffness: 360, damping: 18 },
                 }}
-                className="hero-gradient-text inline-block bg-clip-text text-transparent cursor-default"
+                className="hero-gradient-text inline-block bg-clip-text text-transparent cursor-default pb-[0.18em]"
                 style={{
                   backgroundImage:
                     "linear-gradient(110deg, #A78BFA 0%, #818CF8 25%, #38BDF8 52%, #E0E7FF 74%, #9E86F7 100%)",
@@ -151,7 +151,7 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
                 className="h-[54px] w-[54px] object-contain"
               />
               <span className="font-[family-name:var(--font-lora)] text-[29px] font-semibold tracking-[-0.03em] text-white">
-                MindLyftAI
+                MindLyft AI
               </span>
             </div>
 
