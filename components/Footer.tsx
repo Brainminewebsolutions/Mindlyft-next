@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 interface FooterProps {
   onOpenSignIn?: () => void;
@@ -52,10 +52,10 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
               </span>
             </div>
 
-            <address className="mt-6 max-w-[325px] not-italic text-[15.5px] leading-[1.55] text-white/90">
-              2nd Floor, ABC Tiara, opposite Akurdi Railway Station Road,
-              Pradhikaran, Nigdi, Pimpri-Chinchwad, Maharashtra 411035
-            </address>
+            <p className="mt-6 max-w-[325px] text-[15.5px] leading-[1.55] text-white/90">
+              Empowering careers through AI-powered education and cutting-edge
+              technology solutions.
+            </p>
 
             {/* Social Icons */}
             <div className="mt-6 flex items-center gap-5 text-white">
@@ -226,10 +226,13 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
                 <Phone className="h-5 w-5 shrink-0 text-white/85" />
                 <span>+91 9960820303</span>
               </a>
-              <p className="pt-2 text-[15.5px] leading-[1.48] text-white/85 max-w-[270px]">
-                Empowering careers through AI-powered education and cutting-edge
-                technology solutions.
-              </p>
+              <div className="flex items-start gap-3 pt-1 text-[15.5px] leading-[1.5] text-white/85">
+                <MapPin className="mt-1 h-5 w-5 shrink-0 text-white/85" />
+                <address className="not-italic">
+                  2nd Floor, ABC Tiara, opposite Akurdi Railway Station Road,
+                  Pradhikaran, Nigdi, Pimpri-Chinchwad, Maharashtra 411035
+                </address>
+              </div>
             </div>
           </div>
         </div>

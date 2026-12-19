@@ -298,7 +298,7 @@ export default function HeroSection({
             onMouseMove={handleStageMouseMove}
             onMouseLeave={handleStageMouseLeave}
           >
-            <div className="inline-flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/[0.1] px-4 py-3 shadow-lg backdrop-blur-md">
+            <div className="inline-flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/[0.1] px-4 py-3 shadow-lg backdrop-blur-md lg:-mt-12 lg:mb-2">
               <span className="text-center text-[11.5px] sm:text-xs font-semibold tracking-wide text-slate-100">
                 With Acknowledgement &amp; Support From
               </span>
