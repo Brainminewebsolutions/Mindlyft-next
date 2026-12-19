@@ -1400,6 +1400,137 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
             </section>
           )}
 
+          {/* C-DAC CONDUCTED MODULES SECTION */}
+          {program.cdacSection && (
+            <section className={styles.soft} id="cdac-modules" data-spy>
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  {program.cdacSection.badge && (
+                    <span className="mb-3 inline-flex items-center rounded-full border border-[#D6D2F0] bg-[#F0EEFA] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                      {program.cdacSection.badge}
+                    </span>
+                  )}
+                  <SplitHeading text={program.cdacSection.title} />
+                  {program.cdacSection.subtitle && (
+                    <p>{program.cdacSection.subtitle}</p>
+                  )}
+                </header>
+
+                <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1120px] mx-auto js-stag">
+                  {program.cdacSection.items.map((item) => (
+                    <article
+                      key={item.title}
+                      className={`${styles.card} ${styles.glow} js-glow !p-6 sm:!p-7 flex flex-col`}
+                    >
+                      {item.badge && (
+                        <span className="mb-2.5 inline-flex self-start rounded-full bg-[#F0EEFA] px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#534C9F]">
+                          {item.badge}
+                        </span>
+                      )}
+                      <h3 className="mb-4 pb-3 border-b border-[#EAE7F8] text-lg sm:text-xl font-bold text-[#312D63]">
+                        {item.title}
+                      </h3>
+                      <ul className="flex flex-col gap-2.5">
+                        {item.points.map((pt) => (
+                          <li
+                            key={pt}
+                            className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-[#312D63]/90"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#534C9F]"
+                            />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* PHASE-WISE DETAILED MODULE MATRIX (120-HOUR PROGRAMMES) */}
+          {program.phasedCurriculum && program.phasedCurriculum.length > 0 && (
+            <section className={styles.soft} id="detailed-module-structure" data-spy>
+              <div className={styles.wrap}>
+                <header className={styles.hd}>
+                  <span className="mb-3 inline-flex items-center rounded-full border border-[#D6D2F0] bg-[#F0EEFA] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#534C9F]">
+                    Detailed Module Structure
+                  </span>
+                  <SplitHeading text="120-Hour Phase-Wise Syllabus Breakdown" />
+                  <p>
+                    Module-by-module hours, detailed technical coverage, and assessed deliverables across Phase 1 and Phase 2.
+                  </p>
+                </header>
+
+                <div className="mt-8 sm:mt-10 space-y-8 max-w-[1040px] mx-auto">
+                  {program.phasedCurriculum.map((phase) => (
+                    <div key={phase.phaseTitle} className="space-y-4">
+                      <div
+                        className={`${styles.card} ${styles.glow} js-glow !p-5 sm:!p-6 flex flex-wrap items-center justify-between gap-3`}
+                      >
+                        <h3 className="text-base sm:text-lg font-bold text-[#312D63]">
+                          {phase.phaseTitle}
+                        </h3>
+                        <span className="rounded-full border border-[#D6D2F0] bg-[#F0EEFA] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#534C9F]">
+                          {phase.totalHours}
+                        </span>
+                      </div>
+
+                      <div className={`${styles.mods} js-mods`}>
+                        {phase.modules.map((row, idx) => (
+                          <details
+                            key={row.module}
+                            className={`${styles.mod} ${styles.glow} js-glow`}
+                            open={idx === 0}
+                          >
+                            <summary>
+                              <div className={styles.mnum}>
+                                {String(idx + 1).padStart(2, "0")}
+                              </div>
+                              <h3>{row.module}</h3>
+                              <em>{row.hours} Hours</em>
+                              <i aria-hidden="true" />
+                            </summary>
+                            <div className={styles.mbody}>
+                              <div className="grid grid-cols-1 md:grid-cols-[1.35fr_0.85fr] gap-4 pt-2">
+                                <div className="rounded-xl border border-[#EAE7F8] bg-[#F8F7FB] p-4">
+                                  <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#534C9F]">
+                                    Detailed Coverage
+                                  </div>
+                                  <p className="text-sm leading-relaxed text-[#312D63]/90">
+                                    {row.coverage}
+                                  </p>
+                                </div>
+                                <div className="rounded-xl border border-[#D6D2F0] bg-white p-4">
+                                  <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#534C9F]">
+                                    Module Deliverable
+                                  </div>
+                                  <p className="text-sm font-medium leading-relaxed text-[#312D63]">
+                                    {row.deliverable}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </details>
+                        ))}
+                      </div>
+
+                      {phase.summary && (
+                        <div className="rounded-2xl border border-[#D6D2F0] bg-[#F0EEFA]/70 px-5 py-3.5 text-xs sm:text-sm font-semibold text-[#312D63] flex flex-wrap items-center justify-between gap-2">
+                          <span>TOTAL: 120 Hours</span>
+                          <span className="text-[#534C9F]">{phase.summary}</span>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
           {/* TOOLS & TECHNOLOGIES COVERED */}
           {hasTools && (
             <section

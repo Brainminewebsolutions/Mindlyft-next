@@ -44,6 +44,10 @@ export function getCourseSyllabusPdf(
 ): CourseSyllabusInfo {
   const combined = `${courseTitleOrSlug ?? ""} ${pathname ?? ""}`.toLowerCase();
 
+  if (combined.includes("advanced-certification") || combined.includes("c-dac")) {
+    return SYLLABI.portfolio;
+  }
+
   if (
     combined.includes("agentic") ||
     combined.includes("generative-ai-systems") ||

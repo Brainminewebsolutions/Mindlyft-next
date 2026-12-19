@@ -5,9 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { ACADEMY_DROPDOWN_ITEMS, NAV_ITEMS } from "@/content/homepageData";
-import { COURSE_DROPDOWN_ITEMS } from "@/content/coursesRegistry";
+import { COURSE_DROPDOWN_GROUPS } from "@/content/coursesRegistry";
 import { WORKSHOPS_LIST } from "@/content/workshopsData";
 
 const WORKSHOP_DROPDOWN_SLUGS = [
@@ -44,7 +44,9 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
   const [academyOpen, setAcademyOpen] = useState(false);
   const [mobileAcademyOpen, setMobileAcademyOpen] = useState(false);
   const [coursesOpen, setCoursesOpen] = useState(false);
+  const [hoveredCourseGroup, setHoveredCourseGroup] = useState<string | null>(null);
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
+  const [mobileCourseGroup, setMobileCourseGroup] = useState<string | null>(null);
   const [workshopsOpen, setWorkshopsOpen] = useState(false);
   const [mobileWorkshopsOpen, setMobileWorkshopsOpen] = useState(false);
   const academyDropdownRef = useRef<HTMLDivElement>(null);
@@ -672,16 +674,21 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 6, scale: 0.98 }}
                         transition={{ duration: 0.18, ease: "easeOut" }}
-                        className={`absolute left-0 top-full mt-3 w-[340px] rounded-[16px] border p-2 z-50 backdrop-blur-xl ${
+                        className={`absolute left-0 top-full mt-3 w-[385px] rounded-[16px] border p-2 z-50 backdrop-blur-xl ${
                           isHomeTop
                             ? "border-white/15 bg-[#0A102A]/95 shadow-[0_22px_56px_rgba(3,6,22,0.85)]"
                             : "border-[#E7E4F6] bg-white shadow-[0_20px_50px_rgba(49,45,99,0.16)]"
                         }`}
+                        onMouseLeave={() => setHoveredCourseGroup(null)}
                       >
                         <Link
                           href="/courses"
                           role="menuitem"
-                          onClick={() => setCoursesOpen(false)}
+                          onMouseEnter={() => setHoveredCourseGroup(null)}
+                          onClick={() => {
+                            setCoursesOpen(false);
+                            setHoveredCourseGroup(null);
+                          }}
                           className={`flex items-center justify-between rounded-[10px] px-3.5 py-2.5 text-[15px] font-bold transition-colors ${
                             isHomeTop
                               ? "text-white hover:bg-white/[0.08]"
@@ -706,48 +713,117 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
                           }`}
                         />
 
-                        <div className="max-h-[360px] space-y-0.5 overflow-y-auto pr-1">
-                          {COURSE_DROPDOWN_ITEMS.map((course) => {
-                            const isCourseActive = pathname === course.href;
-                            if (course.available) {
-                              return (
-                                <Link
-                                  key={course.slug}
-                                  href={course.href}
-                                  role="menuitem"
-                                  onClick={() => setCoursesOpen(false)}
-                                  className={`block rounded-[10px] px-3.5 py-2.5 text-[14px] leading-snug transition-colors ${
-                                    isHomeTop
-                                      ? isCourseActive
-                                        ? "bg-white/12 font-medium text-sky-300"
-                                        : "text-slate-200 hover:bg-white/[0.08] hover:text-white"
-                                      : isCourseActive
-                                        ? "bg-[#E7E4F6]/65 font-medium text-[#403A82]"
-                                        : "text-[#312D63]/85 hover:bg-[#F8F7FB] hover:text-[#534C9F]"
-                                  }`}
-                                >
-                                  {course.title}
-                                </Link>
-                              );
-                            }
+                        <div className="space-y-1">
+                          {COURSE_DROPDOWN_GROUPS.map((group) => {
+                            const isGroupHovered = hoveredCourseGroup === group.id;
+                            const isGroupActive = group.items.some(
+                              (item) => pathname === item.href
+                            );
+                            let lastSubGroup: string | undefined;
 
                             return (
                               <div
-                                key={course.slug}
-                                className={`flex items-center justify-between gap-2 rounded-[10px] px-3.5 py-2.5 text-[14px] leading-snug ${
-                                  isHomeTop ? "text-slate-500" : "text-slate-400"
-                                }`}
+                                key={group.id}
+                                className="relative"
+                                onMouseEnter={() => setHoveredCourseGroup(group.id)}
                               >
-                                <span>{course.title}</span>
-                                <span
-                                  className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setHoveredCourseGroup((prev) =>
+                                      prev === group.id ? null : group.id
+                                    )
+                                  }
+                                  className={`flex w-full items-center justify-between gap-2.5 rounded-[10px] px-3.5 py-2.5 text-left text-[13.5px] font-semibold leading-snug transition-colors ${
                                     isHomeTop
-                                      ? "bg-white/[0.07] text-slate-400"
-                                      : "bg-slate-100 text-slate-500"
+                                      ? isGroupHovered || isGroupActive
+                                        ? "bg-white/12 text-sky-300"
+                                        : "text-slate-200 hover:bg-white/[0.08] hover:text-white"
+                                      : isGroupHovered || isGroupActive
+                                        ? "bg-[#E7E4F6]/70 text-[#403A82]"
+                                        : "text-[#312D63] hover:bg-[#F8F7FB] hover:text-[#534C9F]"
                                   }`}
                                 >
-                                  Soon
-                                </span>
+                                  <span>{group.label}</span>
+                                  <ChevronRight className="h-4 w-4 shrink-0 opacity-75" />
+                                </button>
+
+                                <AnimatePresence>
+                                  {isGroupHovered && (
+                                    <motion.div
+                                      initial={{ opacity: 0, x: -6, scale: 0.98 }}
+                                      animate={{ opacity: 1, x: 0, scale: 1 }}
+                                      exit={{ opacity: 0, x: -4, scale: 0.98 }}
+                                      transition={{ duration: 0.15, ease: "easeOut" }}
+                                      className="absolute left-full top-0 z-50 pl-2"
+                                    >
+                                      <div
+                                        className={`w-[360px] rounded-[16px] border p-2.5 backdrop-blur-xl ${
+                                          isHomeTop
+                                            ? "border-white/15 bg-[#0A102A]/95 shadow-[0_22px_56px_rgba(3,6,22,0.85)]"
+                                            : "border-[#E7E4F6] bg-white shadow-[0_20px_50px_rgba(49,45,99,0.16)]"
+                                        }`}
+                                      >
+                                        <div
+                                          className={`px-3 pt-1 pb-2 text-[11px] font-bold uppercase tracking-[0.09em] border-b mb-1.5 ${
+                                            isHomeTop
+                                              ? "border-white/10 text-sky-300"
+                                              : "border-[#E7E4F6] text-[#534C9F]"
+                                          }`}
+                                        >
+                                          {group.label}
+                                        </div>
+
+                                        <div className="space-y-0.5">
+                                          {group.items.map((course) => {
+                                            const isCourseActive =
+                                              pathname === course.href;
+                                            const showSubHeader =
+                                              course.subGroup &&
+                                              course.subGroup !== lastSubGroup;
+                                            if (course.subGroup)
+                                              lastSubGroup = course.subGroup;
+
+                                            return (
+                                              <React.Fragment key={course.slug}>
+                                                {showSubHeader && (
+                                                  <div
+                                                    className={`px-3 pt-2 pb-0.5 text-[10.5px] font-bold uppercase tracking-[0.07em] ${
+                                                      isHomeTop
+                                                        ? "text-slate-400"
+                                                        : "text-[#312D63]/55"
+                                                    }`}
+                                                  >
+                                                    {course.subGroup}
+                                                  </div>
+                                                )}
+                                                <Link
+                                                  href={course.href}
+                                                  role="menuitem"
+                                                  onClick={() => {
+                                                    setCoursesOpen(false);
+                                                    setHoveredCourseGroup(null);
+                                                  }}
+                                                  className={`block rounded-[10px] px-3 py-2 text-[13.5px] leading-snug transition-colors ${
+                                                    isHomeTop
+                                                      ? isCourseActive
+                                                        ? "bg-white/12 font-medium text-sky-300"
+                                                        : "text-slate-200 hover:bg-white/[0.08] hover:text-white"
+                                                      : isCourseActive
+                                                        ? "bg-[#E7E4F6]/65 font-medium text-[#403A82]"
+                                                        : "text-[#312D63]/85 hover:bg-[#F8F7FB] hover:text-[#534C9F]"
+                                                  }`}
+                                                >
+                                                  {course.title}
+                                                </Link>
+                                              </React.Fragment>
+                                            );
+                                          })}
+                                        </div>
+                                      </div>
+                                    </motion.div>
+                                  )}
+                                </AnimatePresence>
                               </div>
                             );
                           })}
@@ -1094,44 +1170,79 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
                               >
                                 All Courses
                               </Link>
-                              {COURSE_DROPDOWN_ITEMS.map((course) =>
-                                course.available ? (
-                                  <Link
-                                    key={course.slug}
-                                    href={course.href}
-                                    onClick={() => setMobileOpen(false)}
-                                    className={`block rounded-lg px-3 py-2 text-[14px] leading-snug ${
-                                      isHomeTop
-                                        ? pathname === course.href
-                                          ? "bg-white/12 font-medium text-sky-300"
-                                          : "text-slate-200 hover:bg-white/[0.08]"
-                                        : pathname === course.href
-                                          ? "bg-[#E7E4F6] font-medium text-[#403A82]"
-                                          : "text-[#312D63]/85 hover:bg-[#E7E4F6]/50"
-                                    }`}
-                                  >
-                                    {course.title}
-                                  </Link>
-                                ) : (
-                                  <div
-                                    key={course.slug}
-                                    className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[13.5px] leading-snug ${
-                                      isHomeTop ? "text-slate-500" : "text-slate-400"
-                                    }`}
-                                  >
-                                    <span>{course.title}</span>
-                                    <span
-                                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                              {COURSE_DROPDOWN_GROUPS.map((group) => {
+                                const isExpanded = mobileCourseGroup === group.id;
+                                let lastSubGroup: string | undefined;
+                                return (
+                                  <div key={group.id} className="pt-1">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setMobileCourseGroup((prev) =>
+                                          prev === group.id ? null : group.id
+                                        )
+                                      }
+                                      className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-[13px] font-semibold ${
                                         isHomeTop
-                                          ? "bg-white/[0.07] text-slate-400"
-                                          : "bg-slate-100 text-slate-500"
+                                          ? isExpanded
+                                            ? "bg-white/10 text-sky-300"
+                                            : "text-slate-200 hover:bg-white/[0.08]"
+                                          : isExpanded
+                                            ? "bg-[#E7E4F6]/70 text-[#403A82]"
+                                            : "text-[#312D63] hover:bg-[#E7E4F6]/50"
                                       }`}
                                     >
-                                      Soon
-                                    </span>
+                                      <span>{group.label}</span>
+                                      <ChevronDown
+                                        className={`h-4 w-4 shrink-0 transition-transform ${
+                                          isExpanded ? "rotate-180" : ""
+                                        }`}
+                                      />
+                                    </button>
+                                    {isExpanded && (
+                                      <div className="mt-1 space-y-1 pl-2.5">
+                                        {group.items.map((course) => {
+                                          const showSubHeader =
+                                            course.subGroup &&
+                                            course.subGroup !== lastSubGroup;
+                                          if (course.subGroup)
+                                            lastSubGroup = course.subGroup;
+                                          return (
+                                            <React.Fragment key={course.slug}>
+                                              {showSubHeader && (
+                                                <div
+                                                  className={`px-3 pt-1 text-[10.5px] font-bold uppercase ${
+                                                    isHomeTop
+                                                      ? "text-slate-400"
+                                                      : "text-[#312D63]/60"
+                                                  }`}
+                                                >
+                                                  {course.subGroup}
+                                                </div>
+                                              )}
+                                              <Link
+                                                href={course.href}
+                                                onClick={() => setMobileOpen(false)}
+                                                className={`block rounded-lg px-3 py-2 text-[13px] leading-snug ${
+                                                  isHomeTop
+                                                    ? pathname === course.href
+                                                      ? "bg-white/12 font-medium text-sky-300"
+                                                      : "text-slate-200 hover:bg-white/[0.08]"
+                                                    : pathname === course.href
+                                                      ? "bg-[#E7E4F6] font-medium text-[#403A82]"
+                                                      : "text-[#312D63]/85 hover:bg-[#E7E4F6]/50"
+                                                }`}
+                                              >
+                                                {course.title}
+                                              </Link>
+                                            </React.Fragment>
+                                          );
+                                        })}
+                                      </div>
+                                    )}
                                   </div>
-                                )
-                              )}
+                                );
+                              })}
                             </div>
                           </motion.div>
                         )}

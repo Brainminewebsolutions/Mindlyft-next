@@ -10,6 +10,7 @@ import type {
   ProgramSyllabusModule,
   WhyMindLyftItem,
 } from "@/content/agenticAiCourseData";
+import { CDAC_COURSES_BY_SLUG } from "@/content/cdacCoursesData";
 
 export interface StudentReviewItem {
   initials: string;
@@ -81,6 +82,27 @@ export interface CourseProgramData {
   };
   careerRolesTitle?: string;
   careerRoles?: string[];
+  cdacSection?: {
+    badge?: string;
+    title: string;
+    subtitle?: string;
+    items: {
+      badge?: string;
+      title: string;
+      points: string[];
+    }[];
+  };
+  phasedCurriculum?: {
+    phaseTitle: string;
+    totalHours: string;
+    summary?: string;
+    modules: {
+      module: string;
+      hours: string;
+      coverage: string;
+      deliverable: string;
+    }[];
+  }[];
   studentReviews?: StudentReviewItem[];
   faqs: FaqItem[];
 }
@@ -3184,5 +3206,7 @@ PROGRAMS_BY_SLUG["cloud-computing-with-ai"] = {
   ...PROGRAMS_BY_SLUG["python-for-ai-intelligent-automation"],
   slug: "cloud-computing-with-ai",
 };
+
+Object.assign(PROGRAMS_BY_SLUG, CDAC_COURSES_BY_SLUG);
 
 
