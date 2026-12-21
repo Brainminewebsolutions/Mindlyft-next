@@ -1,6 +1,46 @@
+export interface StatLabelLine {
+  highlight?: string;
+  text: string;
+}
+
 export interface StatStripItem {
   value: string;
   label: string;
+  subValue?: StatLabelLine;
+  labelLines?: StatLabelLine[];
+}
+
+export const COURSE_HERO_BLOCK_1: StatStripItem = {
+  value: "11–12 Weeks",
+  label: "Approx. duration\nWeekdays, 5 days a week",
+  labelLines: [
+    { text: "Approx. duration" },
+    { text: "Weekdays, 5 days a week" },
+  ],
+};
+
+export const COURSE_HERO_BLOCK_3: StatStripItem = {
+  value: "2 to 4 Hrs Daily",
+  label: "Start: 2 hrs/day MindLyft AI\nAdvanced: 4 hrs/day C-DAC",
+  labelLines: [
+    { highlight: "Start:", text: "2 hrs/day MindLyft AI" },
+    { highlight: "Advanced:", text: "4 hrs/day C-DAC" },
+  ],
+};
+
+export const COURSE_HERO_BLOCK_4: StatStripItem = {
+  value: "₹80,000",
+  label: "Structured Program Fee",
+};
+
+/** Builds the 4 hero stat cards while preserving the course-specific Block 2 item. */
+export function buildCourseHeroStats(block2: StatStripItem): StatStripItem[] {
+  return [
+    COURSE_HERO_BLOCK_1,
+    block2,
+    COURSE_HERO_BLOCK_3,
+    COURSE_HERO_BLOCK_4,
+  ];
 }
 
 export interface MarketInsightItem {

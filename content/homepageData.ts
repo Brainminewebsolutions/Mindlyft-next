@@ -172,7 +172,7 @@ export const COURSES: CourseItem[] = [
     step: "04",
     title: "Cloud Computing with AI",
     description:
-      "150-hour Cloud & DevOps program with C-DAC AWS Core modules covering AWS, Azure, GCP, Docker, Kubernetes, Terraform, CI/CD, and GenAI on cloud.",
+      "150-hour Cloud & DevOps program with AWS Core modules covering AWS, Azure, GCP, Docker, Kubernetes, Terraform, CI/CD, and GenAI on cloud.",
     date: "Dates to Be Announced",
     time: "Hybrid",
     instructor: "",

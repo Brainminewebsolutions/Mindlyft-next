@@ -31,9 +31,7 @@ import {
   RefreshCw,
   ShieldCheck,
   TrendingUp,
-  User,
   Wifi,
-  X,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import FAQSection from "@/components/FAQSection";
@@ -46,11 +44,9 @@ import {
   IIT_ECOSYSTEM,
   IIT_FAQS,
   IIT_HERO,
-  IIT_INSTRUCTORS_SECTION,
   IIT_LEARNING_JOURNEY,
   IIT_OUTCOMES,
   IIT_PROGRAMMES_COMPARISON,
-  IitInstructor,
 } from "@/content/iitKanpurData";
 
 const COLLAB_ICONS = [Award, GraduationCap, BookOpenCheck];
@@ -111,8 +107,6 @@ export default function IitKanpurClient() {
   >("All");
   const [activeTrackIdx, setActiveTrackIdx] = useState(0);
   const [hoveredJourneyIdx, setHoveredJourneyIdx] = useState<number | null>(null);
-  const [selectedInstructor, setSelectedInstructor] =
-    useState<IitInstructor | null>(null);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const mouseX = useMotionValue(0);
@@ -125,15 +119,6 @@ export default function IitKanpurClient() {
     stiffness: 180,
     damping: 22,
   });
-
-  useEffect(() => {
-    if (!selectedInstructor) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedInstructor(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [selectedInstructor]);
 
   const handleStageMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = stageRef.current;
@@ -764,10 +749,6 @@ export default function IitKanpurClient() {
                                     <ModeIcon className="h-4 w-4 text-[#534C9F]" />
                                     {course.mode}
                                   </span>
-                                  <span className="inline-flex items-center gap-1.5">
-                                    <User className="h-4 w-4 text-[#534C9F]" />
-                                    {course.instructor}
-                                  </span>
                                 </div>
 
                                 <p className="mt-4 text-[14.5px] leading-[1.68] text-[#312D63]/85">
@@ -873,10 +854,6 @@ export default function IitKanpurClient() {
                                     <span className="inline-flex items-center gap-1">
                                       <ModeIcon className="h-3.5 w-3.5 text-[#534C9F]" />
                                       {course.mode}
-                                    </span>
-                                    <span className="inline-flex items-center gap-1">
-                                      <User className="h-3.5 w-3.5 text-[#534C9F]" />
-                                      {course.instructor}
                                     </span>
                                   </div>
 
@@ -1199,94 +1176,7 @@ export default function IitKanpurClient() {
             </div>
           </section>
 
-          {/* 6. Your Instructors — All 9 C3iHub Faculty Visible With Uncropped Portraits & Full Bios */}
-          <section
-            className="py-10 sm:py-14 text-white"
-            style={{
-              background:
-                "linear-gradient(160deg, #050816 0%, #171436 55%, #312D63 100%)",
-            }}
-          >
-            <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-[50px]">
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.5 }}
-                className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
-              >
-                <div className="max-w-[780px]">
-                  <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-1 text-[12px] font-bold uppercase tracking-[0.16em] text-sky-200">
-                    C3iHub · IIT Kanpur Faculty
-                  </span>
-                  <h2 className="mt-4 text-[30px] sm:text-[42px] font-extrabold text-white">
-                    {IIT_INSTRUCTORS_SECTION.heading}
-                  </h2>
-                  <p className="mt-3 text-[15px] sm:text-[16.5px] leading-[1.65] text-[#E7E4F6]/85">
-                    {IIT_INSTRUCTORS_SECTION.subtitle}
-                  </p>
-                </div>
-
-                <div className="shrink-0 rounded-full border border-sky-300/30 bg-sky-400/10 px-4 py-2 text-[13px] font-semibold text-sky-200">
-                  {IIT_INSTRUCTORS_SECTION.instructors.length} C3iHub Instructors
-                </div>
-              </motion.div>
-
-              <div className="mt-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {IIT_INSTRUCTORS_SECTION.instructors.map((inst, idx) => (
-                  <motion.article
-                    key={inst.name}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.12 }}
-                    transition={{ duration: 0.4, delay: (idx % 3) * 0.06 }}
-                    whileHover={{ y: -5 }}
-                    onClick={() => setSelectedInstructor(inst)}
-                    className="group flex flex-col overflow-hidden rounded-[26px] border border-white/15 bg-white/[0.06] backdrop-blur-md shadow-xl transition-all hover:border-sky-300/55 hover:bg-white/[0.1] cursor-pointer"
-                  >
-                    {/* Uncropped Portrait Frame */}
-                    <div className="relative h-[250px] w-full overflow-hidden bg-[#0A0F29] border-b border-white/10">
-                      <Image
-                        src={inst.image}
-                        alt=""
-                        fill
-                        aria-hidden="true"
-                        className="object-cover scale-110 opacity-30 blur-2xl"
-                      />
-                      <div className="relative z-10 h-full w-full p-3">
-                        <div className="relative h-full w-full">
-                          <Image
-                            src={inst.image}
-                            alt={inst.alt}
-                            fill
-                            className="object-contain object-center transition-transform duration-500 group-hover:scale-105"
-                          />
-                        </div>
-                      </div>
-                      <span className="absolute top-3.5 right-3.5 z-20 rounded-full border border-white/20 bg-[#0A0F29]/80 px-2.5 py-0.5 text-[11px] font-bold text-sky-200 backdrop-blur-md">
-                        0{idx + 1}
-                      </span>
-                    </div>
-
-                    {/* Full Visible Instructor Information */}
-                    <div className="flex flex-1 flex-col p-6">
-                      <span className="inline-flex w-fit rounded-full border border-sky-300/30 bg-sky-400/15 px-3 py-1 text-[11px] font-semibold text-sky-200">
-                        {inst.roleTag}
-                      </span>
-                      <h3 className="mt-3 text-[20px] font-extrabold text-white group-hover:text-sky-200 transition-colors">
-                        {inst.name}
-                      </h3>
-                      <p className="mt-2.5 flex-1 text-[13.5px] leading-[1.68] text-[#E7E4F6]/88">
-                        {inst.bio}
-                      </p>
-                    </div>
-                  </motion.article>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* 7. Counselling CTA + FAQ */}
+          {/* 6. Counselling CTA + FAQ */}
           <section className="bg-[#EFEBF9] py-10 sm:py-14">
             <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-[50px]">
               <motion.div
@@ -1325,73 +1215,6 @@ export default function IitKanpurClient() {
               />
             </div>
           </section>
-
-          {/* Instructor Profile Modal */}
-          <AnimatePresence>
-            {selectedInstructor && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setSelectedInstructor(null)}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="iit-instructor-title"
-                className="fixed inset-0 z-50 flex items-center justify-center bg-[#050816]/75 p-4 backdrop-blur-sm"
-              >
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: 12 }}
-                  onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-[660px] overflow-hidden rounded-[24px] border border-[#534C9F]/30 bg-white shadow-2xl"
-                >
-                  <button
-                    type="button"
-                    aria-label="Close instructor modal"
-                    onClick={() => setSelectedInstructor(null)}
-                    className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#F8F7FB] text-[#312D63] hover:bg-[#E7E4F6] cursor-pointer"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-12">
-                    <div className="sm:col-span-5 relative min-h-[280px] overflow-hidden bg-[#0A0F29] p-3">
-                      <Image
-                        src={selectedInstructor.image}
-                        alt=""
-                        fill
-                        aria-hidden="true"
-                        className="object-cover scale-110 opacity-30 blur-xl"
-                      />
-                      <div className="relative z-10 h-full min-h-[256px] w-full">
-                        <Image
-                          src={selectedInstructor.image}
-                          alt={selectedInstructor.alt}
-                          fill
-                          className="object-contain object-center"
-                        />
-                      </div>
-                    </div>
-                    <div className="sm:col-span-7 p-6 sm:p-7">
-                      <span className="inline-flex rounded-full bg-[#EFEBF9] px-3 py-1 text-[11.5px] font-semibold text-[#403A82]">
-                        {selectedInstructor.roleTag}
-                      </span>
-                      <h3
-                        id="iit-instructor-title"
-                        className="mt-3 text-[22px] font-extrabold text-[#312D63]"
-                      >
-                        {selectedInstructor.name}
-                      </h3>
-                      <p className="mt-3.5 text-[14.5px] leading-[1.68] text-[#312D63]/85">
-                        {selectedInstructor.bio}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
       )}
     </SiteLayout>

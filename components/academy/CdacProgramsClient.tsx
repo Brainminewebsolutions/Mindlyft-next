@@ -15,7 +15,6 @@ import {
   Layers,
   MapPin,
   ShieldCheck,
-  User,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import FAQSection from "@/components/FAQSection";
@@ -377,10 +376,6 @@ export default function CdacProgramsClient() {
                                 <span className="inline-flex items-center gap-1.5">
                                   <MapPin className="h-4 w-4 text-[#534C9F]" />
                                   {course.mode}
-                                </span>
-                                <span className="inline-flex items-center gap-1.5">
-                                  <User className="h-4 w-4 text-[#534C9F]" />
-                                  {course.instructor}
                                 </span>
                               </div>
 

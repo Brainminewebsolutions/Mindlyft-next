@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Award, CheckCircle2, Clock, Globe, Mail, Monitor, Phone, ShieldCheck, Star, User } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2, Clock, Globe, Mail, Monitor, Phone, ShieldCheck, Star } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
 import HeroBulletList from "@/components/HeroBulletList";
 import { IIT_STUDENT_REVIEWS } from "@/content/programsData";
@@ -17,7 +17,6 @@ const CYBER_PROGRAMS = [
     duration: "75 h (60h Recorded + 15h Live)",
     language: "English",
     mode: "Online",
-    instructor: "Dr. Pallavi Bangare",
     href: "/courses/ai-in-cybersecurity-non-technical-track-all-backgrounds",
     description:
       "75-hour online Cybersecurity Skilling Program for students and professionals from all backgrounds. Zero coding required, covering cyber hygiene, phishing, UPI/financial fraud, identity theft, and ransomware.",
@@ -29,7 +28,6 @@ const CYBER_PROGRAMS = [
     duration: "75 h (60h Recorded + 15h Live)",
     language: "English",
     mode: "Online",
-    instructor: "Dr. Pallavi Bangare",
     href: "/courses/ai-in-cybersecurity-technical-track-tech-background",
     description:
       "75-hour online technical cybersecurity program covering CIA Triad, cyber threat landscape, encryption, network & device security, OWASP application security, and OS hardening with live labs.",
@@ -41,7 +39,6 @@ const CYBER_PROGRAMS = [
     duration: "60 h",
     language: "English",
     mode: "Hybrid",
-    instructor: "Ajinkya Panday",
     href: "/courses/level-2-advanced",
     description:
       "Build industry-ready skills in AI Security & Governance, OSINT & Dark Web, Cloud Security, Threat Intelligence, Digital Forensics, and Security Operations.",
@@ -57,7 +54,6 @@ const CYBER_PROGRAMS = [
     duration: "40 h",
     language: "English",
     mode: "Hybrid",
-    instructor: "Kuche Ganesh",
     href: "/courses/level-1-beginner-and-intermediate",
     description:
       "40-hour hybrid learning program covering IT & OS Hardening, Networking, Governance, Web & API VAPT, and Cloud Computing & Security.",
@@ -73,7 +69,6 @@ const CYBER_PROGRAMS = [
     duration: "100 h",
     language: "English",
     mode: "Hybrid",
-    instructor: "Aman Raj",
     href: "/courses/ai-powered-cybersecurity-professional-certification",
     description:
       "Complete 100-hour Hybrid Portfolio combining Level 1 & Level 2 across 9 modules including AI Security, OSINT, VAPT, Cloud Security, Incident Response, and Digital Forensics (saves ₹4,700).",
@@ -91,45 +86,6 @@ const FEE_COMPARISON_ROWS = [
   { program: "Complete Combo (Level 1 + Level 2)", duration: "100 Hours", mode: "Hybrid", fee: "₹1,20,300/-", focus: "Full Mastery across all 9 Modules (Save ₹4,700)" },
   { program: "Technical Track Capsule Course", duration: "75 Hours", mode: "Online", fee: "₹4,499/-", focus: "60h Recorded + 15h Live Daily Labs (6 Modules)" },
   { program: "Non-Technical Track Capsule Course", duration: "75 Hours", mode: "Online", fee: "₹4,499/-", focus: "60h Recorded + 15h Live Sessions (8 Modules)" },
-];
-
-const CYBER_INSTRUCTORS = [
-  {
-    name: "Ajinkya Panday",
-    bio: "Cybersecurity professional specializing in OT and ICS/SCADA security, with strong experience securing critical infrastructure, leading major OT security initiatives, and implementing ISO 27001 frameworks.",
-  },
-  {
-    name: "Aman Raj",
-    bio: "Cyber Security Instructor and Cloud Security Specialist who has trained professionals from the Indian Army, CID, Cyber Police, NIC, NHAI, the Ministry of Power, Bhilai Steel Plant (SAIL), and public sector organizations.",
-  },
-  {
-    name: "Amrish Khari",
-    bio: "Cyber Security Instructor at C3iHub, IIT Kanpur, with nearly 10 years of experience in Cybersecurity, Ethical Hacking, VAPT, Network Security, and Incident Response.",
-  },
-  {
-    name: "Deexitha Valurowtu",
-    bio: "Forensic Analyst at C3iHub, IIT Kanpur, specializing in Digital Forensics, Incident Response, Log Analysis, and Cyber Security Investigations. Qualified in FACTS.",
-  },
-  {
-    name: "Kuche Ganesh",
-    bio: "Cybersecurity Professional, Researcher, and Trainer holding an M.Sc in Cybersecurity and currently pursuing a Ph.D. in Cybersecurity, advancing research in cyber defense.",
-  },
-  {
-    name: "Ivan Das",
-    bio: "Cybersecurity Instructor at C3iHub, IIT Kanpur, with over 10 years of experience and Certified EC-Council Instructor (CEI) credentials specializing in Ethical Hacking and VAPT.",
-  },
-  {
-    name: "Kuldeep Sonar",
-    bio: "Senior Program Manager with 15+ years of expertise in AI Security, Cyber Security, Application Security, Supply Chain Security, ISMS, Dark Web Analysis, ZTNA, and DevSecOps.",
-  },
-  {
-    name: "Dr. Satya Prakash",
-    bio: "Senior Program Manager (Cyber Security) at C3iHub, IIT Kanpur, with prior academic appointments at NLIU Bhopal, NFSU Bhopal, and ECC Prayagraj.",
-  },
-  {
-    name: "Shweta Verma",
-    bio: "Senior Lead Cybersecurity Expert at C3iHub, IIT Kanpur with 15+ years of experience in Network Administration, Enterprise Firewalls, Ethical Hacking, Digital Forensics, and cybercrime investigation.",
-  },
 ];
 
 export default function CyberSecurityCategoryClient() {
@@ -285,11 +241,6 @@ export default function CyberSecurityCategoryClient() {
                           <Monitor className="h-4 w-4 text-[#007CFF]" />
                           {prog.mode}
                         </span>
-                      </div>
-
-                      <div className="mt-3 flex items-center gap-2 text-[14px] font-medium text-[#003385]">
-                        <User className="h-4 w-4 shrink-0" />
-                        <span>{prog.instructor}</span>
                       </div>
 
                       <div className="mt-4 flex flex-wrap gap-2">
@@ -489,46 +440,6 @@ export default function CyberSecurityCategoryClient() {
                         <p className="text-[12.5px] text-[#64748B]">{review.role}</p>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* Meet Your Instructors */}
-          <section
-            className="py-14 sm:py-18"
-            style={{
-              background:
-                "linear-gradient(180deg, #ECE8FF 0%, #F4F1FF 65%, #FFFFFF 100%)",
-            }}
-          >
-            <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-              <div className="text-center">
-                <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#6D60E0]">
-                  Faculty &amp; C3iHub Mentors
-                </p>
-                <h2 className="mt-2 text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#003385]">
-                  Meet Your Instructors
-                </h2>
-                <p className="mt-2 text-[15.5px] sm:text-[16px] text-[#1E293B]">
-                  Learn from industry experts with real-world cybersecurity
-                  experience.
-                </p>
-              </div>
-
-              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {CYBER_INSTRUCTORS.map((inst) => (
-                  <div
-                    key={inst.name}
-                    className="rounded-[18px] border border-[#E5E9F6] bg-white p-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)]"
-                  >
-                    <h3 className="text-[18.5px] font-bold text-[#003385]">
-                      {inst.name}
-                    </h3>
-                    <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#334155]">
-                      {inst.bio}
-                    </p>
                   </div>
                 ))}
               </div>

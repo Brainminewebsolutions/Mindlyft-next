@@ -26,7 +26,6 @@ import FAQSection from "@/components/FAQSection";
 import PartnerLogos from "@/components/PartnerLogos";
 import HeroBulletList from "@/components/HeroBulletList";
 import WorkshopNetworkCanvas from "@/components/workshops/WorkshopNetworkCanvas";
-import { MENTORS } from "@/content/homepageData";
 import styles from "@/components/workshops/Workshops.module.css";
 import {
   WORKSHOP_FAQS,
@@ -239,13 +238,6 @@ export default function WorkshopDetailClient({
   const relatedWorkshops = workshop.relatedSlugs
     .map((slug) => WORKSHOPS_LIST.find((w) => w.slug === slug))
     .filter((w): w is NonNullable<typeof w> => Boolean(w));
-  const instructorPhoto = MENTORS.find(
-    (mentor) =>
-      mentor.name.replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "").toLowerCase() ===
-      workshop.instructor
-        .replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "")
-        .toLowerCase()
-  )?.image;
 
   return (
     <SiteLayout>
@@ -439,8 +431,8 @@ export default function WorkshopDetailClient({
                   label: "Hours, hands-on",
                 },
                 {
-                  val: <AnimatedStatNumber target={15} />,
-                  label: "Expert instructors",
+                  val: workshop.fee,
+                  label: "No fee, no obligation",
                 },
                 { val: "Pune", label: "Akurdi campus" },
               ].map((stat) => (
@@ -777,53 +769,6 @@ export default function WorkshopDetailClient({
             </div>
           </section>
 
-          {/* Your Instructor */}
-          <section className="py-14 sm:py-16">
-            <div className="mx-auto max-w-[1180px] px-6">
-              <p className="mb-4 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-[#534C9F]">
-                Your instructor
-              </p>
-              <div className="grid grid-cols-1 items-center gap-8 rounded-[34px] bg-[#E7E4F6] p-8 sm:p-11 md:grid-cols-[auto_1fr]">
-                <div className="relative h-[140px] w-[140px] shrink-0 overflow-hidden rounded-full border-4 border-white shadow-lg sm:h-[170px] sm:w-[170px]">
-                  {instructorPhoto ? (
-                    <Image
-                      src={instructorPhoto}
-                      alt={workshop.instructor}
-                      fill
-                      className="object-cover object-top"
-                    />
-                  ) : (
-                    <span
-                      className={`grid h-full w-full place-items-center text-[46px] font-extrabold text-[#312D63] sm:text-[54px] ${styles.avatarRing}`}
-                    >
-                      {workshop.instructorInitials}
-                    </span>
-                  )}
-                </div>
-                <div>
-                  <h3 className="mb-3 text-[28px] font-extrabold leading-tight sm:text-[42px]">
-                    {workshop.instructor}
-                  </h3>
-                  <p className="mb-6 max-w-[34em] text-[#403A82]">
-                    {workshop.instructorBio}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      actions.openCounselling(
-                        "Smart AI Systems using LLM + RAG Workshop"
-                      )
-                    }
-                    className="cta-gradient inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-bold transition-all duration-200 hover:-translate-y-0.5"
-                  >
-                    Ask About Next Session
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-
           {/* More Free Workshops (With Cover Images) */}
           <section className="bg-[#E7E4F6] py-14 sm:py-16">
             <div className="mx-auto max-w-[1180px] px-6">
@@ -866,7 +811,7 @@ export default function WorkshopDetailClient({
                         {w.title}
                       </h3>
                       <p className="flex-1 text-[14.5px] text-[#403A82]">
-                        {w.description} {w.instructor}.
+                        {w.description}
                       </p>
                       <span className="mt-4 inline-flex items-center gap-1 font-extrabold text-[#534C9F] transition-transform duration-200 group-hover:translate-x-1.5">
                         View Details <ArrowRight className="h-4 w-4" />

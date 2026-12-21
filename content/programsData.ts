@@ -283,17 +283,17 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     metaTitle:
       "Agentic AI, LLM & Generative AI Systems Program | MindLyft AI Akurdi, Pune",
     metaDescription:
-      "Learn Python, Machine Learning, Deep Learning, NLP, Generative AI, LLMs, RAG, and Agentic AI in 120 teaching hours over five months. Course fee ₹90,000 + GST (Limited Offer).",
+      "Learn Python, Machine Learning, Deep Learning, NLP, Generative AI, LLMs, RAG, and Agentic AI in 120 teaching hours over five months. Course fee ₹90,000 + GST.",
     description:
       "Build practical AI skills from Python and Machine Learning through Deep Learning, NLP, Generative AI, LLMs, RAG, AI agents, and deployment. This program covers 120 teaching hours over five months.",
     pills: [
       "120 teaching hours",
       "5 months",
-      "16 January 2027",
-      "₹90,000 + GST (Limited Offer)",
+      "21 December 2026 & 16 January 2027",
+      "₹90,000 + GST",
     ],
     instructorBadge: "Taught by Dr. Pallavi Bangare",
-    heroBadge: "Upcoming batch · 16 January 2027",
+    heroBadge: "Upcoming batches · 21 December 2026 & 16 January 2027",
     hidePartnerLogos: true,
     primaryCtaLabel: "Enquire About This Batch",
     secondaryCtaLabel: "Talk to our team",
@@ -301,14 +301,21 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
     stats: [
       { value: "120 hours", label: "Teaching hours" },
       { value: "5 months", label: "Program duration" },
-      { value: "16 January 2027", label: "Batch schedule" },
-      { value: "₹90,000 + GST", label: "Limited Offer" },
+      {
+        value: "21 December 2026",
+        subValue: {
+          highlight: "Next upcoming batch:",
+          text: "16 January 2027",
+        },
+        label: "Batch schedule",
+      },
+      { value: "₹90,000 + GST", label: "Programme fee" },
     ],
     brochure: {
       upcomingBatch: {
-        startDate: "16 January 2027",
-        days: "Dates to Be Announced",
-        time: "Dates to Be Announced",
+        startDate: "21 December 2026 & 16 January 2027",
+        days: "Monday, Tuesday, Wednesday",
+        time: "11:00 AM – 1:00 PM",
         duration: "120 teaching hours over 5 months",
         trainer: "Dr. Pallavi Bangare",
       },
@@ -769,16 +776,15 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       },
     ],
     feeAmount: "₹90,000",
-    feeBadge: "Limited Offer",
     feeNote:
-      "The course fee is ₹90,000 + GST (Limited Offer) for 120 teaching hours delivered over 5 months.",
+      "The course fee is ₹90,000 + GST for 120 teaching hours delivered over 5 months.",
     feeDetails: [
-      { label: "Start Date", value: "16 January 2027" },
-      { label: "Days", value: "Dates to Be Announced" },
-      { label: "Time", value: "Dates to Be Announced" },
+      { label: "Start Date", value: "21 December 2026 & 16 January 2027" },
+      { label: "Days", value: "Monday, Tuesday, Wednesday" },
+      { label: "Time", value: "11:00 AM – 1:00 PM" },
       { label: "Duration", value: "120 teaching hours over 5 months" },
       { label: "Instructor", value: "Dr. Pallavi Bangare" },
-      { label: "Fees", value: "₹90,000 + GST (Limited Offer)" },
+      { label: "Fees", value: "₹90,000 + GST" },
     ],
     instructor: {
       ...DR_PALLAVI_INSTRUCTOR("Trainer for the upcoming batch"),
@@ -796,12 +802,11 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       {
         question: "When is the upcoming batch and what is its schedule?",
         answer:
-          "Upcoming batch dates and timings are Dates to Be Announced. Enquire now to receive schedule updates.",
+          "Upcoming batches start on 21 December 2026 & 16 January 2027, running Monday, Tuesday, and Wednesday from 11:00 AM – 1:00 PM.",
       },
       {
         question: "What is the course fee?",
-        answer:
-          "The course fee is ₹90,000 + GST (Limited Offer).",
+        answer: "The course fee is ₹90,000 + GST.",
       },
       {
         question: "What placement support is included?",
@@ -1702,29 +1707,30 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
   "python-for-ai-intelligent-automation": {
     slug: "python-for-ai-intelligent-automation",
     title: "Cloud Computing with AI",
-    eyebrow: "MINDLYFT AI × C-DAC  /  CLOUD COMPUTING & DEVOPS",
-    metaTitle: "Cloud Computing with AI | MindLyft AI × C-DAC",
+    eyebrow: "COURSES  /  CLOUD COMPUTING & DEVOPS",
+    metaTitle: "Cloud Computing with AI | MindLyft AI",
     metaDescription:
-      "150-hour Cloud Computing & DevOps program (54 theory + 96 lab hours, 64% hands-on) covering AWS, Azure, GCP, Docker, Kubernetes, Terraform, CI/CD, and GenAI for Cloud & DevOps. Includes AWS Core modules delivered with C-DAC.",
+      "150-hour Cloud Computing & DevOps program (54 theory + 96 lab hours, 64% hands-on) covering AWS, Azure, GCP, Docker, Kubernetes, Terraform, CI/CD, and GenAI for Cloud & DevOps.",
     description:
-      "Cloud and DevOps in one 150-hour course: 82 hours of cloud, 58 hours of DevOps and a 10-hour capstone, with 64% (96 hours) hands-on lab work. AWS is the primary cloud alongside Azure & GCP, built around a real 3-tier BookShelf app hosted on EC2, containerised with Docker, and deployed on EKS. The AWS Core phase (Modules 4–7, 48 hours) is delivered with C-DAC.",
-    certificateBadge: "Assessment + Distinction Certificate · AWS Core Modules with C-DAC",
+      "Cloud and DevOps in one 150-hour course: 82 hours of cloud, 58 hours of DevOps and a 10-hour capstone, with 64% (96 hours) hands-on lab work. AWS is the primary cloud alongside Azure & GCP, built around a real 3-tier BookShelf app hosted on EC2, containerised with Docker, and deployed on EKS.",
+    certificateBadge: "Assessment + Distinction Certificate",
+    hidePartnerLogos: true,
     pills: [
       "150 hours (54 theory + 96 lab)",
       "64% Hands-On",
       "AWS · Azure · GCP",
       "Docker · Kubernetes · Terraform",
-      "₹80,000 + GST (Limited Offer)",
+      "₹80,000 + GST",
     ],
     primaryCtaLabel: "Enrol Now",
     secondaryCtaLabel: "Book a free counselling call",
     heroNote:
-      "Includes AWS Core phase (Modules 4–7, 48 hours) delivered with C-DAC and AWS Cloud Practitioner mock exam checkpoint.",
+      "Includes AWS Core phase (Modules 4–7, 48 hours) and AWS Cloud Practitioner mock exam checkpoint.",
     stats: [
       { value: "150 hours", label: "54 theory + 96 lab" },
       { value: "15 modules", label: "Cloud, DevOps & GenAI" },
       { value: "64% lab", label: "Hands-on practice" },
-      { value: "₹80,000 + GST", label: "Limited Offer" },
+      { value: "₹80,000 + GST", label: "Programme fee" },
     ],
     brochure: {
       upcomingBatch: {
@@ -1741,7 +1747,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       },
       highlights: [
         "150 Hours total: 82h Cloud + 58h DevOps + 10h Capstone",
-        "AWS Core phase (Modules 4–7, 48 hours) delivered with C-DAC",
+        "AWS Core phase (Modules 4–7, 48 hours)",
         "Multi-cloud: AWS (30+ services), Azure & GCP essentials",
         "CI/CD with Jenkins & GitHub Actions, Docker, Kubernetes & EKS",
         "Infrastructure as Code with Terraform & Ansible + GenAI for Cloud (Amazon Bedrock)",
@@ -1801,7 +1807,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       "Be ready for AWS Cloud Practitioner; ready for AWS Solutions Architect Associate with 2–3 weeks self-study",
     ],
     syllabusSubtitle:
-      "15 structured modules + Capstone across 150 hours (AWS Core Modules 4–7 delivered with C-DAC).",
+      "15 structured modules + Capstone across 150 hours.",
     syllabusModules: [
       {
         id: "cloud-1",
@@ -1820,7 +1826,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
         id: "cloud-2",
         number: "02",
         title: "P2 · M4–M5: AWS IAM, Compute, Storage & VPC Networking",
-        lessonsLabel: "28 hours · C-DAC",
+        lessonsLabel: "28 hours · MindLyft AI",
         description:
           "IAM users/roles/policies, EC2, EBS, EFS, S3, ALB/NLB, Auto Scaling (18h) and VPC, subnets, IGW, NAT, peering, Transit Gateway, Route 53 & CloudFront (10h).",
         units: [
@@ -1832,7 +1838,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
         id: "cloud-3",
         number: "03",
         title: "P2 · M6–M7: AWS Databases, Serverless, Security & Well-Architected",
-        lessonsLabel: "20 hours · C-DAC",
+        lessonsLabel: "20 hours · MindLyft AI",
         description:
           "RDS Multi-AZ, Aurora, DynamoDB, ElastiCache, Lambda, API Gateway, SQS/SNS/EventBridge (12h) plus KMS, WAF, GuardDuty, CloudWatch, Cost Explorer & Cloud Practitioner mock exam (8h).",
         units: [
@@ -1899,15 +1905,14 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       "Site Reliability Associate",
     ],
     feeAmount: "₹80,000",
-    feeBadge: "Limited Offer",
     feeNote:
-      "150 hours (54 theory + 96 lab) across 15 modules, including AWS Core phase (Modules 4–7, 48 hours) delivered with C-DAC. Limited Offer fee: ₹80,000 + GST.",
+      "150 hours (54 theory + 96 lab) across 15 modules, including AWS Core phase (Modules 4–7, 48 hours). Course fee: ₹80,000 + GST.",
     feeDetails: [
       { label: "Duration", value: "150 hours (54 theory + 96 lab)" },
       { label: "Mode", value: "Instructor-led (64% hands-on)" },
       { label: "Schedule Options", value: "Weekday (15w) · Fast-Track (7.5w) · Weekend (25w)" },
-      { label: "C-DAC Collaboration", value: "AWS Core Modules 4–7 (48 hours)" },
-      { label: "Fees", value: "₹80,000 + GST (Limited Offer)" },
+      { label: "AWS Core Phase", value: "Modules 4–7 (48 hours)" },
+      { label: "Fees", value: "₹80,000 + GST" },
       { label: "Prerequisites", value: "Basic computer & OS knowledge; 8–16 GB RAM laptop" },
     ],
     whyMindLyft: WHY_MINDLYFT_ONLINE,
@@ -1919,9 +1924,9 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
           "No. Basic computer and OS knowledge is enough. Linux and networking are taught from zero.",
       },
       {
-        question: "How is C-DAC involved in Cloud Computing with AI?",
+        question: "What does the AWS Core phase cover?",
         answer:
-          "The AWS Core phase (Modules 4–7, 48 hours covering IAM, Compute, Storage, VPC Networking, Databases, Serverless, and Security) is delivered in collaboration with C-DAC, alongside an AWS Cloud Practitioner mock exam.",
+          "The AWS Core phase (Modules 4–7, 48 hours covering IAM, Compute, Storage, VPC Networking, Databases, Serverless, and Security) includes hands-on labs alongside an AWS Cloud Practitioner mock exam.",
       },
       {
         question: "What capstone projects are included?",
@@ -2005,7 +2010,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       { value: "120–130h", label: "4–5 months duration" },
       { value: "8 modules", label: "Core analytics toolkit" },
       { value: "2 hrs/day", label: "Weekday batch (30–40 size)" },
-      { value: "₹80,000 + GST", label: "Limited Offer" },
+      { value: "₹80,000 + GST", label: "Programme fee" },
     ],
     brochure: {
       upcomingBatch: {
@@ -2162,15 +2167,14 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       "Analytics Engineer (with C-DAC Track)",
     ],
     feeAmount: "₹80,000",
-    feeBadge: "Limited Offer",
     feeNote:
-      "120–130 hours (4–5 months) instructor-led training with guided practicals, 5 portfolio projects, and optional 40-hour C-DAC Advanced Data Analytics specialisation. Limited Offer fee: ₹80,000 + GST.",
+      "120–130 hours (4–5 months) instructor-led training with guided practicals, 5 portfolio projects, and optional 40-hour C-DAC Advanced Data Analytics specialisation. Course fee: ₹80,000 + GST.",
     feeDetails: [
       { label: "Duration", value: "120–130 hours (4–5 months)" },
       { label: "Batch Schedule", value: "Weekdays, 2 hours/day (Batch size 30–40)" },
       { label: "Mode", value: "Instructor-led, guided practicals & projects" },
       { label: "Instructor", value: "Mr. Dipak Ghule & MindLyft AI Faculty" },
-      { label: "Fees", value: "₹80,000 + GST (Limited Offer)" },
+      { label: "Fees", value: "₹80,000 + GST" },
     ],
     whyMindLyft: WHY_MINDLYFT_IN_PERSON("120–130 hours"),
     instructor: MR_DIPAK_INSTRUCTOR("120–130 Hours Data Analytics Program"),
@@ -2328,7 +2332,7 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       { value: "8 modules", label: "Python to Agentic AI" },
       { value: "Full ML", label: "Supervised & Unsupervised" },
       { value: "DL & NLP", label: "CNNs, Word2Vec, GloVe" },
-      { value: "₹90,000 + GST", label: "Limited Offer" },
+      { value: "₹90,000 + GST", label: "Programme fee" },
     ],
     brochure: {
       upcomingBatch: {
@@ -2486,14 +2490,13 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
       "Deep Learning Associate",
     ],
     feeAmount: "₹90,000",
-    feeBadge: "Limited Offer",
     feeNote:
-      "8 comprehensive modules from Python & SQL to Classical ML, Deep Learning (CNNs/NLP), and deployed Agentic AI solutions. Limited Offer fee: ₹90,000 + GST.",
+      "8 comprehensive modules from Python & SQL to Classical ML, Deep Learning (CNNs/NLP), and deployed Agentic AI solutions. Course fee: ₹90,000 + GST.",
     feeDetails: [
       { label: "Curriculum", value: "8 modules (Python, SQL, ML, DL, Agentic AI)" },
       { label: "Final Project", value: "Build & deploy your own AI-powered solution" },
       { label: "Lead Instructor", value: "Dr. Pallavi Bangare & Data Science Faculty" },
-      { label: "Fees", value: "₹90,000 + GST (Limited Offer)" },
+      { label: "Fees", value: "₹90,000 + GST" },
     ],
     whyMindLyft: WHY_MINDLYFT_IN_PERSON("Data Science with AI"),
     instructor: DR_PALLAVI_INSTRUCTOR("Data Science with AI Program"),

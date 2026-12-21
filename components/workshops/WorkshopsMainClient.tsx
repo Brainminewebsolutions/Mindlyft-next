@@ -17,7 +17,6 @@ import {
   MapPin,
   Search,
   Sparkles,
-  User,
   Wifi,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
@@ -79,14 +78,6 @@ function AnimatedCounter({ target }: { target: number }) {
 
   return <span ref={ref}>{value}</span>;
 }
-
-const FACULTY_PHOTOS: Record<string, string> = {
-  "Dr. Pallavi Bangare": "/images/Pallavi Bangare.jpeg",
-  "Mr. Dipak Ghule": "/images/Dipak Ghule.jpeg",
-  "Dipak Ghule": "/images/Dipak Ghule.jpeg",
-  "Mahesh Panhale": "/images/Mahesh Panhale.jpeg",
-  "Vishal Dahibhate": "/images/Vishal Dahibhate.jpeg",
-};
 
 export default function WorkshopsMainClient() {
   const [filter, setFilter] = useState<"All" | WorkshopMode>("All");
@@ -156,31 +147,10 @@ export default function WorkshopsMainClient() {
       const modeMatch = filter === "All" || w.mode === filter;
       const queryMatch =
         !q ||
-        `${w.title} ${w.instructor} ${w.category}`.toLowerCase().includes(q);
+        `${w.title} ${w.category}`.toLowerCase().includes(q);
       return modeMatch && queryMatch;
     });
   }, [filter, searchQuery]);
-
-  const facultyList = useMemo(() => {
-    const map = new Map<
-      string,
-      { name: string; initials: string; count: number; photo?: string }
-    >();
-    for (const w of WORKSHOPS_LIST) {
-      const existing = map.get(w.instructor);
-      if (existing) {
-        existing.count += 1;
-      } else {
-        map.set(w.instructor, {
-          name: w.instructor,
-          initials: w.instructorInitials,
-          count: 1,
-          photo: FACULTY_PHOTOS[w.instructor],
-        });
-      }
-    }
-    return Array.from(map.values());
-  }, []);
 
   const marqueeRow1 = [...WORKSHOP_MAIN_MARQUEE, ...WORKSHOP_MAIN_MARQUEE];
   const marqueeRow2 = [
@@ -782,7 +752,7 @@ export default function WorkshopsMainClient() {
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search topic or instructor"
+                    placeholder="Search workshops"
                     aria-label="Search workshops"
                     className="w-full rounded-full border-2 border-[#E7E4F6]/45 bg-[#E7E4F6]/10 py-2.5 pl-11 pr-5 text-[15px] text-white placeholder:text-[#E7E4F6]/65 focus:border-[#E7E4F6] focus:bg-[#E7E4F6]/20 focus:outline-none"
                   />
@@ -856,17 +826,7 @@ export default function WorkshopsMainClient() {
                               </span>
                             </div>
 
-                            <div className="mt-3 flex items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-2 font-semibold text-[#312D63]">
-                                <span className="grid h-8 w-8 place-items-center rounded-full bg-[#534C9F] text-[12px] font-extrabold text-white transition-transform duration-500 group-hover:rotate-[360deg]">
-                                  {w.instructorInitials}
-                                </span>
-                                <span className="inline-flex items-center gap-1">
-                                  <User className="h-3.5 w-3.5 text-[#534C9F]" />
-                                  {w.instructor}
-                                </span>
-                              </span>
-
+                            <div className="mt-3 flex items-center justify-end">
                               <span className="inline-flex items-center gap-1 font-extrabold text-[#534C9F] transition-transform duration-200 group-hover:translate-x-1.5">
                                 {w.hasDetailPage ? "View Details" : "Request Next"}
                                 <ArrowRight className="h-4 w-4" />
@@ -923,61 +883,6 @@ export default function WorkshopsMainClient() {
                     );
                   })
                 )}
-              </div>
-            </div>
-          </section>
-
-          {/* Meet The Faculty */}
-          <section className="py-14 sm:py-16">
-            <div className="mx-auto max-w-[1180px] px-6">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5 }}
-              >
-                <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#534C9F]">
-                  Faculty
-                </p>
-                <h2 className="mb-3 text-[28px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#312D63] sm:text-[40px]">
-                  Meet The Faculty
-                </h2>
-                <p className="mb-9 max-w-[40em] text-[#403A82]">
-                  The same people who teach our full programmes run these
-                  sessions.
-                </p>
-              </motion.div>
-
-              <div className="flex flex-wrap gap-3.5">
-                {facultyList.map((f) => (
-                  <div
-                    key={f.name}
-                    className="group flex items-center gap-3 rounded-full border border-[#E7E4F6] bg-white py-2 pl-2 pr-6 transition-all duration-300 hover:-translate-y-1.5 hover:bg-[#534C9F] hover:text-[#F8F7FB] hover:shadow-lg"
-                  >
-                    {f.photo ? (
-                      <div className="relative h-11 w-11 overflow-hidden rounded-full border-2 border-[#E7E4F6]">
-                        <Image
-                          src={f.photo}
-                          alt={f.name}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                    ) : (
-                      <span className="grid h-11 w-11 place-items-center rounded-full bg-[#534C9F] text-[14px] font-extrabold text-white transition-colors group-hover:bg-[#E7E4F6] group-hover:text-[#312D63]">
-                        {f.initials}
-                      </span>
-                    )}
-                    <div>
-                      <strong className="block text-[15.5px] font-extrabold leading-tight">
-                        {f.name}
-                      </strong>
-                      <small className="block text-[13px] opacity-75">
-                        {f.count} {f.count > 1 ? "workshops" : "workshop"}
-                      </small>
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
           </section>

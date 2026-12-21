@@ -12,7 +12,6 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import PartnerLogos from "@/components/PartnerLogos";
 import HeroBulletList from "@/components/HeroBulletList";
 import CourseHeroBackdrop from "@/components/course/CourseHeroBackdrop";
-import { MENTORS } from "@/content/homepageData";
 import type { CourseProgramData } from "@/content/programsData";
 import styles from "@/components/course/MotionCourse.module.css";
 import { useRouter } from "next/navigation";
@@ -252,14 +251,6 @@ function getCourseVisualTheme(program: CourseProgramData): {
   };
 }
 
-function getInitials(name: string): string {
-  const parts = name.replace(/Dr\.|Mr\.|Ms\./gi, "").trim().split(/\s+/);
-  return parts
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase() || "")
-    .join("");
-}
-
 function parseNumericStat(val: string): {
   num: number | null;
   pre: string;
@@ -327,7 +318,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
     program.careerRoles && program.careerRoles.length > 0
   );
   const hasWhy = Boolean(program.whyMindLyft && program.whyMindLyft.length > 0);
-  const hasInstructor = Boolean(program.instructor);
   const hasFaqs = Boolean(program.faqs && program.faqs.length > 0);
 
   const navTabs = useMemo(
@@ -338,7 +328,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
       ...(hasSyllabus ? [{ id: "syllabus", label: "Syllabus" }] : []),
       ...(hasTools ? [{ id: "tools", label: "Tools" }] : []),
       ...(brochure ? [{ id: "methodology", label: "Methodology" }] : []),
-      ...(hasInstructor ? [{ id: "instructor", label: "Instructor" }] : []),
       ...(brochure ? [{ id: "placement", label: "Placement" }] : []),
       ...(hasWhy ? [{ id: "why", label: "Why Us" }] : []),
       { id: "fees", label: "Fees" },
@@ -352,7 +341,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
       hasSyllabus,
       hasTools,
       hasWhy,
-      hasInstructor,
       hasFaqs,
     ]
   );
@@ -752,17 +740,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
         : visibleProgramStats.length === 2
           ? "lg:grid-cols-2"
           : "lg:grid-cols-1";
-  const instructorPhoto = program.instructor
-    ? MENTORS.find(
-        (mentor) =>
-          mentor.name.replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "").toLowerCase() ===
-          program.instructor!.name
-            .replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "")
-            .replace(/,?\s*phd$/i, "")
-            .trim()
-            .toLowerCase()
-      )?.image
-    : undefined;
 
   const toolsRow1 = techItems.slice(0, Math.ceil(techItems.length / 2));
   const toolsRow2 = techItems.slice(Math.ceil(techItems.length / 2));
@@ -948,30 +925,57 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                       key={st.value + st.label}
                       className="flex min-w-0 flex-col justify-between rounded-[20px] border border-white/15 bg-white/[0.06] p-4 sm:p-6 backdrop-blur-md transition-transform duration-300 hover:-translate-y-1 hover:border-white/25"
                     >
-                      <div className="flex w-full min-w-0 flex-wrap items-baseline gap-x-1.5">
-                        {parsed.num !== null ? (
-                          <b
-                            className="min-w-0 max-w-full whitespace-normal break-words text-[clamp(1rem,5vw,1.75rem)] font-extrabold leading-tight text-white sm:text-[32px]"
-                            data-n={parsed.num}
-                            data-pre={parsed.pre}
-                            data-suf={parsed.suf}
-                          >
-                            {baseValue}
-                          </b>
-                        ) : (
-                          <b className="min-w-0 max-w-full whitespace-normal break-words text-[clamp(1rem,5vw,1.75rem)] font-extrabold leading-tight text-white sm:text-[32px]">
-                            {baseValue}
-                          </b>
-                        )}
-                        {hasGst && (
-                          <span className="shrink-0 text-[13px] font-semibold text-slate-300 sm:text-[14px]">
-                            + GST
-                          </span>
+                      <div>
+                        <div className="flex w-full min-w-0 flex-wrap items-baseline gap-x-1.5">
+                          {parsed.num !== null ? (
+                            <b
+                              className="min-w-0 max-w-full whitespace-normal break-words text-[clamp(1rem,5vw,1.75rem)] font-extrabold leading-tight text-white sm:text-[32px]"
+                              data-n={parsed.num}
+                              data-pre={parsed.pre}
+                              data-suf={parsed.suf}
+                            >
+                              {baseValue}
+                            </b>
+                          ) : (
+                            <b className="min-w-0 max-w-full whitespace-normal break-words text-[clamp(1rem,5vw,1.75rem)] font-extrabold leading-tight text-white sm:text-[32px]">
+                              {baseValue}
+                            </b>
+                          )}
+                          {hasGst && (
+                            <span className="shrink-0 text-[13px] font-semibold text-slate-300 sm:text-[14px]">
+                              + GST
+                            </span>
+                          )}
+                        </div>
+                        {st.subValue && (
+                          <p className="mt-2 whitespace-normal break-words text-[15px] font-semibold leading-snug text-white sm:text-[17px]">
+                            {st.subValue.highlight && (
+                              <span className="font-bold text-amber-400">
+                                {st.subValue.highlight}{" "}
+                              </span>
+                            )}
+                            {st.subValue.text}
+                          </p>
                         )}
                       </div>
-                      <span className="mt-1.5 w-full whitespace-normal break-words text-[14px] text-slate-300">
-                        {st.label}
-                      </span>
+                      {st.labelLines && st.labelLines.length > 0 ? (
+                        <span className="mt-1.5 flex w-full flex-col gap-0.5 whitespace-normal break-words text-[13.5px] leading-snug text-slate-300 sm:text-[14px]">
+                          {st.labelLines.map((line, lineIdx) => (
+                            <span key={lineIdx} className="block">
+                              {line.highlight && (
+                                <strong className="font-bold text-amber-400">
+                                  {line.highlight}{" "}
+                                </strong>
+                              )}
+                              {line.text}
+                            </span>
+                          ))}
+                        </span>
+                      ) : (
+                        <span className="mt-1.5 w-full whitespace-normal break-words text-[14px] text-slate-300">
+                          {st.label}
+                        </span>
+                      )}
                     </div>
                   );
                 })}
@@ -1541,59 +1545,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
             </section>
           )}
 
-          {/* YOUR INSTRUCTOR */}
-          {hasInstructor && (
-            <section id="instructor" data-spy>
-              <div className={styles.wrap}>
-                <header className={styles.hd}>
-                  <SplitHeading text="Your Instructor" />
-                </header>
-                <div
-                  className={`${styles.card} ${styles.glow} ${styles.whoI} js-glow js-who-i group`}
-                >
-                  <div className="relative h-[220px] w-[220px] shrink-0 overflow-hidden rounded-[22px] border-2 border-[#E7E4F6] shadow-md mx-auto">
-                    <Image
-                      src={instructorPhoto ?? "/images/course-instructor.jpg"}
-                      alt={program.instructor!.name}
-                      fill
-                      loading="eager"
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div>
-                    <h3>{program.instructor!.name}</h3>
-                    <p className="mt-2">{program.instructor!.bio}</p>
-                    <ul className={styles.facts}>
-                      <li>
-                        <b>{getInitials(program.instructor!.name)}</b>{" "}
-                        {program.instructor!.teachingBadge}
-                      </li>
-                    </ul>
-                    <div className={styles.btns}>
-                      <a
-                        className={`${styles.btn} ${styles.btnSolid} js-mag`}
-                        href="#enquire"
-                      >
-                        {program.primaryCtaLabel}
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openCounselling(
-                            `Talk to a Counsellor, ${program.title}`
-                          )
-                        }
-                        className={`${styles.btn} js-mag`}
-                      >
-                        Talk To A Counsellor
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          )}
-
           {brochure && (
             <section className={styles.soft} id="placement" data-spy>
               <div className={styles.wrap}>
@@ -1779,7 +1730,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
           <section
             className={styles.soft}
             id="batches"
-            data-spy-as={hasInstructor ? "instructor" : "fees"}
+            data-spy-as="fees"
           >
             <div className={styles.wrap}>
               <header className={styles.hd}>
@@ -1792,7 +1743,7 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                 />
                 <p>
                   {brochure
-                    ? "Schedule and trainer for the upcoming program batch."
+                    ? "Schedule for the upcoming program batch."
                     : "Weekday and Weekend batches with live mentor guidance."}
                 </p>
               </header>
@@ -1803,7 +1754,6 @@ export default function MotionCourseClient({ program }: MotionCourseClientProps)
                     ["Days", brochure.upcomingBatch.days],
                     ["Time", brochure.upcomingBatch.time],
                     ["Duration", brochure.upcomingBatch.duration],
-                    ["Trainer", brochure.upcomingBatch.trainer],
                   ].map(([label, value]) => (
                     <div
                       key={label}

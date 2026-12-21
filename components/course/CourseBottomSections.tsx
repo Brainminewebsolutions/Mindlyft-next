@@ -7,9 +7,7 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  Clock,
   MapPin,
-  User,
 } from "lucide-react";
 import { FAQ_ITEMS } from "@/content/coursePageData";
 import FAQSection from "@/components/FAQSection";
@@ -25,6 +23,7 @@ export default function CourseBottomSections({
   onReserveBatch,
   onOpenCounselling,
 }: CourseBottomSectionsProps) {
+  void onOpenCounselling;
   const scrollToForm = () => {
     const el = document.getElementById("demo-form");
     el?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -34,68 +33,6 @@ export default function CourseBottomSections({
 
   return (
     <>
-      {/* Instructor Highlight Card */}
-      <section className="bg-white py-10 sm:py-14">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div
-            className="rounded-[24px] p-6 sm:p-10 lg:px-12 lg:py-11 shadow-[0_14px_40px_rgba(49,45,99,0.08)]"
-            style={{
-              background:
-                "linear-gradient(118deg, #F8F7FB 0%, #EFEBF9 48%, #E7E4F6 100%)",
-            }}
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div className="lg:col-span-6">
-                <h2 className="text-[28px] sm:text-[34px] font-extrabold leading-[1.28] text-[#312D63]">
-                  Learn From Someone Who Teaches it for a Living
-                </h2>
-
-                <div className="mt-7 flex flex-wrap items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={scrollToForm}
-                    className="cta-gradient rounded-[12px] px-6 py-3.5 text-[18px] font-semibold shadow-[0_10px_22px_rgba(83,76,159,0.28)] transition hover:brightness-105 cursor-pointer"
-                  >
-                    Enroll Now
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenCounselling("Next Batch Enquiry, Agentic AI")
-                    }
-                    className="rounded-[12px] border border-[#0F172A] bg-transparent px-6 py-3.5 text-[18px] font-medium text-[#0F172A] transition hover:bg-white/60 cursor-pointer"
-                  >
-                    Enquire for the next batch
-                  </button>
-                </div>
-
-                <div className="mt-9 inline-flex items-center gap-2.5 rounded-[12px] bg-white px-5 py-3 text-[16px] sm:text-[17.5px] font-medium text-[#0F172A] shadow-sm">
-                  <User className="h-5 w-5 text-[#1E293B]" />
-                  <span>Instructor : Dr. Pallavi Bangare,PhD</span>
-                </div>
-              </div>
-
-              <div className="lg:col-span-6 relative pb-5 lg:pb-0">
-                <div className="relative h-[270px] sm:h-[340px] w-full overflow-hidden rounded-[20px] shadow-md">
-                  <Image
-                    src="/images/Pallavi Bangare.jpeg"
-                    alt="Dr. Pallavi Bangare PhD teaching AI and Python"
-                    fill
-                    loading="eager"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="mt-3 lg:mt-0 lg:absolute lg:-bottom-4 lg:-left-10 inline-flex items-center gap-2.5 rounded-[12px] bg-white px-5 py-3 text-[16px] sm:text-[17.5px] font-medium text-[#0F172A] shadow-[0_8px_24px_rgba(15,23,42,0.12)]">
-                  <Clock className="h-5 w-5 text-[#007CFF]" />
-                  <span>120 Hours of Teaching</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* A Certificate Backed by Real Work */}
       <section className="bg-white py-14 sm:py-18">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">

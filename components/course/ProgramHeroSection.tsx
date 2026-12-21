@@ -138,9 +138,6 @@ export default function ProgramHeroSection({
       ...(program.careerRoles?.length
         ? [{ id: "careers", label: "Careers", href: "#careers" }]
         : []),
-      ...(program.instructor
-        ? [{ id: "instructor", label: "Instructor", href: "#instructor" }]
-        : []),
       ...(program.faqs?.length
         ? [{ id: "faq", label: "FAQ", href: "#faq" }]
         : []),
@@ -257,13 +254,6 @@ export default function ProgramHeroSection({
                       </span>
                     )}
                   </div>
-                  {program.instructorBadge && (
-                    <p className="mt-1 text-[14.5px] text-[#334155]">
-                      {program.instructorBadge.includes(":")
-                        ? program.instructorBadge.replace(":", " ")
-                        : program.instructorBadge}
-                    </p>
-                  )}
                 </div>
 
                 {/* Primary CTAs on single row */}

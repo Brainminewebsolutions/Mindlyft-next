@@ -10,7 +10,6 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { User } from "lucide-react";
 import { COURSES } from "@/content/homepageData";
 
 interface CoursesSectionProps {
@@ -345,12 +344,6 @@ export default function CoursesSection({
                           </p>
 
                           <ul className="mt-4 lg:mt-5 space-y-2.5 text-[14px] lg:text-[15px] text-[#F8F7FB]/90">
-                            {course.instructor && (
-                              <li className="flex items-center gap-2.5">
-                                <User className="h-4 w-4 text-[#E7E4F6]/75 shrink-0" />
-                                <span>{course.instructor}</span>
-                              </li>
-                            )}
                             <li className="text-[13.5px] lg:text-[14.5px] leading-snug">
                               <span className="font-bold text-[#FACC15]">
                                 Kalam Scholarship
@@ -436,12 +429,6 @@ export default function CoursesSection({
                       {COURSES[activeIndex].description}
                     </p>
                     <div className="mt-4 space-y-2 text-sm text-[#F8F7FB]/90">
-                      {COURSES[activeIndex].instructor && (
-                        <div className="flex items-center gap-2">
-                          <User className="h-4 w-4 text-[#E7E4F6]/75" />
-                          <span>{COURSES[activeIndex].instructor}</span>
-                        </div>
-                      )}
                       <div className="text-[13.5px] leading-snug">
                         <span className="font-bold text-[#FACC15]">
                           Kalam Scholarship

@@ -6,10 +6,8 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Briefcase,
-  Clock,
 } from "lucide-react";
 import type { CourseProgramData } from "@/content/programsData";
-import { MENTORS } from "@/content/homepageData";
 import styles from "@/components/course/CourseMotion.module.css";
 import FAQSection from "@/components/FAQSection";
 
@@ -58,16 +56,6 @@ export default function ProgramFeesWhyInstructor({
   const hasPlusGst = program.feeDetails.some((d) =>
     d.value.includes("+ GST")
   );
-  const instructorName = program.instructor?.name ?? "";
-  const instructorPhoto = MENTORS.find(
-    (mentor) =>
-      mentor.name.replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "").toLowerCase() ===
-      instructorName
-        .replace(/^(Dr\.|Mr\.|Ms\.)\s*/i, "")
-        .replace(/,?\s*phd$/i, "")
-        .trim()
-        .toLowerCase()
-  )?.image;
   const feeDetails = program.feeDetails.filter(
     (row) => !row.label.toLowerCase().includes("instructor")
   );
@@ -265,85 +253,6 @@ export default function ProgramFeesWhyInstructor({
                   </motion.article>
                 );
               })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Your Instructor Card */}
-      {program.instructor && (
-        <section id="instructor" className="bg-white py-10 sm:py-14">
-          <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-            <div
-              className="rounded-[24px] p-6 sm:p-10 lg:px-12 lg:py-11 shadow-[0_14px_40px_rgba(109,96,224,0.08)]"
-              style={{
-                background:
-                  "linear-gradient(118deg, #EDF3FF 0%, #E7E6FF 48%, #DED5FF 100%)",
-              }}
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                <div className="lg:col-span-6">
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#6D60E0]">
-                    Your instructor
-                  </p>
-                  <h2 className="mt-2 text-[28px] sm:text-[34px] font-extrabold leading-[1.25] text-[#003385]">
-                    {program.instructor.name}
-                  </h2>
-                  <p className="mt-3 text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#111827]">
-                    {program.instructor.bio}
-                  </p>
-
-                  <div className="mt-6 rounded-[14px] bg-white/85 p-5 shadow-sm">
-                    <h3 className="text-[17px] font-bold text-[#0F172A]">
-                      {program.instructor.enquiryTitle}
-                    </h3>
-                    <p className="mt-1 text-[14.5px] text-[#334155]">
-                      {program.instructor.enquiryDescription}
-                    </p>
-                    <div className="mt-4 flex flex-wrap items-center gap-3.5">
-                      <button
-                        type="button"
-                        onClick={scrollToForm}
-                        className="cta-gradient rounded-[12px] px-6 py-3 text-[16px] font-semibold shadow-[0_10px_22px_rgba(79,70,229,0.26)] transition hover:brightness-105 cursor-pointer"
-                      >
-                        {program.primaryCtaLabel}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenCounselling(
-                            `Talk to a Counsellor, ${program.title}`
-                          )
-                        }
-                        className="rounded-[12px] border border-[#0F172A] bg-white px-5 py-3 text-[16px] font-medium text-[#0F172A] transition hover:bg-slate-50 cursor-pointer"
-                      >
-                        Talk to a counsellor
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-6 relative pb-5 lg:pb-0 group">
-                  <div className="relative h-[280px] sm:h-[360px] w-full overflow-hidden rounded-[20px] shadow-md">
-                    <Image
-                      src={instructorPhoto ?? "/images/course-instructor.jpg"}
-                      alt={`${program.instructor.name} teaching at MindLyft AI`}
-                      fill
-                      loading="eager"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <motion.div
-                    animate={{ y: [0, -4, 0] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                    className="mt-3 lg:mt-0 lg:absolute lg:-bottom-4 lg:-left-8 inline-flex items-center gap-2.5 rounded-[12px] bg-white px-5 py-3 text-[15.5px] sm:text-[16.5px] font-medium text-[#0F172A] shadow-[0_8px_24px_rgba(15,23,42,0.12)]"
-                  >
-                    <Clock className="h-5 w-5 text-[#007CFF]" />
-                    <span>{program.instructor.teachingBadge}</span>
-                  </motion.div>
-                </div>
-              </div>
             </div>
           </div>
         </section>

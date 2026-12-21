@@ -11,7 +11,6 @@ import {
   Globe,
   Monitor,
   TrendingUp,
-  User,
   Users,
 } from "lucide-react";
 import SiteLayout from "@/components/SiteLayout";
@@ -453,13 +452,6 @@ export default function AllCoursesCatalogClient() {
                             {mode.split(" ")[0]}
                           </span>
                         </div>
-
-                        {course.instructor && (
-                          <div className="mt-2.5 flex items-center gap-1.5 text-[13.5px] font-medium text-[#403A82]">
-                            <User className="h-3.5 w-3.5 shrink-0" />
-                            <span>{course.instructor.name}</span>
-                          </div>
-                        )}
                       </div>
 
                       <Link

@@ -1,3 +1,4 @@
+import { buildCourseHeroStats } from "@/content/coursePageData";
 import type { CourseProgramData } from "@/content/programsData";
 
 const CDAC_WHY_MINDLYFT = [
@@ -50,12 +51,10 @@ export const CDAC_COURSES_BY_SLUG: Record<string, CourseProgramData> = {
     secondaryCtaLabel: "Download Syllabus",
     heroNote:
       "Includes C-DAC conducted modules on PySpark, Machine Learning, Statistics & Data Pipelines.",
-    stats: [
-      { value: "120+ Hours", label: "End-to-End Analytics + AI" },
-      { value: "4 C-DAC Modules", label: "PySpark, ML, Stats & ETL" },
-      { value: "₹45,000 + GST", label: "Structured Program Fee" },
-      { value: "Akurdi, Pune", label: "Classroom & Hybrid Labs" },
-    ],
+    stats: buildCourseHeroStats({
+      value: "4 C-DAC Modules",
+      label: "PySpark, ML, Stats & ETL",
+    }),
     brochure: {
       upcomingBatch: {
         startDate: "Dates to Be Announced",
@@ -349,12 +348,10 @@ export const CDAC_COURSES_BY_SLUG: Record<string, CourseProgramData> = {
     secondaryCtaLabel: "Download Syllabus",
     heroNote:
       "Includes C-DAC conducted deep dives into IAM, Compute & Storage, AWS Networking, AWS Databases, and Serverless Integration.",
-    stats: [
-      { value: "120+ Hours", label: "Cloud, AWS & DevOps" },
-      { value: "4 C-DAC Tracks", label: "IAM, VPC, RDS & Serverless" },
-      { value: "₹50,000 + GST", label: "Structured Program Fee" },
-      { value: "Akurdi, Pune", label: "Classroom & Hybrid Labs" },
-    ],
+    stats: buildCourseHeroStats({
+      value: "4 C-DAC Tracks",
+      label: "IAM, VPC, RDS & Serverless",
+    }),
     brochure: {
       upcomingBatch: {
         startDate: "Dates to Be Announced",
@@ -639,12 +636,10 @@ export const CDAC_COURSES_BY_SLUG: Record<string, CourseProgramData> = {
     secondaryCtaLabel: "Download Syllabus",
     heroNote:
       "80 hours of Python, AI & LLM Foundations followed by 40 hours of Agentic AI & Intelligent Automation.",
-    stats: [
-      { value: "120 Hours", label: "80h Foundation + 40h Advanced" },
-      { value: "17 Modules", label: "Hands-on Labs & Deliverables" },
-      { value: "₹55,000 + GST", label: "Structured Program Fee" },
-      { value: "Akurdi, Pune", label: "Classroom & Hybrid Labs" },
-    ],
+    stats: buildCourseHeroStats({
+      value: "17 Modules",
+      label: "Hands-on Labs & Deliverables",
+    }),
     brochure: {
       upcomingBatch: {
         startDate: "Dates to Be Announced",
@@ -1013,12 +1008,10 @@ export const CDAC_COURSES_BY_SLUG: Record<string, CourseProgramData> = {
     secondaryCtaLabel: "Download Syllabus",
     heroNote:
       "80 hours of AI & Machine Learning Foundations followed by 40 hours of Deep Learning & Neural Network Applications.",
-    stats: [
-      { value: "120 Hours", label: "80h Foundation + 40h Deep Learning" },
-      { value: "13 Modules", label: "11 Core + 2 Capstones" },
-      { value: "₹55,000 + GST", label: "Structured Program Fee" },
-      { value: "Akurdi, Pune", label: "Classroom & Hybrid Labs" },
-    ],
+    stats: buildCourseHeroStats({
+      value: "13 Modules",
+      label: "11 Core + 2 Capstones",
+    }),
     brochure: {
       upcomingBatch: {
         startDate: "Dates to Be Announced",
