@@ -30,6 +30,14 @@ function createPool(): Pool {
     connectTimeout: 10_000,
     enableKeepAlive: true,
     keepAliveInitialDelay: 10_000,
+    allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL !== "false",
+    ...(process.env.DB_SSL === "true"
+      ? {
+          ssl: {
+            rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== "false",
+          },
+        }
+      : {}),
   };
 
   if (databaseUrl) {

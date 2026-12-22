@@ -6,6 +6,7 @@ const STATIC_LANDING_SLUGS = [
   "cybersecurity-beginner-40-hour-course",
   "cybersecurity-complete-100-hours-course",
   "cybersecurity-complete-100-hours-course-v2",
+  "cybersecurity-complete-100-hours-course-v3",
   "data-analytics",
   "deep-learning",
   "ethical-hacking",
