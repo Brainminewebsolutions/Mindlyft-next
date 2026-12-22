@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { count, exec } from "@/lib/db";
+import { sendToIMS } from "@/lib/crm-webhook";
 import { sendLeadNotificationEmail } from "@/lib/mailer";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -159,6 +160,28 @@ export async function handleLeadSubmission(
     pageTitle,
     pageUrl,
   });
+
+  try {
+    const imsResult = await sendToIMS({
+      name,
+      email,
+      phone,
+      course: text(data.course_name, 255) || text(data.course_slug, 255),
+      message,
+      formName,
+      pageUrl,
+    });
+    console.info("[leads] IMS stored lead:", {
+      stored: imsResult.stored,
+      deduped: imsResult.deduped ?? false,
+      lead_id: imsResult.lead_id,
+    });
+  } catch (error) {
+    console.error(
+      "[leads] IMS webhook failed:",
+      error instanceof Error ? error.message : String(error),
+    );
+  }
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }
