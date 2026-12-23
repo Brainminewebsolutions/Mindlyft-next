@@ -15,8 +15,8 @@ function text(value: unknown, maxLength: number): string {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
-function safeWebUrl(value: string): string {
-  if (!value || value.length > 500) return "";
+function safeWebUrl(value: string, maxLength = 500): string {
+  if (!value || value.length > maxLength) return "";
   try {
     const url = new URL(value);
     return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : "";
@@ -109,7 +109,8 @@ export async function handleLeadSubmission(
   ).slice(0, 64);
   const leadId = randomUUID();
   const pageTitle = text(data.pageTitle, 200) || text(data.course_name, 200);
-  const pageUrl = safeWebUrl(text(data.pageUrl, 500) || text(data.landingPage, 500));
+  const fullPageUrl = safeWebUrl(text(data.pageUrl, 2000) || text(data.landingPage, 2000), 2000);
+  const pageUrl = fullPageUrl.slice(0, 500);
   const referrer = safeWebUrl(text(data.referrer, 500));
 
   try {
@@ -162,16 +163,32 @@ export async function handleLeadSubmission(
   });
 
   try {
-    const imsResult = await sendToIMS({
-      name,
-      email,
-      phone,
-      course: text(data.course_name, 255) || text(data.course_slug, 255),
-      message,
-      formName,
-      pageUrl,
-    });
+    const imsResult = await sendToIMS(
+      {
+        name,
+        email,
+        phone,
+        course: text(data.course_name, 255) || text(data.course_slug, 255),
+        message,
+        formName,
+        pageUrl: fullPageUrl || pageUrl,
+        ad: {
+          utm_source: data.utm_source === "direct" ? undefined : data.utm_source,
+          utm_medium: data.utm_medium === "none" ? undefined : data.utm_medium,
+          utm_campaign: data.utm_campaign,
+          utm_term: data.utm_term,
+          utm_content: data.utm_content,
+          campaign_id: data.campaign_id,
+          adset_id: data.adset_id,
+          ad_id: data.ad_id,
+          placement: data.placement,
+          fbclid: data.fbclid,
+        },
+      },
+      { isLandingPage: Boolean(options.isLegacyNotify) },
+    );
     console.info("[leads] IMS stored lead:", {
+      target: options.isLegacyNotify ? "landing-page" : "website",
       stored: imsResult.stored,
       deduped: imsResult.deduped ?? false,
       lead_id: imsResult.lead_id,

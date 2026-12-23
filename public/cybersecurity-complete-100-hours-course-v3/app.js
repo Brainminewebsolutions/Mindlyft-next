@@ -22,6 +22,10 @@
     "utm_content",
     "utm_id",
     "gclid",
+    "campaign_id",
+    "adset_id",
+    "ad_id",
+    "placement",
     "fbclid"
   ];
   const UTM_STORAGE_KEY = "mindlyft_utm_params";
@@ -848,7 +852,7 @@
         refId,
         program_group: "iit",
         sheet_tab: LEAD_CONFIG.sheetTab,
-        course_slug: LEAD_CONFIG.sheetTab,
+        course_slug: LEAD_CONFIG.pageSlug,
         page_variant: LEAD_CONFIG.pageSlug,
         email_subject: LEAD_CONFIG.pageSubject,
         course_name: courseName,
@@ -868,6 +872,10 @@
         utm_content: currentUtms.utm_content || "",
         utm_id: currentUtms.utm_id || "",
         gclid: currentUtms.gclid || "",
+        campaign_id: currentUtms.campaign_id || "",
+        adset_id: currentUtms.adset_id || "",
+        ad_id: currentUtms.ad_id || "",
+        placement: currentUtms.placement || "",
         fbclid: currentUtms.fbclid || "",
         submittedAt: new Date().toISOString()
       };
@@ -883,6 +891,9 @@
         name,
         course: courseName,
         refId
+      });
+      UTM_KEYS.forEach((key) => {
+        if (currentUtms[key]) thankYouParams.set(key, currentUtms[key]);
       });
       window.location.href = `/cybersecurity-complete-100-hours-course-v3/thank-you.html?${thankYouParams.toString()}`;
     });

@@ -25,6 +25,10 @@
     "utm_content",
     "utm_id",
     "gclid",
+    "campaign_id",
+    "adset_id",
+    "ad_id",
+    "placement",
     "fbclid"
   ];
   const UTM_STORAGE_KEY = "mindlyft_utm_params";
@@ -373,6 +377,10 @@
         utm_content: currentUtms.utm_content || "",
         utm_id: currentUtms.utm_id || "",
         gclid: currentUtms.gclid || "",
+        campaign_id: currentUtms.campaign_id || "",
+        adset_id: currentUtms.adset_id || "",
+        ad_id: currentUtms.ad_id || "",
+        placement: currentUtms.placement || "",
         fbclid: currentUtms.fbclid || "",
         submittedAt: new Date().toISOString()
       };

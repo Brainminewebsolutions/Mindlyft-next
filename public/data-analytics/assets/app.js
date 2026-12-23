@@ -13,7 +13,7 @@
   // Capture UTM parameters from URL query params or sessionStorage fallback
   function getUtmParameters() {
     const params = new URLSearchParams(window.location.search);
-    const utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_id", "utm_term", "utm_content", "gclid", "fbclid"];
+    const utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_id", "utm_term", "utm_content", "campaign_id", "adset_id", "ad_id", "placement", "gclid", "fbclid"];
     const utms = {};
 
     utmKeys.forEach(function (key) {
@@ -240,6 +240,10 @@
         utm_term: utms.utm_term || "",
         utm_content: utms.utm_content || "",
         gclid: utms.gclid || "",
+        campaign_id: utms.campaign_id || "",
+        adset_id: utms.adset_id || "",
+        ad_id: utms.ad_id || "",
+        placement: utms.placement || "",
         fbclid: utms.fbclid || ""
       };
 
