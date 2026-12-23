@@ -1,8 +1,8 @@
 import Image from "next/image";
 
 const PARTNERS = [
-  { src: "/images/cdaclogo.jpeg", name: "C-DAC ACTS" },
-  { src: "/images/c3ihub.png", name: "C3iHub, IIT Kanpur" },
+  { src: "/images/cdaclogo.webp", name: "C-DAC ACTS" },
+  { src: "/images/c3ihub.webp", name: "C3iHub, IIT Kanpur" },
 ];
 
 export default function PartnerLogos({

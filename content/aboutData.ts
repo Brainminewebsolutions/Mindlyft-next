@@ -331,7 +331,7 @@ export const PARTNERS_DATA = {
     },
     {
       name: "C-DAC ACTS",
-      image: "/images/cdaclogo.jpeg",
+      image: "/images/cdaclogo.webp",
       width: 169,
       height: 157,
     },

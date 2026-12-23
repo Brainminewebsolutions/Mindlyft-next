@@ -374,7 +374,7 @@ export default function CoursesSection({
                           src={course.image}
                           alt={course.imageAlt}
                           fill
-                          loading="eager"
+                          loading="lazy"
                           draggable={false}
                           className="object-cover object-center transition-transform duration-700 hover:scale-105"
                         />

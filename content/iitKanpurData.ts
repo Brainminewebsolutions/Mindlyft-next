@@ -80,7 +80,7 @@ export const IIT_HERO = {
   ctaLabel: "Book a free counselling call",
   ctaHref: "/contact",
   bgImage: "/images/academy-hero-bg.jpg",
-  mindlyftLogo: "/images/mindlyft-emblem.png",
+  mindlyftLogo: "/images/mindlyft-emblem.webp",
   c3ihubLogo: "/images/c3ihub-logo.png",
 };
 
@@ -107,7 +107,7 @@ export const IIT_COLLABORATION = {
     },
   ] as IitCollaborationCard[],
   partners: [
-    { name: "MindLyft AI", image: "/images/mindlyft-emblem.png" },
+    { name: "MindLyft AI", image: "/images/mindlyft-emblem.webp" },
     { name: "C3iHub IIT Kanpur", image: "/images/c3ihub-logo.png" },
   ],
 };

@@ -1,20 +1,23 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import CoursesSection from "@/components/CoursesSection";
-import CdacCoursesHighlight from "@/components/CdacCoursesHighlight";
-import IitKanpurCoursesHighlight from "@/components/IitKanpurCoursesHighlight";
-import CompaniesSection from "@/components/CompaniesSection";
-import TrainingHubSection from "@/components/TrainingHubSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
-import WorkshopsSection from "@/components/WorkshopsSection";
-import HomeEnquiryPopup from "@/components/HomeEnquiryPopup";
-import ExperienceSection from "@/components/ExperienceSection";
-import MentorsSection from "@/components/MentorsSection";
-import Footer from "@/components/Footer";
-import ActionModal, { ModalKind } from "@/components/ActionModal";
+import type { ModalKind } from "@/components/ActionModal";
+
+const CoursesSection = dynamic(() => import("@/components/CoursesSection"));
+const CdacCoursesHighlight = dynamic(() => import("@/components/CdacCoursesHighlight"));
+const IitKanpurCoursesHighlight = dynamic(() => import("@/components/IitKanpurCoursesHighlight"));
+const CompaniesSection = dynamic(() => import("@/components/CompaniesSection"));
+const TrainingHubSection = dynamic(() => import("@/components/TrainingHubSection"));
+const TestimonialsSection = dynamic(() => import("@/components/TestimonialsSection"));
+const WorkshopsSection = dynamic(() => import("@/components/WorkshopsSection"));
+const HomeEnquiryPopup = dynamic(() => import("@/components/HomeEnquiryPopup"), { ssr: false });
+const ExperienceSection = dynamic(() => import("@/components/ExperienceSection"));
+const MentorsSection = dynamic(() => import("@/components/MentorsSection"));
+const Footer = dynamic(() => import("@/components/Footer"));
+const ActionModal = dynamic(() => import("@/components/ActionModal"), { ssr: false });
 
 export default function HomeClient() {
   const [modalKind, setModalKind] = useState<ModalKind>(null);

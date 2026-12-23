@@ -144,7 +144,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: "Ask-your-documents assistant",
     description:
       "Load PDFs or a knowledge base, embed it in a vector database and build a chatbot that answers with citations.",
-    image: "/images/course-portfolio-1.jpg",
+    image: "/images/course-portfolio-1.webp",
     tags: ["RAG", "Vector search"],
   },
   {

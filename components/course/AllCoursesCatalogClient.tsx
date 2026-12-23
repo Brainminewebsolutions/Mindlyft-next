@@ -30,7 +30,7 @@ const CATALOG_COURSES = [
   },
   {
     slug: "data-science-with-ai",
-    image: "/images/course-portfolio-1.jpg",
+    image: "/images/course-portfolio-1.webp",
   },
   {
     slug: "ai-powered-cybersecurity-professional-certification",

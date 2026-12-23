@@ -297,7 +297,7 @@ export default function Navbar({ onOpenSignIn, accountMenu }: NavbarProps) {
           className="relative flex shrink-0 items-center"
         >
           <Image
-            src="/images/mindlyft-emblem.png"
+            src="/images/mindlyft-emblem.webp"
             alt=""
             aria-hidden="true"
             width={44}

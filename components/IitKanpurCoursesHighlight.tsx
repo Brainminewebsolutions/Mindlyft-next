@@ -54,7 +54,7 @@ export default function IitKanpurCoursesHighlight({
           <div className="mb-4 inline-flex items-center gap-3 rounded-2xl border border-[#D6D2F0] bg-white px-4 py-2 shadow-sm">
             <div className="relative h-9 w-24 shrink-0">
               <Image
-                src="/images/c3ihub.png"
+                src="/images/c3ihub.webp"
                 alt="C3iHub, IIT Kanpur"
                 fill
                 sizes="96px"

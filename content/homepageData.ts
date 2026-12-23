@@ -114,7 +114,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     headlineBottom: "Launch a career that lasts.",
     description:
       "Master Data Analytics, Generative AI, Agentic AI & Cybersecurity through hands-on projects, expert mentorship, and IIT Kanpur's C3iHub joint certification.",
-    image: "/images/lab-1.jpg",
+    image: "/images/lab-1.webp",
     imageAlt: "Mentor guiding learners building AI pipelines at MindLyft Kalam Lab",
   },
   {
@@ -165,7 +165,7 @@ export const COURSES: CourseItem[] = [
     instructor: "Dr. Pallavi Bangare",
     price: "₹90,000 + GST",
     offerBadge: "Limited Offer",
-    image: "/images/course-portfolio-1.jpg",
+    image: "/images/course-portfolio-1.webp",
     imageAlt: "Data science neural architecture visualization",
   },
   {

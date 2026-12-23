@@ -154,7 +154,7 @@ export default function StudentAuthPage({ mode }: { mode: AuthMode }) {
             className="inline-flex items-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300"
           >
             <Image
-              src="/images/mindlyft-emblem.png"
+              src="/images/mindlyft-emblem.webp"
               alt=""
               aria-hidden="true"
               width={48}

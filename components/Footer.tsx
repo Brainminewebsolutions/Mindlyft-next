@@ -40,7 +40,7 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
           <div className="lg:col-span-4">
             <div className="flex h-[68px] items-center gap-2">
               <Image
-                src="/images/mindlyft-emblem.png"
+                src="/images/mindlyft-emblem.webp"
                 alt=""
                 aria-hidden="true"
                 width={58}

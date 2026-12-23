@@ -263,7 +263,7 @@ const ALL_WORKSHOPS: WorkshopSummary[] = [
     instructor: "Dipak Ghule",
     instructorInitials: "DG",
     description: "Data analysis fundamentals and interactive dashboards.",
-    image: "/images/lab-1.jpg",
+    image: "/images/lab-1.webp",
     hasDetailPage: true,
   },
   {

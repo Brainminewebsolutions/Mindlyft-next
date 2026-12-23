@@ -19,6 +19,7 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
+    inlineCss: true,
     turbopackPluginRuntimeStrategy: "forceWorkerThreads",
   },
   images: {

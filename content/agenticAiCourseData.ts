@@ -97,7 +97,7 @@ export const AGENTIC_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     title: "Enterprise RAG Knowledge Assistant",
     description:
       "Load enterprise documents, build semantic embeddings, and deploy a Retrieval-Augmented Generation assistant with LangChain & LlamaIndex.",
-    image: "/images/course-portfolio-1.jpg",
+    image: "/images/course-portfolio-1.webp",
     tags: ["RAG", "LangChain", "LlamaIndex"],
   },
   {

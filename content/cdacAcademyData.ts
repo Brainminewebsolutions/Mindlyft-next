@@ -32,7 +32,7 @@ export const CDAC_HERO = {
   headlineAccent: "Advanced Certification Programmes",
   subtitle:
     "Four 120-hour specialized certification programmes combining MindLyft AI's hands-on classroom labs at Akurdi, Pune with C\u2011DAC ACTS conducted modules across Data Analytics, Cloud AWS Core, Agentic AI, and Deep Learning.",
-  image: "/images/cdaclogo.jpeg",
+  image: "/images/cdaclogo.webp",
   stats: [
     { k: "Programmes", v: "4 Advanced Certifications" },
     { k: "Duration", v: "120+ Hours Each" },
@@ -170,7 +170,7 @@ export const CDAC_COURSES_SECTION = {
       href: "/courses/advanced-certification-in-agentic-ai-intelligent-automation",
       durationHours: 120,
       mode: "Offline",
-      image: "/images/lab-1.jpg",
+      image: "/images/lab-1.webp",
       description:
         "Integrated 120-hour programme (80h Python, ML, NLP & LLM Foundations + 40h Agentic AI) covering LangChain, LangGraph, n8n workflows and MCP tool servers.",
       priceFormatted: "₹80,000 + GST",
