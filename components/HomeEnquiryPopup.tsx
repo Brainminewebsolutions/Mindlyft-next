@@ -31,7 +31,7 @@ export default function HomeEnquiryPopup() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsOpen(true), 3000);
+    const timer = window.setTimeout(() => setIsOpen(true), 18000);
     return () => window.clearTimeout(timer);
   }, []);
 

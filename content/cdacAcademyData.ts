@@ -16,7 +16,7 @@ export interface CdacCourseCard {
   slug: string;
   href: string;
   durationHours: number;
-  mode: "Offline & Hybrid";
+  mode: "Offline";
   image: string;
   description: string;
   priceFormatted: string;
@@ -29,14 +29,14 @@ export interface CdacCourseCard {
 export const CDAC_HERO = {
   badge: "Courses Offered at MindLyft AI by C-DAC ACTS",
   headlineMain: "C\u2011DAC ACTS",
-  headlineAccent: "Advanced Certification Programs",
+  headlineAccent: "Advanced Certification Programmes",
   subtitle:
-    "Four 120-hour specialized certification programs combining MindLyft AI's hands-on classroom & hybrid labs at Akurdi, Pune with C\u2011DAC ACTS conducted modules across Data Analytics, Cloud AWS Core, Agentic AI, and Deep Learning.",
+    "Four 120-hour specialized certification programmes combining MindLyft AI's hands-on classroom labs at Akurdi, Pune with C\u2011DAC ACTS conducted modules across Data Analytics, Cloud AWS Core, Agentic AI, and Deep Learning.",
   image: "/images/cdaclogo.jpeg",
   stats: [
     { k: "Programmes", v: "4 Advanced Certifications" },
     { k: "Duration", v: "120+ Hours Each" },
-    { k: "Format", v: "Offline (Akurdi) & Hybrid" },
+    { k: "Format", v: "Offline (Akurdi, Pune)" },
   ],
 };
 
@@ -75,9 +75,9 @@ export const CDAC_PROGRAMMES_COMPARISON = {
       programme: "Advanced Certification in Data Analytics with AI",
       audience: ["Graduates", "Analysts", "Career Switchers"],
       hours: "120+",
-      format: "Offline (Akurdi) & Hybrid",
+      format: "Offline (Akurdi, Pune)",
       level: "Excel, SQL, Power BI, Python & C-DAC PySpark/ML",
-      fee: "₹45,000",
+      fee: "₹80,000",
       targetSlug: "advanced-certification-in-data-analytics-with-ai",
     },
     {
@@ -85,9 +85,9 @@ export const CDAC_PROGRAMMES_COMPARISON = {
       programme: "Advanced Certification in Cloud Computing AWS Core",
       audience: ["IT Engineers", "Sysadmins", "Developers"],
       hours: "120+",
-      format: "Offline (Akurdi) & Hybrid",
+      format: "Offline (Akurdi, Pune)",
       level: "Linux, AWS Core, DevOps & 4 C-DAC AWS Tracks",
-      fee: "₹50,000",
+      fee: "₹80,000",
       targetSlug: "advanced-certification-in-cloud-computing-aws-core",
     },
     {
@@ -95,9 +95,9 @@ export const CDAC_PROGRAMMES_COMPARISON = {
       programme: "Advanced Certification in Agentic AI & Intelligent Automation",
       audience: ["Developers", "AI Builders", "Graduates"],
       hours: "120",
-      format: "Offline (Akurdi) & Hybrid",
+      format: "Offline (Akurdi, Pune)",
       level: "80h Foundation + 40h LangGraph, n8n & MCP",
-      fee: "₹55,000",
+      fee: "₹80,000",
       targetSlug: "advanced-certification-in-agentic-ai-intelligent-automation",
     },
     {
@@ -105,9 +105,9 @@ export const CDAC_PROGRAMMES_COMPARISON = {
       programme: "Advanced Certification in Deep Learning & Neural Network Applications",
       audience: ["BTech / CS", "ML Aspirants", "Researchers"],
       hours: "120",
-      format: "Offline (Akurdi) & Hybrid",
+      format: "Offline (Akurdi, Pune)",
       level: "80h ML Foundation + 40h CNN, RNN, LSTM & GRU",
-      fee: "₹55,000",
+      fee: "₹80,000",
       targetSlug: "advanced-certification-in-deep-learning-neural-network-applications",
     },
   ] as CdacComparisonRow[],
@@ -127,11 +127,11 @@ export const CDAC_COURSES_SECTION = {
       slug: "advanced-certification-in-data-analytics-with-ai",
       href: "/courses/advanced-certification-in-data-analytics-with-ai",
       durationHours: 120,
-      mode: "Offline & Hybrid",
+      mode: "Offline",
       image: "/images/course-module-1.jpg",
       description:
         "Master Excel, SQL, Power BI, Tableau, Python & Generative AI alongside C-DAC conducted modules in PySpark, Machine Learning, Statistics & Data Pipelines.",
-      priceFormatted: "₹45,000 + GST",
+      priceFormatted: "₹80,000 + GST",
       instructor: "Dipak Ghule",
       language: "English",
       highlights: [
@@ -148,11 +148,11 @@ export const CDAC_COURSES_SECTION = {
       slug: "advanced-certification-in-cloud-computing-aws-core",
       href: "/courses/advanced-certification-in-cloud-computing-aws-core",
       durationHours: 120,
-      mode: "Offline & Hybrid",
+      mode: "Offline",
       image: "/images/course-campus.jpg",
       description:
         "From Cloud Fundamentals, Linux & Networking to AWS Core, Multi-Cloud (Azure & GCP), Docker, Kubernetes, Terraform and 4 C-DAC conducted AWS Core tracks.",
-      priceFormatted: "₹50,000 + GST",
+      priceFormatted: "₹80,000 + GST",
       instructor: "Pravin Joshi",
       language: "English",
       highlights: [
@@ -169,11 +169,11 @@ export const CDAC_COURSES_SECTION = {
       slug: "advanced-certification-in-agentic-ai-intelligent-automation",
       href: "/courses/advanced-certification-in-agentic-ai-intelligent-automation",
       durationHours: 120,
-      mode: "Offline & Hybrid",
+      mode: "Offline",
       image: "/images/lab-1.jpg",
       description:
         "Integrated 120-hour programme (80h Python, ML, NLP & LLM Foundations + 40h Agentic AI) covering LangChain, LangGraph, n8n workflows and MCP tool servers.",
-      priceFormatted: "₹55,000 + GST",
+      priceFormatted: "₹80,000 + GST",
       instructor: "Dr. Pallavi Bangare",
       language: "English",
       highlights: [
@@ -190,11 +190,11 @@ export const CDAC_COURSES_SECTION = {
       slug: "advanced-certification-in-deep-learning-neural-network-applications",
       href: "/courses/advanced-certification-in-deep-learning-neural-network-applications",
       durationHours: 120,
-      mode: "Offline & Hybrid",
+      mode: "Offline",
       image: "/images/course-module-1.jpg",
       description:
         "Integrated 120-hour programme (80h AI & ML Foundations + 40h Deep Learning) covering Neural Networks, CNNs for Computer Vision, RNN/LSTM/GRU and API deployment.",
-      priceFormatted: "₹55,000 + GST",
+      priceFormatted: "₹80,000 + GST",
       instructor: "Dr. Pallavi Bangare",
       language: "English",
       highlights: [
@@ -218,7 +218,7 @@ export const CDAC_JOURNEY_STEPS = [
     num: "02",
     title: "Foundation & Core Labs",
     description:
-      "Build hands-on fluency in Python, SQL, Linux, or ML foundations through instructor-led sessions at Akurdi or hybrid.",
+      "Build hands-on fluency in Python, SQL, Linux, or ML foundations through instructor-led offline sessions at Akurdi, Pune.",
   },
   {
     num: "03",

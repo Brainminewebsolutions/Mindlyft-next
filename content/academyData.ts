@@ -56,13 +56,13 @@ export const ACADEMY_HERO = {
   headlineTop: "Don't just learn AI.",
   headlineGradient: "Build your future with it.",
   description:
-    "Structured programs in Artificial Intelligence, Data Science, and Generative AI, designed for professionals, freshers, and IIT aspirants who want real outcomes, not just certificates.",
-  primaryCta: { label: "Explore Programs", href: "/courses" },
+    "Structured programmes in Artificial Intelligence, Data Science, and Generative AI, designed for professionals, freshers, and IIT aspirants who want real outcomes, not just certificates.",
+  primaryCta: { label: "Explore Programmes", href: "/courses" },
   secondaryCta: { label: "Book Free Counselling", href: "/contact" },
   bgImage: "/images/academy-hero-bg.jpg",
   stats: [
     { value: "500+", label: "Learners Trained" },
-    { value: "IIT", label: "Affiliated Programs" },
+    { value: "IIT", label: "Affiliated Programmes" },
     { value: "10+", label: "Expert Mentors" },
     { value: "Certified", label: "Recognized Credentials" },
   ] as AcademyHeroStat[],
@@ -73,7 +73,7 @@ export const ACADEMY_CHALLENGE = {
   headingTop: "Your AI ambitions are stuck",
   headingHighlight: "in the wrong classroom.",
   paragraphs: [
-    "Generic online courses give you theory without context. University programs take years without guaranteeing relevance. Bootcamps rush you through without depth.",
+    "Generic online courses give you theory without context. University programmes take years without guaranteeing relevance. Bootcamps rush you through without depth.",
     "You know AI is the future of your career, but you're blocked by the very tools that were supposed to help you get there.",
   ],
   statement: "MindLyft AI Academy is built differently.",
@@ -127,14 +127,14 @@ export const ACADEMY_PILLARS_SECTION = {
     {
       num: "01",
       id: "iit",
-      name: "IIT Programs",
+      name: "IIT Programmes",
       shortName: "IIT",
       tagline: "World-class IIT education",
       description:
-        "Premium programs developed in collaboration with IIT faculty and industry experts. Gain credentials that set you apart.",
+        "Premium programmes developed in collaboration with IIT faculty and industry experts. Gain credentials that set you apart.",
       description2:
-        "Certificate programs, research tracks, and live IIT-backed sessions, all in one place.",
-      ctaLabel: "Explore IIT Programs",
+        "Certificate programmes, research tracks, and live IIT-backed sessions, all in one place.",
+      ctaLabel: "Explore IIT Programmes",
       href: "/iit-kanpur-cyber-security-course",
       accent: "#534C9F",
     },
@@ -145,9 +145,9 @@ export const ACADEMY_PILLARS_SECTION = {
       shortName: "Courses",
       tagline: "Structure your learning journey",
       description:
-        "Structured, self-paced programs built around AI, technology, and emerging skills. Industry-aligned curriculum from beginner to advanced.",
+        "Structured, self-paced programmes built around AI, technology, and emerging skills. Industry-aligned curriculum from beginner to advanced.",
       description2:
-        "Certificate programs, IIT collaborations, and live tracks, all in one place.",
+        "Certificate programmes, IIT collaborations, and live tracks, all in one place.",
       ctaLabel: "Explore Courses",
       href: "/courses",
       accent: "#403A82",
@@ -214,7 +214,7 @@ export const ACADEMY_DIFFERENCE = {
     {
       title: "Placement support included",
       description:
-        "Resume reviews, portfolio building, mock interviews, networking opportunities, and career guidance built into your program.",
+        "Resume reviews, portfolio building, mock interviews, networking opportunities, and career guidance built into your programme.",
     },
   ] as AcademyDifferentiator[],
 };
@@ -224,7 +224,7 @@ export const ACADEMY_FIELD_STORIES = {
   headingTop: "Proven in the field, ",
   headingHighlight: "and powering real AI careers",
   subtitle:
-    "Real learner journeys across every program type, showing what practical AI education can achieve when paired with mentorship, projects, and career-focused guidance.",
+    "Real learner journeys across every programme type, showing what practical AI education can achieve when paired with mentorship, projects, and career-focused guidance.",
   stories: [
     {
       category: "Data Science",
@@ -241,7 +241,7 @@ export const ACADEMY_FIELD_STORIES = {
       outcome: "Promoted to AI Lead",
     },
     {
-      category: "IIT Program",
+      category: "IIT Programme",
       title: "Research-Grade Credibility",
       description:
         "Learners completed advanced AI projects under academic guidance, strengthening research capabilities and enhancing opportunities in AI product organizations.",
@@ -265,7 +265,7 @@ export const ACADEMY_JOURNEY = {
     {
       step: "1",
       title: "Choose your path",
-      description: "Counselors help you pick the right program for your goal",
+      description: "Counselors help you pick the right programme for your goal",
       accent: "#534C9F",
     },
     {
@@ -301,8 +301,8 @@ export const ACADEMY_CTA = {
   headingHighlight: "AI career",
   headingEnd: "begins with one decision.",
   description:
-    "Whether you're a student, working professional, or business leader, MindLyft AI Academy has a program designed to take you exactly where you want to go.",
-  ctaLabel: "Explore All Programs",
+    "Whether you're a student, working professional, or business leader, MindLyft AI Academy has a programme designed to take you exactly where you want to go.",
+  ctaLabel: "Explore All Programmes",
   ctaHref: "/courses",
   image: "/images/academy-cta-robot.png",
   imageAlt: "MindLyft AI learner robot building intelligent systems on laptop",
@@ -312,17 +312,17 @@ export const ACADEMY_FAQS: AcademyFaq[] = [
   {
     question: "Do I need prior programming experience to join?",
     answer:
-      "No prior coding experience is required for most programs. Our foundational courses are designed for complete beginners. For advanced programs like Full Stack AI or Agentic AI Stack, basic Python familiarity is helpful, and we provide preparation guidance before the cohort begins.",
+      "No prior coding experience is required for most programmes. Our foundational courses are designed for complete beginners. For advanced programmes like Full Stack AI or Agentic AI Stack, basic Python familiarity is helpful, and we provide preparation guidance before the cohort begins.",
   },
   {
     question: "Are classes available online or only in Pune?",
     answer:
-      "We offer both. Our Pune center runs offline batches with in-person mentorship and lab access. Most programs are also available through live interactive online sessions for learners across India and internationally.",
+      "We offer both. Our Pune center runs offline batches with in-person mentorship and lab access. Most programmes are also available through live interactive online sessions for learners across India and internationally.",
   },
   {
     question:
-      "What makes the IIT-affiliated programs different from regular courses?",
+      "What makes the IIT-affiliated programmes different from regular courses?",
     answer:
-      "IIT-affiliated programs are co-designed with academic partners and follow research-grade learning frameworks. The certification carries additional credibility while maintaining strong application-focused learning through projects and mentorship.",
+      "IIT-affiliated programmes are co-designed with academic partners and follow research-grade learning frameworks. The certification carries additional credibility while maintaining strong application-focused learning through projects and mentorship.",
   },
 ];

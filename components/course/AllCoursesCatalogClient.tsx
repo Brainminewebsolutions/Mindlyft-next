@@ -87,7 +87,7 @@ const TRAIL_STEPS = [
   {
     step: "01",
     title: "Discover",
-    desc: "Explore programs mapped to real industry roles.",
+    desc: "Explore programmes mapped to real industry roles.",
   },
   {
     step: "02",
@@ -148,16 +148,16 @@ export default function AllCoursesCatalogClient() {
                 <span className="bg-gradient-to-r from-[#534C9F] to-[#403A82] bg-clip-text text-transparent">
                   IIT Kanpur-Backed
                 </span>{" "}
-                Certification Programs
+                Certification Programmes
               </>
             }
-            description="AI certification courses in Pune spanning beginner foundations to advanced Agentic AI and AI Engineering. Every program is project-based, taught by practising industry professionals, and carries joint certification with C3iHub, IIT Kanpur. Fees are published openly on every course page, choose offline batches at our Akurdi campus, or hybrid and online formats built around a working week."
+            description="AI certification courses in Pune spanning beginner foundations to advanced Agentic AI and AI Engineering. Every programme is project-based, taught by practising industry professionals, and carries joint certification with C3iHub, IIT Kanpur. Fees are published openly on every course page, choose offline batches at our Akurdi campus, or hybrid and online formats built around a working week."
             showPills={false}
             stats={[
-              { value: "15+ Programs", label: "Offline, Hybrid & Online" },
+              { value: "15+ Programmes", label: "Offline, Hybrid & Online" },
               { value: "C3iHub IITK", label: "Joint certification" },
               { value: "₹4,999+", label: "Openly published fees" },
-              { value: "No-cost EMI", label: "Across all programs" },
+              { value: "No-cost EMI", label: "Across all programmes" },
             ]}
           />
 
@@ -177,7 +177,7 @@ export default function AllCoursesCatalogClient() {
                   <p className="mt-6 text-[16px] sm:text-[17.5px] leading-[1.6] text-[#111827]">
                     Explore 15+ project-based AI, Data Analytics, Machine
                     Learning, and C3iHub IIT Kanpur Cybersecurity certification
-                    programs in Pune, available in offline, hybrid, and online
+                    programmes in Pune, available in offline, hybrid, and online
                     formats.
                   </p>
                 </div>
@@ -382,7 +382,7 @@ export default function AllCoursesCatalogClient() {
                   All AI Certification Courses in Pune
                 </h2>
                 <p className="mt-2.5 text-[15.5px] sm:text-[16px] text-[#111827]">
-                  Offline, online and hybrid formats · Click any program to view
+                  Offline, online and hybrid formats · Click any programme to view
                   full syllabus, fees, and batch details.
                 </p>
               </div>

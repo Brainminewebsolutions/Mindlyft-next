@@ -76,12 +76,19 @@ export default function BlogPage() {
         <Navbar />
       </Suspense>
       <main className="min-h-screen bg-[#f8f7fb] text-[#312d63]">
-      <section className={`${styles.blogHero} relative overflow-hidden bg-gradient-to-br from-[#312d63] via-[#403a82] to-[#534c9f] px-5 py-20 text-white sm:px-8 sm:py-28`}>
-        <div aria-hidden="true" className="absolute -right-24 -top-32 h-96 w-96 rounded-full bg-[#b9b2f3]/20 blur-3xl" />
+      <section className={`${styles.blogHero} relative overflow-hidden bg-gradient-to-br from-[#312d63] via-[#403a82] to-[#534c9f] px-5 py-12 text-white sm:px-8 sm:py-16`}>
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-[#b9b2f3]/20 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#8f86e8]/15 blur-3xl" />
         <div className={`${styles.reveal} relative mx-auto max-w-7xl`}>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#d9d5ff]">MindLyft AI journal</p>
-          <h1 className="mt-4 max-w-3xl font-[family-name:var(--font-lora)] text-4xl font-semibold leading-tight sm:text-6xl">Ideas for a future built with AI.</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/80">Practical perspectives on AI, data, cybersecurity, and the skills shaping tomorrow’s careers.</p>
+          <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#e7e4f6] backdrop-blur-sm">
+            MindLyft AI Journal
+          </span>
+          <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-lora)] text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            Ideas for a future built with AI.
+          </h1>
+          <p className="mt-3 max-w-2xl text-base leading-7 text-white/80 sm:text-lg">
+            Practical perspectives on AI, data, cybersecurity, and the skills shaping tomorrow’s careers.
+          </p>
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">

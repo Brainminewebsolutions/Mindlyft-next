@@ -185,7 +185,7 @@ export default function CoursesSection({
             Expert-led course designed to take you from fundamentals to mastery.
           </p>
           <p className="mx-auto mt-2.5 max-w-[610px] text-[15.5px] sm:text-[18.7px] leading-[1.55] text-[#312D63]/85">
-            4 signature programs spanning foundations to advanced specialisations,
+            4 signature programmes spanning foundations to advanced specialisations,
             available in offline, online and hybrid formats.
           </p>
 
@@ -420,7 +420,7 @@ export default function CoursesSection({
                   </div>
                   <div className="p-6">
                     <span className="text-xs font-semibold text-[#E7E4F6]">
-                      Program {COURSES[activeIndex].step} / 04
+                      Programme {COURSES[activeIndex].step} / 04
                     </span>
                     <h3 className="mt-1 text-lg font-bold">
                       {COURSES[activeIndex].title}

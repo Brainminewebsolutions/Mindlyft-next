@@ -548,7 +548,7 @@ export default function HeroSection({
             onClick={scrollToCourses}
             className="group hidden md:inline-flex items-center gap-2.5 text-[13px] font-medium text-slate-300 transition-colors hover:text-white cursor-pointer"
           >
-            <span>Scroll to explore programs</span>
+            <span>Scroll to explore programmes</span>
             <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/[0.05] text-sky-300 transition-transform duration-300 group-hover:translate-y-0.5 group-hover:border-sky-300/60">
               <ArrowDown className="h-3.5 w-3.5" />
             </span>

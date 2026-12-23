@@ -93,14 +93,14 @@ export const NAV_ITEMS: NavItem[] = [
 export const ACADEMY_DROPDOWN_ITEMS: AcademyDropdownItem[] = [
   {
     id: "cdac-programs",
-    title: "C\u2011DAC ACTS Programs",
+    title: "C\u2011DAC ACTS Programmes",
     subtitle: "Advanced Certification in Data, Cloud, Agentic AI & Deep Learning",
     href: "/c-dac-acts-programs",
     tag: "C\u2011DAC ACTS",
   },
   {
     id: "iit-programs",
-    title: "IIT Programs",
+    title: "IIT Programmes",
     subtitle: "C3iHub, IIT Kanpur Joint Cyber Security Certification",
     href: "/iit-kanpur-cyber-security-course",
     tag: "IIT Kanpur",
@@ -172,7 +172,7 @@ export const COURSES: CourseItem[] = [
     step: "04",
     title: "Cloud Computing with AI",
     description:
-      "150-hour Cloud & DevOps program with AWS Core modules covering AWS, Azure, GCP, Docker, Kubernetes, Terraform, CI/CD, and GenAI on cloud.",
+      "150-hour Cloud & DevOps programme with AWS Core modules covering AWS, Azure, GCP, Docker, Kubernetes, Terraform, CI/CD, and GenAI on cloud.",
     date: "Dates to Be Announced",
     time: "Hybrid",
     instructor: "",

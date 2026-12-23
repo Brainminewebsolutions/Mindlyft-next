@@ -92,7 +92,7 @@ export default function CdacProgramsClient() {
                   <div className="mt-7 flex flex-wrap items-center gap-3.5">
                     <button
                       type="button"
-                      onClick={() => openCounselling("C-DAC ACTS Programs")}
+                      onClick={() => openCounselling("C-DAC ACTS Programmes")}
                       className="cta-gradient inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[14.5px] font-bold shadow-[0_14px_34px_rgba(83,76,159,0.4)] transition-all hover:-translate-y-0.5 cursor-pointer"
                     >
                       <span>Book Free Counselling</span>
@@ -419,7 +419,7 @@ export default function CdacProgramsClient() {
                                     "linear-gradient(90deg, #534C9F 0%, #403A82 100%)",
                                 }}
                               >
-                                <span>View Program</span>
+                                <span>View Programme</span>
                                 <ArrowRight className="h-4 w-4" />
                               </Link>
                             </div>

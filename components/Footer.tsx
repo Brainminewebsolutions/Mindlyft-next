@@ -141,12 +141,12 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
               </li>
               <li>
                 <Link href="/c-dac-acts-programs" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
-                  C&#8209;DAC ACTS Program
+                  C&#8209;DAC ACTS Programme
                 </Link>
               </li>
               <li>
                 <Link href="/iit-kanpur-cyber-security-course" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
-                  IIT Programs
+                  IIT Programmes
                 </Link>
               </li>
               <li>

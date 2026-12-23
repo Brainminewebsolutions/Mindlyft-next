@@ -700,7 +700,7 @@ export default function AcademyClient() {
                       href="/courses"
                       className="mt-5 inline-flex items-center gap-2 text-[14px] font-bold text-sky-300 hover:text-white transition-colors"
                     >
-                      <span>View Program Catalog</span>
+                      <span>View Programme Catalog</span>
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>

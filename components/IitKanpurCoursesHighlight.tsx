@@ -116,7 +116,7 @@ export default function IitKanpurCoursesHighlight({
                   href={course.href}
                   className="inline-flex items-center gap-2 rounded-full bg-[#534C9F] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition-all hover:bg-[#403A82]"
                 >
-                  <span>Explore Program</span>
+                  <span>Explore Programme</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <button
