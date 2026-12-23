@@ -3,12 +3,13 @@ const SEND_APPS_SCRIPT_EMAIL = false;
 const SEND_APPS_SCRIPT_EMAIL_FOR_V3 = true;
 const SEND_USER_AUTOREPLY_EMAIL = true;
 
-const TEAM_TO = [
-  "apurva.d@brainminetech.com",
+const TEAM_TO = "education@mindlyftai.com";
+const TEAM_CC = [
   "sairaj.m@brainminetech.com",
   "pushkaraj.a@brainminetech.com",
   "suraj.pol@brainminetech.com",
-  "sohel.s@brainminetech.com"
+  "gourang.d@brainminetech.in",
+  "veerbhadra.l@brainminetech.in"
 ].join(",");
 
 const TAB_MAP = {
@@ -317,6 +318,7 @@ function doPost(e) {
 
       const mailOptions = {
         to: TEAM_TO,
+        cc: TEAM_CC,
         subject: subj,
         body: plainBody,
         htmlBody: buildTeamEmailHtml(d, row, istTime, targetSheet.getName())

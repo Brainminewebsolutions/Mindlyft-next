@@ -5,11 +5,11 @@ import nodemailer, { type Transporter } from "nodemailer";
 
 const DEFAULT_TO = "education@mindlyftai.com";
 const DEFAULT_CC = [
-  "pooja@mindlyftai.com",
-  "aanchal@mindlyftai.com",
-  "shubham@mindlyftai.com",
-  "jayendra.walunj@mindlyftai.com",
-  "sohel.s@brainminetech.com",
+  "sairaj.m@brainminetech.com",
+  "pushkaraj.a@brainminetech.com",
+  "suraj.pol@brainminetech.com",
+  "gourang.d@brainminetech.in",
+  "veerbhadra.l@brainminetech.in",
 ];
 
 declare global {
