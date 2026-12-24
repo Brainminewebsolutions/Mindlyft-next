@@ -9,6 +9,7 @@ import type { ModalKind } from "@/components/ActionModal";
 const CoursesSection = dynamic(() => import("@/components/CoursesSection"));
 const CdacCoursesHighlight = dynamic(() => import("@/components/CdacCoursesHighlight"));
 const IitKanpurCoursesHighlight = dynamic(() => import("@/components/IitKanpurCoursesHighlight"));
+const IndiaRussiaInternshipSection = dynamic(() => import("@/components/IndiaRussiaInternshipSection"));
 const CompaniesSection = dynamic(() => import("@/components/CompaniesSection"));
 const TrainingHubSection = dynamic(() => import("@/components/TrainingHubSection"));
 const TestimonialsSection = dynamic(() => import("@/components/TestimonialsSection"));
@@ -61,6 +62,7 @@ export default function HomeClient() {
           <CoursesSection onBookCounselling={openCounselling} />
           <CdacCoursesHighlight onBookCounselling={openCounselling} />
           <IitKanpurCoursesHighlight onBookCounselling={openCounselling} />
+          <IndiaRussiaInternshipSection onBookCounselling={openCounselling} />
           <CompaniesSection />
           <TrainingHubSection />
         </div>

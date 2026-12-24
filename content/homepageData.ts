@@ -11,6 +11,7 @@ export interface HeroSlide {
   description: string;
   image: string;
   imageAlt: string;
+  href?: string;
 }
 
 export interface CourseItem {
@@ -42,6 +43,7 @@ export interface HubFeature {
 export interface TestimonialItem {
   id: number;
   name: string;
+  role?: string;
   quote: string;
   rating: string;
   image: string;
@@ -105,6 +107,13 @@ export const ACADEMY_DROPDOWN_ITEMS: AcademyDropdownItem[] = [
     href: "/iit-kanpur-cyber-security-course",
     tag: "IIT Kanpur",
   },
+  {
+    id: "india-russia-internship",
+    title: "International Internship",
+    subtitle: "India × Russia programme with Russian industry partners",
+    href: "/india-russia-internship",
+    tag: "Russia",
+  },
 ];
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -125,6 +134,16 @@ export const HERO_SLIDES: HeroSlide[] = [
       "Collaborate directly with industry architects on LLM pipelines, Agentic workflows, and enterprise data engineering at our Akurdi, Pune innovation center.",
     image: "/images/course-1.jpg",
     imageAlt: "Neural AI architecture & enterprise intelligence systems",
+  },
+  {
+    id: "india-russia-internship",
+    headlineTop: "Bridging Borders.",
+    headlineBottom: "Building Global Careers.",
+    description:
+      "A 2-month, 60-hour live online India × Russia International Internship with Russian industry partners, in collaboration with Kalam Centre.",
+    image: "/images/lab-1.webp",
+    imageAlt: "2-month India × Russia internship with Russian industry partners",
+    href: "/india-russia-internship",
   },
 ];
 
@@ -278,6 +297,106 @@ export const TESTIMONIALS: TestimonialItem[] = [
       "Hands-on workshops, structured doubt-solving, and supportive faculty created the best learning environment. I gained practical skills I could immediately demonstrate in interviews.",
     rating: "4.8/5",
     image: "/images/06_Surita Sahu_4_LPA.jpeg",
+    backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
+  },
+  {
+    id: 7,
+    name: "Aniket Wankhade",
+    role: "Student",
+    quote:
+      "Honestly, before this I had only used ChatGPT. At MindLyft AI I actually built my own AI agents. The mentors at the Akurdi campus explained everything patiently, and now I understand how LLM apps really work.",
+    rating: "4.6/5",
+    image: "/images/Aniket Wankhade.jpeg",
+    backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
+  },
+  {
+    id: 8,
+    name: "Ankita Kamble",
+    role: "Working Professional",
+    quote:
+      "I joined to upskill alongside my job, and it was totally worth it. With every module we moved to something bigger, from prompt engineering to LLMs to building full agent workflows. The mentors always connected topics to real business use cases, so I could apply things at work while still in the course.",
+    rating: "4.8/5",
+    image: "/images/Ankita Kamble.jpeg",
+    backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
+  },
+  {
+    id: 9,
+    name: "Anushka Dahibhate",
+    role: "Student",
+    quote:
+      "I was scared at first because my Python was very basic. But the labs were step by step, and by the end I had my own AI agent project to show in interviews. Thank you, MindLyft AI team!",
+    rating: "4.7/5",
+    image: "/images/Anushka Dahibhate.jpeg",
+    backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F3ECE2 100%)",
+  },
+  {
+    id: 10,
+    name: "Atul Pimpalkar",
+    role: "Working Professional",
+    quote:
+      "I always wondered what actually happens behind tools like ChatGPT. This program cleared it up for me: LLMs, RAG, agents, everything. The live sessions were really helpful.",
+    rating: "4.7/5",
+    image: "/images/Atul Pimpalkar.jpeg",
+    backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
+  },
+  {
+    id: 11,
+    name: "Krishna Ghorpade",
+    role: "Student",
+    quote:
+      "Best part was the mentorship. No doubt was too small to ask, even towards the end of the program. Every module we built something on our own, so the concepts actually stayed in my head. The capstone project was tough but it brought everything together.",
+    rating: "4.5/5",
+    image: "/images/Krishna Ghorpade.jpeg",
+    backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
+  },
+  {
+    id: 12,
+    name: "Nirav Gandhi",
+    role: "Student",
+    quote:
+      "In college we only studied theory, but here we actually built things. Throughout the program I worked on real projects with LLMs, vector databases and AI agents. By the final project I could design a GenAI application on my own, which I never thought I would be able to do.",
+    rating: "4.4/5",
+    image: "/images/Nirav Gandhi.jpeg",
+    backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
+  },
+  {
+    id: 13,
+    name: "Nitin Waykole",
+    role: "Working Professional",
+    quote:
+      "As a working professional I had limited time, but the sessions were well planned. Topics like fine-tuning and multi-agent systems sounded complicated, but the trainers made them simple. I've already started using some of these ideas to automate small tasks at my office.",
+    rating: "4.9/5",
+    image: "/images/Nitin Waykole.jpeg",
+    backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
+  },
+  {
+    id: 14,
+    name: "Prathmesh Bharamkar",
+    role: "Student",
+    quote:
+      "The curriculum is very up to date, and the trainers kept adding new tools as they came out. We started with prompt engineering and ended with complete agentic systems. By the end I had a proper portfolio of GenAI projects to show, not just a certificate.",
+    rating: "4.7/5",
+    image: "/images/Prathmesh Bharamkar.jpeg",
+    backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
+  },
+  {
+    id: 15,
+    name: "Tejas Malode",
+    role: "Student",
+    quote:
+      "Loved the hands-on labs! Every week there was something new to build: chatbots, RAG pipelines, and later multi-agent projects. It was a long program, but it never felt boring. The mentors pushed us to finish each project properly, and that discipline helped me a lot.",
+    rating: "4.8/5",
+    image: "/images/Tejas Malode.jpeg",
+    backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
+  },
+  {
+    id: 16,
+    name: "Yashwant Khallarkar",
+    role: "Student",
+    quote:
+      "One of the best decisions I made for my career. The learning path is structured, the projects are real, and the mentors are always ready to help. I finally understand how modern AI systems are built end to end.",
+    rating: "4.8/5",
+    image: "/images/Yashwant Khallarkar.jpeg",
     backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
 ];

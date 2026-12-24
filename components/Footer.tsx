@@ -150,6 +150,11 @@ export default function Footer({ onOpenSignIn }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/india-russia-internship" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
+                  International Internship
+                </Link>
+              </li>
+              <li>
                 <Link href="/ai-it-solutions" className="inline-block hover:translate-x-1 hover:text-[#E7E4F6] transition-all">
                   AI &amp; IT Solutions
                 </Link>

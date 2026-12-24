@@ -273,7 +273,7 @@ export default function TestimonialsSection() {
                     fill
                     draggable={false}
                     loading="eager"
-                    className="object-cover object-top pointer-events-none transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover object-top scale-[1.08] pointer-events-none transition-transform duration-500 group-hover:scale-[1.12]"
                   />
                 </div>
 
@@ -282,6 +282,11 @@ export default function TestimonialsSection() {
                   <h3 className="text-[21.9px] font-bold text-[#E7E4F6]">
                     {item.name}
                   </h3>
+                  {item.role && (
+                    <p className="mt-0.5 text-[12px] font-semibold uppercase tracking-wider text-[#B9B2F3]">
+                      {item.role}
+                    </p>
+                  )}
                   <p className="mt-3 text-[12.5px] leading-[1.64] text-[#F8F7FB]/90">
                     {item.quote}
                   </p>

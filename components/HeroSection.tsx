@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -45,6 +46,12 @@ const SLIDE_META = [
     tag: "KALAM LAB",
     subBadge: "LLM & Agentic Pipelines",
     coord: "LAB 02 · PRODUCTION AI",
+  },
+  {
+    shortLabel: "International Internship",
+    tag: "INTERNATIONAL INTERNSHIP",
+    subBadge: "Kalam Centre × Russian Partners",
+    coord: "LIVE ONLINE · 2 MONTHS",
   },
 ];
 
@@ -298,17 +305,17 @@ export default function HeroSection({
             onMouseMove={handleStageMouseMove}
             onMouseLeave={handleStageMouseLeave}
           >
-            <div className="inline-flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/[0.1] px-4 py-3 shadow-lg backdrop-blur-md lg:-mt-12 lg:mb-2">
-              <span className="text-center text-[11.5px] sm:text-xs font-semibold tracking-wide text-slate-100">
-                With Acknowledgement &amp; Support From
+            <div className="inline-flex max-w-[340px] flex-col items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/[0.1] px-4 py-3 shadow-lg backdrop-blur-md lg:-mt-12 lg:mb-2">
+              <span className="text-center text-[11px] sm:text-[11.5px] leading-snug font-medium text-slate-200">
+                MindLyft AI collaborates with <strong className="font-bold text-white">Kalam Centre</strong>, which holds the MoU with these partners in <strong className="font-bold text-white">RUSSIA.</strong>
               </span>
-              <span className="relative inline-flex h-[68px] w-[180px] sm:h-[76px] sm:w-[200px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-md">
+              <span className="relative inline-flex h-[68px] w-[190px] sm:h-[76px] sm:w-[210px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white px-3 py-2 shadow-md">
                 <Image
                   src="/images/kalam-centre-logo.png"
                   alt="Kalam Centre"
                   fill
-                  sizes="(max-width: 639px) 180px, 200px"
-                  className="object-contain scale-[1.38]"
+                  sizes="(max-width: 639px) 190px, 210px"
+                  className="object-contain p-1.5"
                 />
               </span>
             </div>
@@ -475,7 +482,17 @@ export default function HeroSection({
                         transition={{ duration: 0.25 }}
                         className="mt-1.5 text-[14.5px] sm:text-[16px] font-semibold text-white leading-snug"
                       >
-                        {current.imageAlt}
+                        {current.href ? (
+                          <Link
+                            href={current.href}
+                            className="inline-flex items-center gap-1.5 hover:text-sky-300 transition-colors underline decoration-sky-400/50 underline-offset-4"
+                          >
+                            <span>{current.imageAlt}</span>
+                            <ArrowRight className="h-4 w-4 shrink-0" />
+                          </Link>
+                        ) : (
+                          current.imageAlt
+                        )}
                       </motion.p>
                     </AnimatePresence>
                   </div>
