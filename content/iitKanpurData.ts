@@ -79,7 +79,7 @@ export const IIT_HERO = {
   ],
   ctaLabel: "Book a free counselling call",
   ctaHref: "/contact",
-  bgImage: "/images/academy-hero-bg.jpg",
+  bgImage: "/images/academy-hero-bg.webp",
   mindlyftLogo: "/images/mindlyft-emblem.webp",
   c3ihubLogo: "/images/c3ihub-logo.png",
 };

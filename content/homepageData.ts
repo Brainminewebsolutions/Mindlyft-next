@@ -325,7 +325,7 @@ export const LAB_SLIDES: LabSlide[] = [
   {
     id: "exp-1",
     title: "MindLyft AI Classroom",
-    image: "/images/classroom.jpg",
+    image: "/images/classroom.webp",
   },
   {
     id: "exp-2",

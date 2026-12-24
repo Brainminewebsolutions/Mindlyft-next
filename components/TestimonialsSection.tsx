@@ -176,7 +176,7 @@ export default function TestimonialsSection() {
       {/* 3D Dotted Wave Particle Texture Background */}
       <div className="pointer-events-none absolute inset-0 opacity-25 mix-blend-screen">
         <Image
-          src="/images/testimonials-dots-bg.png"
+          src="/images/testimonials-dots-bg.webp"
           alt=""
           fill
           className="object-cover object-center"

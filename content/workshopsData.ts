@@ -210,7 +210,7 @@ const ALL_WORKSHOPS: WorkshopSummary[] = [
     instructorInitials: "DG",
     description:
       "A faster transition into data analyst and data science roles, with career guidance.",
-    image: "/images/workshop-6.jpg",
+    image: "/images/workshop-6.webp",
     hasDetailPage: true,
   },
   {

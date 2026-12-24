@@ -48,7 +48,7 @@ export default function TrainingHubSection() {
               className="relative"
             >
               <Image
-                src="/images/hub-circuit.png"
+                src="/images/hub-circuit.webp"
                 alt="MindLyft Training Hub Architecture"
                 width={854}
                 height={514}

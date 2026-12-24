@@ -3,7 +3,7 @@ export const CONTACT_PAGE_CONTENT = {
     eyebrow: "Get In Touch",
     heading: "Contact Us",
     subtitle: "Have questions about admissions or courses? We're here to help.",
-    image: "/images/contact-office.jpg",
+    image: "/images/contact-office.webp",
     imageAlt: "MindLyft AI Office",
   },
   infoSection: {

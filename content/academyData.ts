@@ -59,7 +59,7 @@ export const ACADEMY_HERO = {
     "Structured programmes in Artificial Intelligence, Data Science, and Generative AI, designed for professionals, freshers, and IIT aspirants who want real outcomes, not just certificates.",
   primaryCta: { label: "Explore Programmes", href: "/courses" },
   secondaryCta: { label: "Book Free Counselling", href: "/contact" },
-  bgImage: "/images/academy-hero-bg.jpg",
+  bgImage: "/images/academy-hero-bg.webp",
   stats: [
     { value: "500+", label: "Learners Trained" },
     { value: "IIT", label: "Affiliated Programmes" },

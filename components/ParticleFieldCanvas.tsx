@@ -67,8 +67,9 @@ export default function ParticleFieldCanvas({
     let dpr = 1;
     let rafId = 0;
 
+    const isMobile = window.innerWidth < 768;
     // Build dual-hemisphere Fibonacci sphere distribution
-    const sphereCount = 920;
+    const sphereCount = isMobile ? 420 : 920;
     const spherePoints: SpherePoint[] = [];
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
@@ -95,7 +96,7 @@ export default function ParticleFieldCanvas({
     }
 
     // Build drifting ambient cosmic stardust across the hero
-    const ambientCount = 130;
+    const ambientCount = isMobile ? 60 : 130;
     const ambientDots: AmbientDot[] = Array.from(
       { length: ambientCount },
       (_, i) => ({
