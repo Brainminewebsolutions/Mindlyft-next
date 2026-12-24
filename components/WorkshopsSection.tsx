@@ -51,7 +51,7 @@ export default function WorkshopsSection() {
                   src={item.image}
                   alt={item.title}
                   fill
-                  loading="eager"
+                  loading="lazy"
                   className={`object-cover object-center transition-transform duration-700 ${
                     isExpanded ? "scale-100" : "scale-105"
                   }`}

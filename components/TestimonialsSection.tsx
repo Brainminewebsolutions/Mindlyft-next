@@ -272,7 +272,7 @@ export default function TestimonialsSection() {
                     alt={item.name}
                     fill
                     draggable={false}
-                    loading="eager"
+                    loading="lazy"
                     className="object-cover object-top scale-[1.08] pointer-events-none transition-transform duration-500 group-hover:scale-[1.12]"
                   />
                 </div>

@@ -335,7 +335,7 @@ export default function HeroSection({
                   src={nextSlide.image}
                   alt=""
                   fill
-                  loading="eager"
+                  loading="lazy"
                   className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-[#070B1E]/60 transition-opacity duration-300 group-hover/deck:bg-[#070B1E]/45" />

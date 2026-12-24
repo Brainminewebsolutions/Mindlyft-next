@@ -31,7 +31,7 @@ function MobileMentorCard({
         src={mentor.image}
         alt={mentor.name}
         fill
-        loading="eager"
+        loading="lazy"
         draggable={false}
         className="object-cover object-top pointer-events-none"
       />
@@ -440,7 +440,7 @@ export default function MentorsSection() {
                       src={mentor.image}
                       alt={mentor.name}
                       fill
-                      loading="eager"
+                      loading="lazy"
                       draggable={false}
                       className="object-cover object-top pointer-events-none transition-transform duration-500 group-hover:scale-105"
                     />

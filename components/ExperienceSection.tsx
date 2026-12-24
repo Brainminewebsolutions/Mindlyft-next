@@ -284,7 +284,7 @@ export default function ExperienceSection() {
                     src={slide.image}
                     alt={slide.title}
                     fill
-                    loading="eager"
+                    loading="lazy"
                     draggable={false}
                     className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   />

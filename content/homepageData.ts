@@ -251,7 +251,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "MindLyft AI gave me hands-on exposure to Python, Machine Learning, and Generative AI projects. The in-person mentorship and structured guidance at the Akurdi campus helped me build real confidence for technical interviews.",
     rating: "4.8/5",
-    image: "/images/01_Atharva Thakare_5_LPA.jpeg",
+    image: "/images/01_Atharva Thakare_5_LPA.webp",
     backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
   },
   {
@@ -260,7 +260,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "The live project mentorship and practical labs at MindLyft AI bridged the gap between classroom concepts and production engineering. Every module was focused on real-world problem solving.",
     rating: "4.9/5",
-    image: "/images/02_Dhananjay Solanke_11_LPA.jpeg",
+    image: "/images/02_Dhananjay Solanke_11_LPA.webp",
     backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
   {
@@ -269,7 +269,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "From data analytics to AI workflows, the trainers explain every concept clearly and support you through every assignment. The portfolio projects and mock interviews made a huge difference.",
     rating: "4.8/5",
-    image: "/images/03_Mrunmayee Pusadkar_5_LPA.jpeg",
+    image: "/images/03_Mrunmayee Pusadkar_5_LPA.webp",
     backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F3ECE2 100%)",
   },
   {
@@ -278,7 +278,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "Working inside the MindLyft AI lab alongside experienced mentors gave me complete clarity on modern AI tools and deployment. The curriculum directly matches what tech teams hire for.",
     rating: "4.9/5",
-    image: "/images/04_Vaishnavi Ingale_7_LPA.jpeg",
+    image: "/images/04_Vaishnavi Ingale_7_LPA.webp",
     backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
   {
@@ -287,7 +287,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "From Python foundations to building end-to-end LLM and RAG applications, the mentors guided every step personally. Their code reviews and career support were invaluable.",
     rating: "4.9/5",
-    image: "/images/05_Vallabh Padhye_10_LPA.jpeg",
+    image: "/images/05_Vallabh Padhye_10_LPA.webp",
     backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
   },
   {
@@ -296,7 +296,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "Hands-on workshops, structured doubt-solving, and supportive faculty created the best learning environment. I gained practical skills I could immediately demonstrate in interviews.",
     rating: "4.8/5",
-    image: "/images/06_Surita Sahu_4_LPA.jpeg",
+    image: "/images/06_Surita Sahu_4_LPA.webp",
     backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
   {
@@ -306,7 +306,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "Honestly, before this I had only used ChatGPT. At MindLyft AI I actually built my own AI agents. The mentors at the Akurdi campus explained everything patiently, and now I understand how LLM apps really work.",
     rating: "4.6/5",
-    image: "/images/Aniket Wankhade.jpeg",
+    image: "/images/Aniket Wankhade.webp",
     backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
   },
   {
@@ -316,7 +316,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "I joined to upskill alongside my job, and it was totally worth it. With every module we moved to something bigger, from prompt engineering to LLMs to building full agent workflows. The mentors always connected topics to real business use cases, so I could apply things at work while still in the course.",
     rating: "4.8/5",
-    image: "/images/Ankita Kamble.jpeg",
+    image: "/images/Ankita Kamble.webp",
     backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
   {
@@ -326,7 +326,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "I was scared at first because my Python was very basic. But the labs were step by step, and by the end I had my own AI agent project to show in interviews. Thank you, MindLyft AI team!",
     rating: "4.7/5",
-    image: "/images/Anushka Dahibhate.jpeg",
+    image: "/images/Anushka Dahibhate.webp",
     backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F3ECE2 100%)",
   },
   {
@@ -336,7 +336,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "I always wondered what actually happens behind tools like ChatGPT. This program cleared it up for me: LLMs, RAG, agents, everything. The live sessions were really helpful.",
     rating: "4.7/5",
-    image: "/images/Atul Pimpalkar.jpeg",
+    image: "/images/Atul Pimpalkar.webp",
     backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
   {
@@ -346,7 +346,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "Best part was the mentorship. No doubt was too small to ask, even towards the end of the program. Every module we built something on our own, so the concepts actually stayed in my head. The capstone project was tough but it brought everything together.",
     rating: "4.5/5",
-    image: "/images/Krishna Ghorpade.jpeg",
+    image: "/images/Krishna Ghorpade.webp",
     backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
   },
   {
@@ -356,7 +356,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "In college we only studied theory, but here we actually built things. Throughout the program I worked on real projects with LLMs, vector databases and AI agents. By the final project I could design a GenAI application on my own, which I never thought I would be able to do.",
     rating: "4.4/5",
-    image: "/images/Nirav Gandhi.jpeg",
+    image: "/images/Nirav Gandhi.webp",
     backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
   {
@@ -366,7 +366,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "As a working professional I had limited time, but the sessions were well planned. Topics like fine-tuning and multi-agent systems sounded complicated, but the trainers made them simple. I've already started using some of these ideas to automate small tasks at my office.",
     rating: "4.9/5",
-    image: "/images/Nitin Waykole.jpeg",
+    image: "/images/Nitin Waykole.webp",
     backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
   },
   {
@@ -376,7 +376,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "The curriculum is very up to date, and the trainers kept adding new tools as they came out. We started with prompt engineering and ended with complete agentic systems. By the end I had a proper portfolio of GenAI projects to show, not just a certificate.",
     rating: "4.7/5",
-    image: "/images/Prathmesh Bharamkar.jpeg",
+    image: "/images/Prathmesh Bharamkar.webp",
     backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
   {
@@ -386,7 +386,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "Loved the hands-on labs! Every week there was something new to build: chatbots, RAG pipelines, and later multi-agent projects. It was a long program, but it never felt boring. The mentors pushed us to finish each project properly, and that discipline helped me a lot.",
     rating: "4.8/5",
-    image: "/images/Tejas Malode.jpeg",
+    image: "/images/Tejas Malode.webp",
     backdrop: "linear-gradient(180deg, #FFFBF6 0%, #F7EFE5 100%)",
   },
   {
@@ -396,7 +396,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     quote:
       "One of the best decisions I made for my career. The learning path is structured, the projects are real, and the mentors are always ready to help. I finally understand how modern AI systems are built end to end.",
     rating: "4.8/5",
-    image: "/images/Yashwant Khallarkar.jpeg",
+    image: "/images/Yashwant Khallarkar.webp",
     backdrop: "linear-gradient(180deg, #F1F2F4 0%, #D9DCE1 100%)",
   },
 ];
@@ -459,7 +459,7 @@ export const LAB_SLIDES: LabSlide[] = [
   {
     id: "exp-4",
     title: "MindLyft AI Campus",
-    image: "/images/IMG_3541.JPG.jpeg",
+    image: "/images/IMG_3541.JPG.webp",
   },
 ];
 
@@ -470,7 +470,7 @@ export const MENTORS: MentorItem[] = [
     role: "Data Analytics & BI Mentor",
     experience: "8+ Year Experience",
     guided: "350+ Students",
-    image: "/images/Dipak Ghule.jpeg",
+    image: "/images/Dipak Ghule.webp",
   },
   {
     id: "mahesh-panhale",
@@ -478,7 +478,7 @@ export const MENTORS: MentorItem[] = [
     role: "AI Systems & Engineering Mentor",
     experience: "10+ Year Experience",
     guided: "450+ Students",
-    image: "/images/Mahesh Panhale.jpeg",
+    image: "/images/Mahesh Panhale.webp",
   },
   {
     id: "pallavi-bangare",
@@ -486,7 +486,7 @@ export const MENTORS: MentorItem[] = [
     role: "PhD · AI, ML & Security Lead",
     experience: "19+ Year Experience",
     guided: "1,000+ Students",
-    image: "/images/Pallavi Bangare.jpeg",
+    image: "/images/Pallavi Bangare.webp",
   },
   {
     id: "vishal-dahibhate",
@@ -494,6 +494,6 @@ export const MENTORS: MentorItem[] = [
     role: "Applied AI & Automation Mentor",
     experience: "7+ Year Experience",
     guided: "300+ Students",
-    image: "/images/Vishal Dahibhate.jpeg",
+    image: "/images/Vishal Dahibhate.webp",
   },
 ];
