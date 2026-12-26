@@ -114,12 +114,12 @@ export default function IndiaRussiaInternshipSection({
                               className="object-contain"
                             />
                           </div>
-                          <div className="relative h-11 w-14 shrink-0">
+                          <div className="relative h-12 w-24 shrink-0">
                             <Image
                               src={partner.secondaryLogo}
                               alt={partner.subtitle}
                               fill
-                              sizes="56px"
+                              sizes="96px"
                               className="object-contain"
                             />
                           </div>

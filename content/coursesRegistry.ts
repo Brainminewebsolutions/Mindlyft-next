@@ -88,7 +88,7 @@ export const COURSE_DROPDOWN_GROUPS: CourseDropdownGroup[] = [
     items: [
       {
         slug: "ai-powered-cybersecurity-professional-certification",
-        title: "AI-Powered Cybersecurity Professional Certification",
+        title: "AI-Powered Cybersecurity Professional Certification Program",
         href: "/courses/ai-powered-cybersecurity-professional-certification",
         available: true,
         showInDropdown: true,

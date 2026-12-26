@@ -140,7 +140,7 @@ export const IIT_PROGRAMMES_COMPARISON = {
   rows: [
     {
       category: "Flagship Programme",
-      programme: "AI-Powered Cybersecurity Professional Certification",
+      programme: "AI-Powered Cybersecurity Professional Certification Program",
       audience: ["IT Professionals", "Security Analysts", "Students"],
       hours: "100",
       format: "Hybrid: 40% classroom, 30% recorded, 30% live",
@@ -180,7 +180,7 @@ export const IIT_COURSES_SECTION = {
     {
       id: "3",
       category: "Flagship Programme",
-      name: "AI-Powered Cybersecurity Professional Certification",
+      name: "AI-Powered Cybersecurity Professional Certification Program",
       slug: "ai-powered-cybersecurity-professional-certification",
       href: "/courses/ai-powered-cybersecurity-professional-certification",
       durationHours: 100,

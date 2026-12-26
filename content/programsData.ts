@@ -2918,12 +2918,12 @@ export const PROGRAMS_BY_SLUG: Record<string, CourseProgramData> = {
 
   "ai-powered-cybersecurity-professional-certification": {
     slug: "ai-powered-cybersecurity-professional-certification",
-    title: "AI-Powered Cybersecurity Professional Certification",
+    title: "AI-Powered Cybersecurity Professional Certification Program",
     eyebrow: "C3iHub IIT KANPUR  /  PROFESSIONAL CERTIFICATION PORTFOLIO",
     metaTitle:
-      "AI-Powered Cybersecurity Professional Certification | MindLyft AI & C3iHub IIT Kanpur",
+      "AI-Powered Cybersecurity Professional Certification Program | MindLyft AI & C3iHub IIT Kanpur",
     metaDescription:
-      "100-hour Hybrid AI-Powered Cybersecurity Professional Certification with C3iHub, IIT Kanpur & MindLyft AI. Choose Level 1 (40h, ₹50,000), Level 2 (60h, ₹75,000), or Complete Combo (100h, ₹1,20,300).",
+      "100-hour Hybrid AI-Powered Cybersecurity Professional Certification Program with C3iHub, IIT Kanpur & MindLyft AI. Choose Level 1 (40h, ₹50,000), Level 2 (60h, ₹75,000), or Complete Combo (100h, ₹1,20,300).",
     description:
       "A comprehensive 100-hour hybrid learning program bridging academic learning and real-world industry expectations. Built in collaboration with C3iHub, IIT Kanpur, combining 40% classroom training, 30% recorded content, and 30% live online interactive sessions across 9 modules from OS Hardening and VAPT to AI Security, Cloud Security, Threat Intelligence, and Digital Forensics.",
     certificateBadge: "Co-Branded MindLyft AI & C3iHub, IIT Kanpur Certification",

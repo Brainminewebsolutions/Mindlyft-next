@@ -26,7 +26,7 @@ const SYLLABI: Record<
   cyberCert: {
     url: "/syllabi/ai-powered-cybersecurity-professional-certification.pdf",
     filename: "MindLyft-AI-Powered-Cybersecurity-Certification-Syllabus.pdf",
-    label: "AI-Powered Cybersecurity Professional Certification",
+    label: "AI-Powered Cybersecurity Professional Certification Program",
   },
   portfolio: {
     url: "/syllabi/mindlyft-complete-course-portfolio.pdf",

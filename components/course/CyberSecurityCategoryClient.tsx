@@ -64,7 +64,7 @@ const CYBER_PROGRAMS = [
     ],
   },
   {
-    title: "AI-Powered Cybersecurity Professional Certification (100h Combo)",
+    title: "AI-Powered Cybersecurity Professional Certification Program (100h Combo)",
     price: "₹1,20,300",
     duration: "100 h",
     language: "English",
@@ -107,14 +107,14 @@ export default function CyberSecurityCategoryClient() {
     setSending(true);
     try {
       await submitLead({
-        formName: "AI-Powered Cybersecurity Professional Certification",
+        formName: "AI-Powered Cybersecurity Professional Certification Program",
         name: name.trim(),
         phone: mobile.trim(),
         message: `Preferred track: ${track}`,
       });
       setSent(true);
       router.push(
-        buildThankYouUrl("AI-Powered Cybersecurity Professional Certification", name)
+        buildThankYouUrl("AI-Powered Cybersecurity Professional Certification Program", name)
       );
     } catch {
       setErr("Could not submit enquiry. Please call +91 99608 20303.");
@@ -148,7 +148,7 @@ export default function CyberSecurityCategoryClient() {
                   </p>
 
                   <h1 className="mt-2 text-[30px] sm:text-[42px] font-extrabold leading-[1.16] tracking-[-0.02em] text-[#003181]">
-                    AI-Powered Cybersecurity Professional Certification
+                    AI-Powered Cybersecurity Professional Certification Program
                   </h1>
 
                   <HeroBulletList
@@ -466,7 +466,7 @@ export default function CyberSecurityCategoryClient() {
                   <button
                     type="button"
                     onClick={() =>
-                      openCounselling("AI-Powered Cybersecurity Professional Certification")
+                      openCounselling("AI-Powered Cybersecurity Professional Certification Program")
                     }
                     className="inline-flex items-center gap-2 rounded-[12px] bg-[#534C9F] px-6 py-3.5 text-[15.5px] font-semibold text-white shadow-lg transition hover:bg-[#403A82] cursor-pointer"
                   >

@@ -9,7 +9,7 @@ const IIT_HOME_COURSES = [
   {
     slug: "ai-powered-cybersecurity-professional-certification",
     category: "Flagship Programme",
-    title: "AI-Powered Cybersecurity Professional Certification",
+    title: "AI-Powered Cybersecurity Professional Certification Program",
     badge: "Hybrid • Level 1 + Level 2",
     duration: "100 Hours • Hybrid",
     summary:

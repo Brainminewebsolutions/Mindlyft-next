@@ -487,69 +487,118 @@ export default function IndiaRussiaInternshipClient() {
               </div>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {INTERNSHIP_PARTNERS.map((partner) => (
-                <article
-                  key={partner.id}
-                  className="group flex flex-col justify-between rounded-[22px] border border-[#D6D2F0] bg-[#F8F7FB] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#534C9F]/60 hover:bg-white hover:shadow-[0_20px_48px_rgba(49,45,99,0.12)]"
-                >
-                  <div>
-                    <div
-                      className={`flex h-28 items-center justify-center rounded-xl border px-5 py-3 transition-colors duration-300 ${
-                        partner.darkBg
-                          ? "border-[#1B1740] bg-[#161333]"
-                          : "border-[#EAE7F8] bg-white"
-                      }`}
-                    >
-                      {partner.secondaryLogo ? (
-                        <div className="flex items-center justify-center gap-4 w-full">
-                          <div className="relative h-16 w-16 shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <div className="relative mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+              {/* Center Circular Kalam Centre MoU Badge */}
+              <div className="pointer-events-none hidden sm:flex absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 h-32 w-32 items-center justify-center rounded-full bg-white p-2 shadow-[0_14px_36px_rgba(49,45,99,0.16)] border-4 border-[#F8F7FB]">
+                <div className="flex h-full w-full flex-col items-center justify-center rounded-full border border-dashed border-[#B9B2F3] bg-white px-2 text-center">
+                  <div className="relative h-10 w-20">
+                    <Image
+                      src="/images/kalam-centre-logo.png"
+                      alt="Kalam Centre"
+                      fill
+                      sizes="80px"
+                      className="object-contain"
+                    />
+                  </div>
+                  <span className="mt-1 text-[11px] font-extrabold tracking-wide text-[#312D63]">
+                    MoU
+                  </span>
+                </div>
+              </div>
+
+              {INTERNSHIP_PARTNERS.map((partner, idx) => {
+                const isRightCol = idx % 2 === 1;
+                return (
+                  <article
+                    key={partner.id}
+                    className={`group flex flex-col justify-between rounded-[22px] border border-[#EAE7F8] bg-white p-6 sm:p-8 shadow-[0_12px_34px_rgba(49,45,99,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#534C9F]/45 hover:shadow-[0_20px_48px_rgba(49,45,99,0.12)] ${
+                      isRightCol ? "sm:items-end sm:text-right" : "items-start text-left"
+                    }`}
+                  >
+                    <div className="w-full">
+                      <div
+                        className={`flex h-20 items-center ${
+                          isRightCol ? "justify-start sm:justify-end" : "justify-start"
+                        }`}
+                      >
+                        {partner.secondaryLogo ? (
+                          <div className="flex items-center gap-3">
+                            <div className="relative h-16 w-16 shrink-0 transition-transform duration-300 group-hover:scale-105">
+                              <Image
+                                src={partner.logo}
+                                alt={partner.name}
+                                fill
+                                sizes="64px"
+                                className="object-contain"
+                              />
+                            </div>
+                            <div className="relative h-16 w-44 shrink-0 transition-transform duration-300 group-hover:scale-105">
+                              <Image
+                                src={partner.secondaryLogo}
+                                alt={partner.subtitle}
+                                fill
+                                sizes="176px"
+                                className="object-contain object-left"
+                              />
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="relative h-14 w-56 transition-transform duration-300 group-hover:scale-105">
                             <Image
                               src={partner.logo}
                               alt={partner.name}
                               fill
-                              sizes="64px"
-                              className="object-contain"
+                              sizes="224px"
+                              className={`object-contain ${
+                                isRightCol ? "object-left sm:object-right" : "object-left"
+                              } ${partner.darkBg ? "brightness-0" : ""}`}
                             />
                           </div>
-                          <div className="relative h-16 w-28 shrink-0 transition-transform duration-300 group-hover:scale-105">
-                            <Image
-                              src={partner.secondaryLogo}
-                              alt={partner.subtitle}
-                              fill
-                              sizes="112px"
-                              className="object-contain"
-                            />
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="relative h-16 w-full transition-transform duration-300 group-hover:scale-105">
-                          <Image
-                            src={partner.logo}
-                            alt={partner.name}
-                            fill
-                            sizes="240px"
-                            className="object-contain"
-                          />
-                        </div>
+                        )}
+                      </div>
+
+                      <h3 className="mt-4 text-[18px] font-bold leading-snug text-[#312D63] group-hover:text-[#534C9F] transition-colors">
+                        {partner.name}
+                      </h3>
+
+                      {partner.id === "viniti-tc164" && (
+                        <p className="mt-2 max-w-[440px] text-[13.5px] leading-relaxed text-[#312D63]/75">
+                          Russian Institute for Scientific and Technical Information of the
+                          Russian Academy of Sciences
+                        </p>
                       )}
                     </div>
 
-                    <h3 className="mt-5 text-[18px] font-bold leading-snug text-[#312D63] group-hover:text-[#534C9F] transition-colors">
-                      {partner.name}
-                    </h3>
-                    <p className="mt-1.5 text-[14px] leading-relaxed text-[#312D63]/75">
-                      {partner.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 pt-3.5 border-t border-[#E7E4F6]">
-                    <span className="inline-flex rounded-full bg-[#EFEBF9] px-3.5 py-1 text-xs font-semibold text-[#534C9F]">
-                      {partner.sector}
-                    </span>
-                  </div>
-                </article>
-              ))}
+                    <div
+                      className={`mt-5 flex flex-wrap gap-2 ${
+                        isRightCol ? "sm:justify-end" : "justify-start"
+                      }`}
+                    >
+                      {partner.sector.split("·").map((tag, tIdx) => {
+                        const cleanTag = tag.trim();
+                        const isAccent = partner.id === "viniti-tc164" && tIdx === 1;
+                        return (
+                          <span
+                            key={cleanTag}
+                            className={`inline-flex rounded-full px-3.5 py-1 text-xs font-semibold ${
+                              isAccent
+                                ? "bg-[#534C9F] text-white"
+                                : "bg-[#EFEBF9] text-[#534C9F]"
+                            }`}
+                          >
+                            {cleanTag}
+                          </span>
+                        );
+                      })}
+                      {partner.id !== "viniti-tc164" && (
+                        <span className="inline-flex rounded-full bg-[#EFEBF9] px-3.5 py-1 text-xs font-semibold text-[#534C9F]">
+                          {partner.subtitle}
+                        </span>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
 
             {/* 4-Step Process Strip from PDF Page 4 */}
