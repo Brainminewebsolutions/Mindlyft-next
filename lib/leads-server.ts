@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { count, exec } from "@/lib/db";
-import { sendToIMS } from "@/lib/crm-webhook";
+import { sendToIMS, sendToMindlyftCRM } from "@/lib/crm-webhook";
 import { sendLeadNotificationEmail } from "@/lib/mailer";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -196,6 +196,28 @@ export async function handleLeadSubmission(
   } catch (error) {
     console.error(
       "[leads] IMS webhook failed:",
+      error instanceof Error ? error.message : String(error),
+    );
+  }
+
+  try {
+    const crmResult = await sendToMindlyftCRM({
+      name,
+      phone,
+      email,
+      course: text(data.course_name, 255) || text(data.course_slug, 255) || formName,
+      city: text(data.city, 120),
+      qualification: text(data.qualification, 120),
+      passingYear: text(data.passingYear, 20),
+      category: text(data.category, 120),
+      collegeName: text(data.collegeName, 200),
+      message: [formName, message].filter(Boolean).join(" | "),
+      pageUrl: pageUrl || fullPageUrl,
+    });
+    console.info("[leads] MindLyft CRM response:", crmResult);
+  } catch (error) {
+    console.error(
+      "[leads] MindLyft CRM failed:",
       error instanceof Error ? error.message : String(error),
     );
   }

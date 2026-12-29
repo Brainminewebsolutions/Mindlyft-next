@@ -95,3 +95,66 @@ export async function sendToIMS(
   if (!result.stored) throw new Error("IMS did not store the lead");
   return result;
 }
+
+export type MindlyftCRMLead = {
+  name?: string;
+  phone?: string;
+  email?: string;
+  course?: string;
+  city?: string;
+  qualification?: string;
+  passingYear?: string;
+  category?: string;
+  collegeName?: string;
+  message?: string;
+  pageUrl?: string;
+};
+
+/**
+ * Forwards a validated lead to the MindLyft AI Edu Institute CRM API (`crm.mindlyftai.com`).
+ * Leaves all existing IMS / email / DB flows untouched.
+ */
+export async function sendToMindlyftCRM(lead: MindlyftCRMLead) {
+  const url = process.env.MINDLYFT_CRM_URL?.trim();
+  const apiKey = process.env.MINDLYFT_CRM_API_KEY?.trim();
+  if (!url || !apiKey) {
+    throw new Error("MindLyft CRM settings are missing");
+  }
+
+  const digits = String(lead.phone ?? "").replace(/\D/g, "");
+  const phone10 = digits.length >= 10 ? digits.slice(-10) : "";
+  if (!phone10) {
+    return { skipped: true, reason: "Missing 10-digit phone" };
+  }
+
+  const body = JSON.stringify({
+    name: clean(lead.name, 255),
+    phone: phone10,
+    email: clean(lead.email, 255),
+    course: clean(lead.course, 255),
+    city: clean(lead.city, 120),
+    qualification: clean(lead.qualification, 120),
+    passingYear: clean(lead.passingYear, 20),
+    category: clean(lead.category, 120),
+    collegeName: clean(lead.collegeName, 200),
+    message: clean(lead.message, 2000),
+    pageUrl: clean(lead.pageUrl, 500),
+  });
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": apiKey,
+    },
+    body,
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000),
+  });
+
+  if (!res.ok) {
+    throw new Error(`MindLyft CRM returned ${res.status}: ${await res.text()}`);
+  }
+
+  return res.json().catch(() => ({ ok: true }));
+}

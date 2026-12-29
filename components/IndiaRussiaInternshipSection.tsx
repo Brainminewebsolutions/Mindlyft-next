@@ -97,29 +97,29 @@ export default function IndiaRussiaInternshipSection({
                   {INTERNSHIP_PARTNERS.map((partner) => (
                     <div
                       key={partner.id}
-                      className={`flex h-20 items-center justify-center rounded-xl border px-3 py-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${
+                      className={`flex h-20 items-center justify-center overflow-hidden rounded-xl border px-2.5 py-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${
                         partner.darkBg
                           ? "border-[#1B1740] bg-[#161333] hover:border-[#534C9F]"
                           : "border-[#EAE7F8] bg-[#F8F7FB] hover:border-[#534C9F]/45"
                       }`}
                     >
                       {partner.secondaryLogo ? (
-                        <div className="flex items-center gap-1.5 w-full justify-center">
-                          <div className="relative h-11 w-11 shrink-0">
+                        <div className="flex h-full w-full min-w-0 items-center justify-center gap-1.5">
+                          <div className="relative h-9 w-9 shrink-0">
                             <Image
                               src={partner.logo}
                               alt={partner.name}
                               fill
-                              sizes="44px"
+                              sizes="36px"
                               className="object-contain"
                             />
                           </div>
-                          <div className="relative h-12 w-24 shrink-0">
+                          <div className="relative h-9 min-w-0 flex-1">
                             <Image
                               src={partner.secondaryLogo}
                               alt={partner.subtitle}
                               fill
-                              sizes="96px"
+                              sizes="84px"
                               className="object-contain"
                             />
                           </div>
