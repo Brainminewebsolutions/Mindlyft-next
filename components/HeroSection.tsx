@@ -305,9 +305,9 @@ export default function HeroSection({
             onMouseMove={handleStageMouseMove}
             onMouseLeave={handleStageMouseLeave}
           >
-            <div className="inline-flex max-w-[340px] flex-col items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/[0.1] px-4 py-3 shadow-lg backdrop-blur-md lg:-mt-12 lg:mb-2">
-              <span className="text-center text-[11px] sm:text-[11.5px] leading-snug font-medium text-slate-200">
-                MindLyft AI collaborates with <strong className="font-bold text-white">Kalam Centre</strong>, which holds the MoU with these partners in <strong className="font-bold text-white">RUSSIA.</strong>
+            <div className="inline-flex flex-col items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/[0.1] px-4 py-3 shadow-lg backdrop-blur-md lg:-mt-12 lg:mb-2">
+              <span className="text-center text-[11.5px] sm:text-xs font-semibold tracking-wide text-slate-100">
+                With acknowledgement from
               </span>
               <span className="relative inline-flex h-[68px] w-[190px] sm:h-[76px] sm:w-[210px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white px-3 py-2 shadow-md">
                 <Image
