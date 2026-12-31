@@ -8,7 +8,7 @@
   // =========================================================================
   // GOOGLE APPS SCRIPT WEB APP INTEGRATION (Google Sheets & Email Alert)
   // =========================================================================
-  const GOOGLE_SCRIPT_URL = window.MINDLYFT_GOOGLE_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbyXXv_LGYkX3diI0CzbpZ2M90p6v1ryNXP8stubJMRnrx1hZnw-vL4C-Y2mkeqvIIuf/exec";
+  const GOOGLE_SCRIPT_URL = window.MINDLYFT_GOOGLE_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbx9fACJhrDsyXp_zywXb70CrXlgX2m_qXcm7RM2p9wcddqhsrAgwyORGGmD1_UogSxI/exec";
 
   // Capture UTM parameters from URL query params or sessionStorage fallback
   function getUtmParameters() {
